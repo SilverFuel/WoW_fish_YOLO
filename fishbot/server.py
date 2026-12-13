@@ -13,6 +13,7 @@ import hmac
 import json
 import secrets
 import socket
+import socketserver
 import sys
 import threading
 import traceback
@@ -81,13 +82,17 @@ class PageServer(ThreadingHTTPServer):
     On Windows the usual "reuse address" option lets a second program open a port that is already
     in use, and the two then take turns answering. There the port is asked for exclusively instead,
     so a port that is taken is refused and the next one is tried.
+
+    Python's own page server also asks the system for this computer's name when it starts. The page
+    never uses that name, and on some Macs the question takes 35 seconds, so it is not asked here.
     """
     allow_reuse_address = sys.platform != 'win32'
 
     def server_bind(self):
         if sys.platform == 'win32':
             self.socket.setsockopt(socket.SOL_SOCKET, socket.SO_EXCLUSIVEADDRUSE, 1)
-        super().server_bind()
+        socketserver.TCPServer.server_bind(self)
+        self.server_name, self.server_port = self.server_address[:2]
 
     def handle_error(self, request, client_address):
         # A page that is closed or reloaded drops its connections. That is not an error worth a

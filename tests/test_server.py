@@ -1,6 +1,7 @@
 """The control page's HTTP server, over real sockets, with the simulated game behind it."""
 import http.client
 import json
+import socket
 import threading
 
 import pytest
@@ -320,6 +321,30 @@ def test_a_copy_that_had_to_use_another_port_is_still_found(tmp_path):
         server.httpd.server_close()
         other.shutdown()
         other.server_close()
+
+
+def test_the_page_comes_up_without_asking_the_system_for_the_name_of_this_computer(tmp_path, monkeypatch):
+    # Python's own page server asks for that name when it starts, and never uses it. On the Mac build
+    # machines the question took 35 seconds, every time the app was started.
+    def never(*arguments):
+        raise AssertionError('the system was asked for the name of this computer')
+
+    for question in ('getfqdn', 'gethostbyaddr', 'gethostbyname', 'gethostbyname_ex'):
+        monkeypatch.setattr(socket, question, never)
+
+    platform = DemoPlatform()
+    service = BotService(platform, SettingsStore(tmp_path / 'settings.json', platform.SYSTEM))
+    server = AppServer(service, port=0)
+    thread = threading.Thread(target=server.serve_forever, daemon=True)
+    thread.start()
+    try:
+        assert (server.httpd.server_name, server.httpd.server_port) == ('127.0.0.1', server.port)
+        status, hello = call_json(server, 'GET', '/api/hello')
+        assert status == 200 and hello['app'] == 'wow-fish-yolo'
+    finally:
+        service.shutdown()
+        server.httpd.shutdown()
+        server.httpd.server_close()
 
 
 def test_a_copy_is_still_found_past_a_port_that_is_taken_without_anything_listening_on_it(tmp_path):

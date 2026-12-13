@@ -107,7 +107,7 @@ def test_a_longer_run_keeps_its_memory_and_its_threads_level():
     assert over_time['threads_last'] <= over_time['threads_first'] + 1
     growth = over_time['memory_growth_bytes_per_minute']
     assert growth is not None and growth < 5 * MEBIBYTE, f'memory grew by {growth / MEBIBYTE:.1f} MB a minute'
-    assert result['paced']['dropped'] <= 2
+    assert result['paced']['dropped'] <= 2, result['paced']
 
 
 def test_the_pictures_kept_for_a_report_have_an_upper_limit(service):

@@ -26,8 +26,6 @@ def one_start(folder):
         steps.append((name, round((now - last) * 1000)))
         last = now
 
-    import socket
-
     import bot
     from fishbot import instance, platforms
     from fishbot.server import AppServer
@@ -43,8 +41,6 @@ def one_start(folder):
     store = SettingsStore(Path(folder) / 'settings.json', platform.SYSTEM)
     service = BotService(platform, store)
     done('the pretend game and the fishing service')
-    socket.getfqdn('127.0.0.1')
-    done("asking the system for this computer's name (the page server does this)")
     server = AppServer(service, 0)
     done('the page')
 

@@ -52,6 +52,10 @@ jobs:
       # One more try if it fails: a shared build machine's desktop is sometimes slow to answer.
       - run: python tools/desktop_probe.py || python tools/desktop_probe.py
         shell: bash
+      # How fast this kind of computer looks at the game, on made-up pictures. It only reports too.
+      - run: python tools/benchmark.py --quick
+        if: always()
+        continue-on-error: true
 
   # Starts the app the way a person does, by its starter, including the one-time set-up.
   # The build machines have several Pythons installed, some too new, so this also checks the starter picks one that works.

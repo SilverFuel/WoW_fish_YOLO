@@ -271,9 +271,9 @@ class BotService:
                 except Exception as error:
                     problem = (f'The pause and stop keys are not working here ({error}). '
                                'Use the Pause and Stop buttons on the page.')
+                    self.log(problem, 'warning')  # first, so the page never shows the one without the other
                     with self._lock:
                         self._hotkeys_problem = problem
-                    self.log(problem, 'warning')
                     return
                 if down and not was_down[name]:
                     try:

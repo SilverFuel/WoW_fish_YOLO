@@ -207,6 +207,7 @@ def test_the_paced_run_counts_looks_made_late_and_dropped(by_movement):
     assert paced['looks'] >= 1 and paced['looks_expected'] >= 5
     assert paced['dropped'] == max(0, paced['looks_expected'] - paced['looks'])
     assert 0 <= paced['late'] <= paced['looks']
+    assert paced['woke_late_ms'] >= 0 and paced['looks_lost_to_waking_late'] >= 0
     assert paced['look_with_recording_ms']['n'] == paced['looks']
     assert paced['cpu_percent_of_one_core'] >= 0
     assert paced['cpu_percent_of_all_cores'] <= paced['cpu_percent_of_one_core']
@@ -281,6 +282,42 @@ def test_the_summary_says_so_when_it_cannot_keep_up(by_movement):
     assert any('could not keep up with 5 looks a second: it managed 3.1, so 19 of 50 looks were dropped' in line
                for line in benchmark.summary(slow))
     assert any('Memory grew by about 5.0 MB a minute' in line for line in benchmark.summary(leaking))
+
+
+def test_the_paced_run_measures_how_late_the_computer_wakes_the_program(monkeypatch):
+    # Seen on the Mac build machines: a look took 21 ms, and it still made 4 looks a second where 5 were asked
+    # for, because every wait lasted longer than was asked. Those looks are the computer's, not the app's.
+    really_sleep = time.sleep
+    monkeypatch.setattr(benchmark.time, 'sleep', lambda seconds: really_sleep(seconds + 0.05))
+
+    paced = benchmark.run(mode='movement', **dict(SMALL, seconds=3))['paced']
+
+    assert paced['late'] == 0
+    assert 45 <= paced['woke_late_ms'] <= 80
+    assert paced['dropped'] >= 2
+    assert paced['dropped'] <= 1 + paced['looks_lost_to_waking_late']
+
+
+def test_the_summary_tells_looks_that_ran_long_from_waits_that_ran_long(by_movement):
+    woken_late = json.loads(json.dumps(by_movement))
+    woken_late['paced'].update(actual_looks_per_second=4.07, looks=21, looks_expected=25, dropped=4, late=0,
+                               woke_late_ms=46.0, looks_lost_to_waking_late=4.8)
+    said = ' '.join(benchmark.summary(woken_late))
+    assert 'It made 4.07 looks a second where 5 were asked for, so 4 of 25 looks were dropped.' in said
+    assert 'this computer woke the program about 46 ms late' in said and 'could not keep up' not in said
+
+    both = json.loads(json.dumps(by_movement))
+    both['paced'].update(actual_looks_per_second=3.1, looks=31, looks_expected=50, dropped=19, late=31,
+                         woke_late_ms=20.0, looks_lost_to_waking_late=3.1)
+    said = ' '.join(benchmark.summary(both))
+    assert 'could not keep up with 5 looks a second' in said
+    assert 'About 3 of those went to this computer waking the program late after each wait (about 20 ms each time)' in said
+
+    from_an_older_run = json.loads(json.dumps(by_movement))
+    from_an_older_run['paced'].update(actual_looks_per_second=4.0, looks=20, looks_expected=25, dropped=5, late=0)
+    for name in ('woke_late_ms', 'looks_lost_to_waking_late'):
+        from_an_older_run['paced'].pop(name, None)
+    assert 'could not keep up with 5 looks a second' in ' '.join(benchmark.summary(from_an_older_run))
 
 
 # ----- starting and stopping the pretend game -----

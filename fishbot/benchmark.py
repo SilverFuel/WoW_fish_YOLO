@@ -395,6 +395,7 @@ def run(width=1920, height=1080, mode='both', seconds=10, looks_per_second=5, th
     vision = new_vision(time.monotonic)
     interval = 1 / looks_per_second
     looks, late, longest, samples, durations = 0, 0, 0.0, [], []
+    woke_late = 0.0  # how much longer the waits between looks lasted than was asked for, in all
     cpu_begun, begun = resources.cpu_seconds(), time.monotonic()
     cast_at = sample_at = begun
     sample_cpu = cpu_begun
@@ -425,7 +426,12 @@ def run(width=1920, height=1080, mode='both', seconds=10, looks_per_second=5, th
                             'cpu_percent_of_one_core': share, 'threads': resources.thread_count()})
             sample_at, sample_cpu = now, cpu_now
         # The same pacing as the fishing loop: wait out the rest of the interval, and never try to catch up.
-        time.sleep(max(0.0, interval - (time.monotonic() - frame_started)))
+        # How late the system wakes the program after each wait is written down, because looks lost
+        # that way are the computer's doing and not the app's.
+        wait = max(0.0, interval - (time.monotonic() - frame_started))
+        waiting_since = time.monotonic()
+        time.sleep(wait)
+        woke_late += max(0.0, time.monotonic() - waiting_since - wait)
     lasted = time.monotonic() - begun
     cpu_ended = resources.cpu_seconds()
     cores = resources.cpu_cores()
@@ -451,6 +457,8 @@ def run(width=1920, height=1080, mode='both', seconds=10, looks_per_second=5, th
                   'actual_looks_per_second': round(looks / lasted, 2) if lasted > 0 else None,
                   'lasted_seconds': round(lasted, 2), 'looks': looks, 'looks_expected': expected,
                   'dropped': max(0, expected - looks), 'late': int(late),
+                  'woke_late_ms': round(woke_late / looks * 1000, 1) if looks else None,
+                  'looks_lost_to_waking_late': round(woke_late / interval, 1),
                   'look_with_recording_ms': _spread(durations), 'longest_look_ms': round(longest * 1000, 1),
                   'cpu_percent_of_one_core': None if cpu_share is None else round(cpu_share, 1),
                   'cpu_percent_of_all_cores': None if cpu_share is None else round(cpu_share / cores, 1)},
@@ -502,10 +510,19 @@ def summary(result):
         lines.append(f'It kept up with {asked} looks a second: {paced["looks"]} looks in {paced["lasted_seconds"]:.0f} seconds, none late.')
     elif paced['dropped'] == 0:
         lines.append(f'It kept up with {asked} looks a second, though {paced["late"]} of {paced["looks"]} looks ran over their time.')
+    elif paced['late'] == 0 and paced.get('woke_late_ms'):
+        # No look ran over its time, so the looks that are missing went to the waits between them.
+        lines.append(f'It made {actual} looks a second where {asked} were asked for, so {paced["dropped"]} of '
+                     f'{paced["looks_expected"]} looks {"was" if paced["dropped"] == 1 else "were"} dropped. The looks '
+                     f'themselves were quick enough: after each wait this computer woke the program about '
+                     f'{_ms(paced["woke_late_ms"])} late. That is the computer\'s timing; a smaller watch area would not change it.')
     else:
         lines.append(f'It could not keep up with {asked} looks a second: it managed {actual}, so {paced["dropped"]} of '
                      f'{paced["looks_expected"]} looks {"was" if paced["dropped"] == 1 else "were"} dropped. '
                      'Fewer looks a second, or a smaller watch area, would fit.')
+        if (paced.get('looks_lost_to_waking_late') or 0) >= 1:
+            lines.append(f'About {paced["looks_lost_to_waking_late"]:.0f} of those went to this computer waking the '
+                         f'program late after each wait (about {_ms(paced["woke_late_ms"])} each time), not to the looks.')
 
     parts = [(result['stages_ms'].get(name), words) for name, words in _STAGE_WORDS]
     parts = sorted(((stage['median'], words) for stage, words in parts if stage), reverse=True)

@@ -107,7 +107,12 @@ def test_a_longer_run_keeps_its_memory_and_its_threads_level():
     assert over_time['threads_last'] <= over_time['threads_first'] + 1
     growth = over_time['memory_growth_bytes_per_minute']
     assert growth is not None and growth < 5 * MEBIBYTE, f'memory grew by {growth / MEBIBYTE:.1f} MB a minute'
-    assert result['paced']['dropped'] <= 2, result['paced']
+    # Its own pace: no look ran over its time, and no looks went missing but the ones the computer itself
+    # took, by waking the program late after a wait. (The Mac build machines do that: a look of 21 ms there,
+    # and still 4 looks a second where 5 were asked for.)
+    paced = result['paced']
+    assert paced['late'] <= 2, paced
+    assert paced['dropped'] <= 2 + paced['looks_lost_to_waking_late'], paced
 
 
 def test_the_pictures_kept_for_a_report_have_an_upper_limit(service):

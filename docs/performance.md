@@ -58,8 +58,9 @@ paces itself, with a new cast every 20 seconds:
 | In the tables | What it is |
 |---|---|
 | Looks a second made | How many looks a second it really made (the actual frame rate), next to the number asked for. |
-| Looks dropped | Looks that should have happened in that time at the asked rate, and did not, because looks took too long. |
+| Looks dropped | Looks that should have happened in that time at the asked rate, and did not. Either looks took too long, or the computer woke the program late after the waits between them; the summary says which. |
 | Late | Looks that took longer than their share of a second. |
+| Woke late | How much longer each wait between two looks lasted than was asked for, on average. That is the computer's timing, not the app's work. In the saved numbers: `woke_late_ms`, and `looks_lost_to_waking_late` for how many looks that cost. |
 | Processor | Processor time used by the whole program during that run, as a share of one core. With two model threads it can be above 100%. The summary also gives it as a share of all cores. |
 | Memory | What the program held at the end, without the test pictures themselves. |
 | Over time | About once a second: memory, processor share and the number of threads. From the later half of the run it works out how fast memory grows per minute; a leak shows as steady growth. It needs at least ten seconds of that later half, so a short run says it is too short to tell. |
@@ -86,8 +87,12 @@ from the second session on, something is not being let go.
 - **The vision model costs about the same at every 16:9 size**, because the picture is shrunk to the same
   model size first (640 wide for the whole window). A window wider than 16:9 gets a wider model picture in
   proportion, so the model takes longer there. Everything else in a look grows with the size of the window.
-- **If looks are dropped**, it could not keep up. Fewer looks a second, a smaller watch area, or spotting bites
-  by movement alone all make a look cheaper.
+- **If looks are dropped**, read the sentence after it. If looks ran over their time, it could not keep up:
+  fewer looks a second, a smaller watch area, or spotting bites by movement alone all make a look cheaper.
+  If no look ran over and looks are still missing, the computer woke the program late after each wait.
+  The fishing loop waits the same way, so it then also looks a little less often than asked. This was seen
+  on shared Mac build machines (a look of 21 ms, and 4 looks a second where 5 were asked for); a computer
+  of your own with nothing else pressing normally wakes a program within a millisecond or two.
 - **Two runs of the very same code never give exactly the same number.** Use `--rounds 3` to see how far
   apart they come out on your computer; a difference smaller than that means nothing.
 

@@ -837,5 +837,5 @@ SKIPPED [1] tests/test_platforms.py:88: needs Windows or macOS
 SKIPPED [1] tests/test_platforms.py:97: needs Windows or macOS
 SKIPPED [1] tests/test_platforms.py:104: needs Windows or macOS
 SKIPPED [1] tests/test_resources.py:135: needs macOS
-================== 817 passed, 4 skipped in 491.28s (0:08:11) ==================
+================== 817 passed, 4 skipped in 472.54s (0:07:52) ==================
 exit 0

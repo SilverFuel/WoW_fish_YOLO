@@ -94,7 +94,8 @@ computer.
 **Version 2.1.0 has run on Linux and on GitHub's Windows and Mac machines. It has not run on a computer of
 your own, and not in the game.** The checks on Windows and macOS described below ran when the version was
 published to GitHub. Their first run failed on both systems; what it found was corrected, and
-[the review of this version](review-2.1.0.md) lists it. What a build machine cannot show is still open: a
+[the review of this version](review-2.1.0.md) lists it, together with the one test that still failed now
+and then on the Mac machine afterwards. What a build machine cannot show is still open: a
 double-click on a starter, closing the text window on Windows while it fishes, your own screens, and the game.
 
 What was run for 2.1.0, on Linux with Python 3.13:

@@ -208,7 +208,9 @@ A report is one file you can send to whoever is helping you. Press **Save a repo
 ## The keys and the page
 
 **F9 does nothing.** The bar at the top shows whether the stop key is being listened for. If it says the keys
-are not working, use the **Stop** button. On a Mac, see [On a Mac](#on-a-mac) above.
+are not working, use the **Stop** button. On a Mac, see [On a Mac](#on-a-mac) above. If the keys are being
+listened for and a quick tap did nothing, hold the key a moment longer: the keys are looked at about 33 times
+a second, and a busy computer can miss a very short tap.
 
 **I closed the browser.** It keeps going, and `F8`, `F9` and your limits still work. Double-click the starter
 to bring the page back. To close the app, press **Quit** on the page, or close the text window.

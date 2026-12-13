@@ -18,8 +18,10 @@ still open. It is written to be read without the code.
 - **It has now run on Windows and Mac build machines. It has still not run on a computer of your own, or in
   the game.** When you said to, the branch was pushed to your fork, and GitHub ran the tests, the starters
   and the desktop check on Windows, on a Mac with an Apple chip and on an Intel Mac. **The first run failed
-  on both systems**, in six of its twelve parts. What it found is in part 1 and is corrected; the fifth run
-  passed in all twelve.
+  on both systems**, in six of its twelve parts. What it found is in part 1 and is corrected. The fifth run
+  passed in all twelve. A sixth run of the very same code then failed in one test on the Mac, a test that
+  depended on how well that machine keeps time; that test is corrected too. The state of the latest run is
+  on the **Actions** page of the branch on GitHub.
 - **The branch `review/2.1.0` is on your fork, and nothing else was published.** No pull request was opened,
   and `master` is untouched. After the first push, each correction below was pushed to the same branch, so
   that the Windows and macOS checks could run on it. Version 2.0.0 is kept as the tag
@@ -141,7 +143,8 @@ knowing about, because they show what the checks are good for, and where they we
 
 Everything up to here was done on Linux. When the branch was pushed, GitHub ran the checks on Windows and
 macOS for the first time, and six of the twelve parts failed. None of this had shown on Linux. It took five
-runs to get from six failures to none: three, then one, then one, then none.
+runs to get from six failures to none: three, then one, then one, then none. A sixth run, of the same code
+with only these documents changed, failed again in one test on the Mac. That one is the fifth test below.
 
 Two of the findings were in 2.0.0 as well and are numbered above: the 35 seconds (31) and the lines that
 were held back (32). The rest were faults in the new work:
@@ -173,7 +176,7 @@ were held back (32). The rest were faults in the new work:
   What the dialog said cannot be read from a build machine. So this is a likely connection and not a proven
   one, and one more reason the question is no longer asked.
 
-**Four tests were wrong, not the app.** Each tested something beside the thing it was named for, and that
+**Five tests were wrong, not the app.** Each tested something beside the thing it was named for, and that
 showed on a different machine:
 
 - The endurance test expected the system's count of threads to be exactly the same before and after.
@@ -190,7 +193,17 @@ showed on a different machine:
   away before the app has read it. For this one case it now hangs up the ordinary way. The abrupt way is
   still used by the tests it was written for.
 
-A fifth test, written during this very work for the late waking, expected the test machine to keep time.
+- The test that a short tap of the stop key during start-up is enough held the key for 0.12 seconds. In one
+  of six runs, the Mac machine did not let the part of the app that listens for the keys run for that long,
+  and the tap was missed. The test now holds the key until the app has looked at it twice, and lets go long
+  before loading ends, which tests what it is named for: a tap that was seen is not forgotten. With the old
+  defect put back in either of two ways (the keys listened for only after loading; a stop asked during
+  loading forgotten), the corrected test fails, as it should. Because this is the stop key, it was also
+  checked whether loading the real vision model can hold the listener up in the same way on any computer.
+  Measured here three times: the longest gap between two looks at the keys was 50 ms while the model loaded,
+  where 30 ms is usual. See part 5 for what follows from reading the keys this way.
+
+A sixth test, written during this very work for the late waking, expected the test machine to keep time.
 The Mac machine did not, and measured 99.8 ms where the test allowed 80. It now expects at least what it
 adds itself.
 
@@ -234,9 +247,10 @@ refused the second copy all the same, but the search is now right by itself. The
 
 No test was deleted: all 246 test functions of 2.0.0 are still there under the same names. Where a test
 checked something that was itself the defect (the count that was called "caught", for example), what it
-expects was changed to the corrected behaviour. Four tests were changed after the runs on Windows and macOS;
+expects was changed to the corrected behaviour. Five tests were changed after the runs on Windows and macOS;
 part 1 says how and why for each. One of them, the endurance test, now asks less than before on a computer
-that wakes programs late, and the same as before on any other. No other test was loosened.
+that wakes programs late, and the same as before on any other. Another, the short tap of the stop key, no
+longer says how short a tap may be in seconds; part 5 does. No other test was loosened.
 
 ## 3. Speed, before and after
 
@@ -420,6 +434,11 @@ The full tables, what each number means and how to repeat the runs are in
 
 **By design**
 
+- **The pause and stop keys are read by looking at them about 33 times a second.** No keyboard hook is
+  used. A tap that begins and ends between two looks is not seen. On a computer that keeps time that gap is
+  0.03 seconds, shorter than a key can be tapped. On one of GitHub's Mac machines the gap was once longer
+  than 0.12 seconds, and a tap of that length was missed. If a tap of `F9` does nothing, hold it a moment
+  longer. The **Stop** button on the page does not depend on any of this.
 - **It cannot see your bags, your catch or the fish.** It counts what it did, never what you got.
 - **Short random waits around the click are inherited from the original** and were left exactly as they
   were. Nothing was added to make the app harder for the game to notice, and nothing reads the game's memory,

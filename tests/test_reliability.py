@@ -3,6 +3,7 @@
 Each group is one defect that was reproduced on the old code first. The loop is driven with
 stand-ins and a clock that only moves when something sleeps, the service with the pretend game.
 """
+import collections
 import io
 import threading
 import time
@@ -47,6 +48,7 @@ class Platform(DemoPlatform):
         self.window = Window()
         self.grabs = 0
         self.key_error = None
+        self.key_looks = collections.Counter()   # how often the app looked at each key while it was held
 
     def find_game_window(self):
         return self.window
@@ -54,7 +56,9 @@ class Platform(DemoPlatform):
     def key_is_down(self, name):
         if self.key_error is not None:
             raise self.key_error
-        return name in self.keys_down
+        down = name in self.keys_down
+        self.key_looks[name] += down
+        return down
 
     def create_grabber(self):
         platform, grabber = self, demo.DemoGrabber(self.game)
@@ -116,18 +120,24 @@ def test_the_stop_key_pressed_while_it_is_still_loading_stops_it_before_any_cast
 
 
 def test_a_short_tap_of_the_stop_key_during_loading_is_enough(service, platform):
+    import fishbot.service as service_module
     release = slow_to_load(platform)
     service.start()
     assert wait_for(lambda: service._load_lock.locked(), timeout=5)
 
+    # A short tap: held only until the app has looked at the key twice, and let go well before loading ends.
+    # It is counted in looks and not in seconds. Held for 0.12 seconds it was missed once on a Mac build
+    # machine, which did not let the listener run for that long; that says how the machine keeps time, not
+    # whether a tap that was seen is remembered.
     platform.keys_down = {'f9'}
-    time.sleep(0.12)                      # a few polls long, then let go well before loading ends
+    assert wait_for(lambda: platform.key_looks['f9'] >= 2, timeout=5)
     platform.keys_down = set()
     time.sleep(0.3)
     release.set()
 
     assert wait_for(lambda: not service.running)
     assert platform.game.events == []
+    assert service_module.HOTKEY_POLL_SEC <= 0.05   # and the keys are looked at 20 times a second or more
 
 
 def test_the_stop_key_is_listened_for_before_the_model_is_loaded(service, platform, monkeypatch):

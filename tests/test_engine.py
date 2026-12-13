@@ -476,7 +476,7 @@ def test_stops_after_the_configured_number_of_misses_in_a_row():
 
     assert len(game.controls.presses('f')) == 3
     assert game.bot.stats.missed == 3
-    assert game.bot.stop_reason.startswith('Stopped: no bite in 3 casts in a row.')
+    assert game.bot.stop_reason.startswith('Stopped: no bite seen in 3 casts in a row.')
 
 
 def test_a_catch_resets_the_run_of_misses():
@@ -1275,8 +1275,8 @@ def test_stopping_after_misses_says_how_close_it_came_and_what_to_change():
 
     game.bot.run()
 
-    assert game.bot.stop_reason == ('Stopped: no bite in 2 casts in a row. The closest thing it saw scored 71%, and it needs 80%. '
-                                    'If it keeps coming that close, lower "How sure it must be" under Detection in the settings.')
+    assert game.bot.stop_reason == ('Stopped: no bite seen in 2 casts in a row. The closest thing it saw scored 71%, and it needs 80%. '
+                                    'If it keeps coming that close, lower "Score needed to count as a bite" under Detection in the settings.')
 
 
 # ----- spotting a bite by movement: what the fishing loop does for it -----

@@ -389,14 +389,14 @@ class FishingBot:
 
         misses = self._settings.stop_after_misses
         if misses and self.stats.misses_in_a_row >= misses:
-            what = 'no bite on the last cast' if misses == 1 else f'no bite in {misses} casts in a row'
+            what = 'no bite seen on the last cast' if misses == 1 else f'no bite seen in {misses} casts in a row'
             advice = ('Check that the fishing key is right, and that the game is zoomed all the way in '
                       'with the buttons and bars hidden.')
             if 'could not find your bobber' in self.why_no_bite:
                 advice = (f'{self.why_no_bite} The bobber has to land in the picture, on open water: zoom all the '
                           'way in, face the water and hide the buttons and bars.')
             elif 'closest thing' in self.why_no_bite and 'watched your bobber' not in self.why_no_bite:
-                advice = (f'{self.why_no_bite} If it keeps coming that close, lower "How sure it must be" '
+                advice = (f'{self.why_no_bite} If it keeps coming that close, lower "Score needed to count as a bite" '
                           'under Detection in the settings.')
             elif self.why_no_bite:
                 advice = f'{self.why_no_bite} {advice}'

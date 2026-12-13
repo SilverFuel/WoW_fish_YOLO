@@ -3,288 +3,439 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
 <meta name="fishbot-token" content="__TOKEN__">
 <title>WoW Fish YOLO</title>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
-<header class="top">
+<a class="skip" href="#controls">Skip to the controls</a>
+
+<!-- Always in view: what it is doing, the four buttons that run it, and how to stop it. -->
+<header class="bar">
   <div class="brand">
-    <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true">
+    <svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true">
       <path class="logo-line" d="M6 4c8 2 14 8 16 18" fill="none" stroke-width="2" stroke-linecap="round"/>
       <circle class="logo-bobber" cx="22" cy="23" r="4"/>
       <path class="logo-wave" d="M4 27c3-2 5-2 8 0s5 2 8 0 5-2 8 0" fill="none" stroke-width="2" stroke-linecap="round"/>
     </svg>
     <span>WoW Fish YOLO</span>
   </div>
-  <button id="quit" class="link" type="button">Quit</button>
+
+  <div class="bar-status" aria-hidden="true">
+    <span id="bar-dot" class="dot idle"></span>
+    <span id="bar-state">Loading</span>
+  </div>
+
+  <nav id="controls" class="controls" aria-label="Run and stop">
+    <button id="start" class="button primary" type="button">Start</button>
+    <button id="practice" class="button" type="button" title="Only watches. Nothing is pressed or clicked.">Practice</button>
+    <button id="pause" class="button" type="button" disabled>Pause</button>
+    <button id="stop" class="button danger" type="button" disabled>Stop</button>
+  </nav>
+
+  <div id="stop-key" class="stop-key" role="status">
+    <span class="stop-key-label">Emergency stop</span>
+    <span id="stop-key-text" class="stop-key-text">Stop button</span>
+  </div>
+
+  <button id="quit" class="button quiet-button" type="button">Quit</button>
 </header>
 
-<div id="demo-banner" class="banner" hidden>Demo: this is a pretend game. Nothing is pressed or clicked on your computer.</div>
-<div id="offline" class="banner bad" hidden>WoW Fish YOLO is not running. Start it again, then reload this page.</div>
+<div class="banners">
+  <div id="offline" class="banner bad" role="alert" hidden>WoW Fish YOLO is not running. Start it again, then reload this page.</div>
+  <div id="keys-problem" class="banner bad" role="alert" hidden></div>
+  <div id="demo-banner" class="banner info" hidden>Demo: this is a pretend game. Nothing is pressed or clicked on your computer.</div>
+  <div id="notices" class="banner info" hidden>
+    <ul id="notice-list"></ul>
+    <button id="notices-close" class="link" type="button">Dismiss</button>
+  </div>
+</div>
 
-<main>
+<main class="layout">
 
-  <!-- The one thing most people come here to do. -->
-  <section class="card main" aria-labelledby="status-title">
-    <div class="status">
-      <span id="status-dot" class="dot idle" aria-hidden="true"></span>
-      <div>
-        <h1 id="status-title" aria-live="polite">Loading…</h1>
-        <p id="status-detail"></p>
+  <div class="column">
+
+    <section class="card" aria-labelledby="status-title">
+      <div class="status">
+        <span id="status-dot" class="dot big idle" aria-hidden="true"></span>
+        <div>
+          <h1 id="status-title" aria-live="polite">Loading</h1>
+          <p id="status-detail"></p>
+        </div>
       </div>
-    </div>
+      <p id="start-problem" class="problem" role="alert" hidden></p>
 
-    <div id="recovery" class="recovery" hidden>
-      <strong>It stopped on its own. Nothing more is being pressed or clicked.</strong>
-      <ol>
-        <li>Look at the game. If a window popped up, close it with Esc.</li>
-        <li id="recovery-clicks">Open <a href="#clicks-block">What it clicked</a> below to see what it took for a bite.</li>
-        <li>Next time, press <b>Practice first</b>: it only watches, so you can see what it would do.</li>
-      </ol>
-    </div>
+      <div id="recovery" class="recovery" hidden>
+        <strong>It stopped on its own. Nothing more is being pressed or clicked.</strong>
+        <ol>
+          <li>Look at the game. If a window popped up, close it with Esc.</li>
+          <li id="recovery-clicks">Open <a href="#clicks-block">What it clicked</a> to see what it took for a bite.</li>
+          <li>Next time, press <b>Practice</b>: it only watches, so you can see what it would do.</li>
+        </ol>
+      </div>
 
-    <div class="actions">
-      <button id="start" class="button primary" type="button">Start fishing</button>
-      <button id="pause" class="button" type="button" hidden>Pause</button>
-      <button id="stop" class="button danger" type="button" hidden>Stop</button>
-    </div>
-    <p id="start-problem" class="problem" hidden></p>
-    <p id="practice-line" class="quiet">
-      Not sure yet? <button id="practice" class="link" type="button">Practice first</button>.
-      It only watches and never presses or clicks.
-    </p>
+      <dl class="facts">
+        <div><dt>Game</dt><dd><span id="game-dot" class="dot idle" aria-hidden="true"></span><span id="game-status">Not checked yet</span></dd></div>
+        <div><dt>Mode</dt><dd id="mode">Not running</dd></div>
+        <div><dt>Spots a bite</dt><dd id="method">Both ways</dd></div>
+        <div><dt>Session time</dt><dd id="stat-time">0:00</dd></div>
+        <div id="time-left-fact" hidden><dt>Time left</dt><dd id="time-left">0:00</dd></div>
+      </dl>
 
-    <dl class="stats">
-      <div><dt id="stat-looted-label">Caught</dt><dd id="stat-looted">0</dd></div>
-      <div><dt>No bite</dt><dd id="stat-missed">0</dd></div>
-      <div><dt>Time</dt><dd id="stat-time">0:00</dd></div>
-    </dl>
-    <p id="hint" class="quiet">
-      In the game: <kbd id="hint-pause">F8</kbd> pauses and <kbd id="hint-stop">F9</kbd> stops<span id="hint-mouse">, or just move the mouse</span>.
-    </p>
-    <p id="hint-demo" class="quiet" hidden>In this demo, use the buttons above to pause and stop.</p>
-  </section>
+      <dl class="tiles" id="tiles">
+        <div><dt>Casts</dt><dd id="stat-casts">0</dd></div>
+        <div><dt id="stat-clicks-label">Clicks on the bobber</dt><dd id="stat-clicks">0</dd></div>
+        <div><dt>No bite seen</dt><dd id="stat-missed">0</dd></div>
+        <div><dt>Interrupted</dt><dd id="stat-interrupted">0</dd></div>
+      </dl>
+      <p id="stat-how" class="quiet"></p>
+      <p id="stat-note" class="quiet">A click is not a catch. The app cannot see whether a fish was caught.</p>
+      <p id="practice-note" class="note" hidden>Practice only watches, and it always goes by the look of a bite, whatever you chose under Detection. Spotting by movement needs the app's own cast to find the bobber.</p>
+    </section>
 
-  <!-- Three steps, one at a time. The page checks things and switches windows for you. -->
-  <section class="card" aria-labelledby="setup-title">
-    <h2 id="setup-title">Set up</h2>
-    <p id="setup-locked" class="note" hidden>Stop first to change these.</p>
-    <fieldset id="setup">
-      <legend class="visually-hidden">Set up</legend>
-      <ol class="steps" id="guide">
+    <!-- Three steps, one at a time. The page checks things and switches windows for you. -->
+    <section class="card" aria-labelledby="setup-title">
+      <h2 id="setup-title">Set-up</h2>
+      <p id="setup-locked" class="note" hidden>Stop first to change these.</p>
+      <fieldset id="setup">
+        <legend class="visually-hidden">Set-up</legend>
+        <ol class="steps" id="guide">
 
-        <li id="step-key">
-          <div class="step-head"><h3>Pick your fishing key</h3></div>
+          <li id="step-key">
+            <div class="step-head"><h3>Pick your fishing key</h3></div>
+            <div class="row">
+              <p>The key you press in the game to cast.</p>
+              <button class="keycap" type="button" data-key-setting="fishing_key" data-immediate aria-label="Fishing key">Choose a key</button>
+            </div>
+            <p class="field-error" data-error-for="fishing_key"></p>
+          </li>
+
+          <li id="step-look">
+            <div class="step-head">
+              <h3>Check your game</h3>
+              <button class="link" type="button" data-reopen="look" hidden>Check again</button>
+            </div>
+            <div class="step-body" id="look-body">
+              <div class="ready">
+                <img src="/ready.jpg" width="640" height="360" alt="The game zoomed all the way in, looking at open water, with no buttons or bars on screen">
+                <ul>
+                  <li>Zoom all the way in and face the water.</li>
+                  <li>Hide the buttons and bars: press <kbd>Alt</kbd>+<kbd>Z</kbd>.</li>
+                  <li>Switch on <b>Auto Loot</b> in the game's settings.</li>
+                  <li>Make room in your bags. It cannot see when they are full.</li>
+                </ul>
+              </div>
+              <ul id="platform-notes" class="small-print"></ul>
+              <p class="step-action">
+                <button id="check" class="button primary" type="button">Check my game</button>
+                <span class="quiet">The game comes to the front for a moment, then this page comes back. A picture is only taken while the game is the window in front.</span>
+              </p>
+              <p id="check-message" class="note" hidden></p>
+              <div id="look-result" hidden>
+                <img id="look-picture" class="result-picture" alt="What it sees of your game right now">
+                <p><b id="look-caption">This is what it sees.</b> Does it look like the picture above: your game, with water and no buttons or bars?</p>
+                <p class="answers">
+                  <button id="look-yes" class="button primary" type="button">Yes, it does</button>
+                  <button id="look-no" class="button" type="button">Not yet</button>
+                </p>
+                <p id="look-help" class="quiet" hidden>Fix it in the game, then press <b>Check my game</b> again. If <kbd>Alt</kbd>+<kbd>Z</kbd> opens something else on your computer, give <b>Toggle User Interface</b> another key in the game's Keybindings.</p>
+              </div>
+            </div>
+          </li>
+
+          <li id="step-cast">
+            <div class="step-head">
+              <h3>Try one cast</h3>
+              <button class="link" type="button" data-reopen="cast" hidden>Try again</button>
+            </div>
+            <div class="step-body" id="cast-body">
+              <p>It casts exactly once in the game and clicks the bobber if it sees a bite. Then this page comes back and shows you what it clicked. Keep your hand off the mouse while it does. If anything gets in the way, it stops and says so; it does not cast a second time.</p>
+              <p class="step-action"><button id="test-cast" class="button primary" type="button">Do one test cast</button></p>
+              <p id="cast-message" class="note" hidden></p>
+              <div id="cast-result" hidden>
+                <img id="cast-picture" class="result-picture" alt="The picture it was looking at, with a box around what it clicked">
+                <p><b>It clicked inside the green box.</b> Is that your bobber?</p>
+                <p class="answers">
+                  <button id="cast-yes" class="button primary" type="button">Yes, it worked</button>
+                  <button id="cast-no" class="button" type="button">No</button>
+                </p>
+                <p id="cast-help" class="quiet" hidden>Then it took something else for a bite. Check that the game looks like the picture in step 2, and try again.</p>
+              </div>
+            </div>
+          </li>
+        </ol>
+        <p id="guide-done" class="note good" hidden>Set-up is done. Press <b>Start</b> whenever you like.</p>
+      </fieldset>
+    </section>
+
+    <section class="card" id="settings" aria-labelledby="settings-title">
+      <div class="card-head">
+        <h2 id="settings-title">Settings</h2>
+        <button id="defaults" class="link" type="button">Restore defaults</button>
+      </div>
+      <p class="quiet">You can leave all of these alone. Nothing here changes until you press Save changes.</p>
+      <p id="settings-running" class="note" hidden>A session is running and keeps the settings it started with. What you save now applies from the next start.</p>
+      <p id="settings-message" class="note" role="status" hidden></p>
+
+      <details class="section" id="section-general">
+        <summary>General <span class="section-mark" data-section-mark></span></summary>
+        <div class="section-body">
+          <h3>Lure</h3>
           <div class="row">
-            <p>The key you press in the game to cast.</p>
-            <button class="keycap" type="button" data-key-setting="fishing_key" aria-label="Fishing key">Choose a key</button>
+            <label for="lure_enabled">Use a lure <small>It puts one on when it starts, and a new one each time it runs out.</small></label>
+            <input class="switch" type="checkbox" id="lure_enabled" data-setting="lure_enabled">
           </div>
-          <p class="field-error" data-error-for="fishing_key"></p>
-        </li>
-
-        <li id="step-look">
-          <div class="step-head">
-            <h3>Check your game</h3>
-            <button class="link" type="button" data-reopen="look" hidden>Check again</button>
-          </div>
-          <div class="step-body" id="look-body">
-            <div class="ready">
-              <img src="/ready.jpg" width="640" height="360" alt="The game zoomed all the way in, looking at open water, with no buttons or bars on screen">
-              <ul>
-                <li>Zoom all the way in and face the water.</li>
-                <li>Hide the buttons and bars: press <kbd>Alt</kbd>+<kbd>Z</kbd>.</li>
-                <li>Switch on <b>Auto Loot</b> in the game's settings.</li>
-                <li>Make room in your bags. It cannot see when they are full.</li>
-              </ul>
+          <div id="lure-options" hidden>
+            <div class="row">
+              <p>Lure key <small>The key your lure is on.</small></p>
+              <button class="keycap" type="button" data-key-setting="lure_key" aria-label="Lure key">Choose a key</button>
             </div>
-            <ul id="platform-notes" class="small-print"></ul>
-            <p class="step-action">
-              <button id="check" class="button primary" type="button">Check my game</button>
-              <span class="quiet">The game comes to the front for a moment, then this page comes back.</span>
+            <p class="field-error" data-error-for="lure_key"></p>
+            <div class="row">
+              <label for="lure_minutes">A lure lasts</label>
+              <span class="with-unit"><input type="number" id="lure_minutes" data-setting="lure_minutes" inputmode="numeric"> minutes</span>
+            </div>
+            <p class="field-error" data-error-for="lure_minutes"></p>
+          </div>
+
+          <h3>Casting</h3>
+          <div class="row">
+            <label for="cast_seconds">Wait for a bite <small>How long before it casts again.</small></label>
+            <span class="with-unit"><input type="number" id="cast_seconds" data-setting="cast_seconds" inputmode="numeric"> seconds</span>
+          </div>
+          <p class="field-error" data-error-for="cast_seconds"></p>
+
+          <h3>Keys that work while the game is in front</h3>
+          <div class="row">
+            <label for="stop_hotkey">Stop key <small>Stops it at once, at any moment, from the first second after Start.</small></label>
+            <select id="stop_hotkey" data-setting="stop_hotkey" data-keys></select>
+          </div>
+          <p class="field-error" data-error-for="stop_hotkey"></p>
+          <div class="row">
+            <label for="pause_hotkey">Pause key</label>
+            <select id="pause_hotkey" data-setting="pause_hotkey" data-keys></select>
+          </div>
+          <p class="field-error" data-error-for="pause_hotkey"></p>
+          <div class="row">
+            <label for="pause_on_mouse_move">Let go when I move the mouse <small>Move the mouse and it pauses until you press Resume.</small></label>
+            <input class="switch" type="checkbox" id="pause_on_mouse_move" data-setting="pause_on_mouse_move">
+          </div>
+
+          <h3>Profiles</h3>
+          <p class="quiet">A profile is a named copy of your settings, for example one per fishing spot. The assistant's settings are not part of a profile.</p>
+          <div class="row wrap">
+            <label for="profile-list">Saved profiles</label>
+            <span class="inline">
+              <select id="profile-list" data-needs-saved></select>
+              <button id="profile-load" class="button small" type="button" data-needs-saved>Load</button>
+              <button id="profile-delete" class="button small" type="button" data-needs-saved>Delete</button>
+            </span>
+          </div>
+          <div class="row wrap">
+            <label for="profile-name">Keep the saved settings as a profile</label>
+            <span class="inline">
+              <input type="text" id="profile-name" maxlength="40" placeholder="Name" autocomplete="off" data-needs-saved>
+              <button id="profile-save" class="button small" type="button" data-needs-saved>Save profile</button>
+            </span>
+          </div>
+
+          <h3>Copy and backup</h3>
+          <div class="row wrap">
+            <p>Take your settings to another computer, or bring them in from a file. <small>A file is checked first; what it would change waits for you to press Save changes.</small></p>
+            <span class="inline">
+              <button id="export" class="button small" type="button" data-needs-saved>Export</button>
+              <button id="import" class="button small" type="button">Import</button>
+              <input id="import-file" type="file" accept=".json,application/json" hidden>
+            </span>
+          </div>
+          <div class="row wrap">
+            <p>Go back to how your settings were before the last save. <small>A copy is kept each time you save.</small></p>
+            <button id="restore" class="button small" type="button" data-needs-saved>Undo the last save</button>
+          </div>
+          <p id="needs-saved" class="quiet" hidden>Save or discard your changes first to use profiles, export and undo.</p>
+        </div>
+      </details>
+
+      <details class="section" id="section-detection">
+        <summary>Detection <span class="section-mark" data-section-mark></span></summary>
+        <div class="section-body">
+          <h3>How it spots a bite</h3>
+          <div class="choices" role="radiogroup" aria-label="How it spots a bite">
+            <label><input type="radio" name="spot_bites_by" value="both" data-setting="spot_bites_by"><span><b>Both ways</b><small>Works in every version</small></span></label>
+            <label><input type="radio" name="spot_bites_by" value="movement" data-setting="spot_bites_by"><span><b>By movement</b><small>For Classic; lightest</small></span></label>
+            <label><input type="radio" name="spot_bites_by" value="look" data-setting="spot_bites_by"><span><b>By its look</b><small>Cataclysm and later</small></span></label>
+          </div>
+          <p class="quiet">By movement, it finds your bobber after each cast and watches it for the jolt of a bite. It needs a few calm looks first, so a bite in the first two or three seconds is missed. By its look, a vision model recognises the spray, which it learnt from the Cataclysm version of the game.</p>
+          <p class="quiet">Practice always goes by the look of a bite, whichever you choose here.</p>
+          <p class="field-error" data-error-for="spot_bites_by"></p>
+
+          <div class="row">
+            <label for="confidence">Score needed to count as a bite <small>Only for spotting by its look. The vision model gives each look a score from 0 to 100; lower this a little if bites go unseen. It is a score, not a chance of being right.</small></label>
+            <span class="with-unit"><input type="number" id="confidence" data-setting="confidence" data-percent inputmode="numeric"> %</span>
+          </div>
+          <p class="field-error" data-error-for="confidence"></p>
+        </div>
+      </details>
+
+      <details class="section" id="section-performance">
+        <summary>Performance <span class="section-mark" data-section-mark></span></summary>
+        <div class="section-body">
+          <h3>How much of the game it watches</h3>
+          <div class="choices" role="radiogroup" aria-label="How much of the game it watches">
+            <label><input type="radio" name="scan_area" value="full" data-setting="scan_area"><span><b>The whole game</b><small>Works everywhere</small></span></label>
+            <label><input type="radio" name="scan_area" value="center75" data-setting="scan_area"><span><b>The middle</b><small>Lighter</small></span></label>
+            <label><input type="radio" name="scan_area" value="center50" data-setting="scan_area"><span><b>A small middle</b><small>Lightest</small></span></label>
+          </div>
+          <p class="quiet">With the lighter choices the bobber has to land in the middle. <b>Check my game</b> shows the area as a blue box.</p>
+          <p class="field-error" data-error-for="scan_area"></p>
+
+          <div class="row">
+            <label for="checks_per_second">Looks per second <small>How often it looks at the game. More looks spot a bite sooner and use more of the processor.</small></label>
+            <span class="with-unit"><input type="number" id="checks_per_second" data-setting="checks_per_second" inputmode="numeric"> a second</span>
+          </div>
+          <p class="field-error" data-error-for="checks_per_second"></p>
+          <div class="row">
+            <label for="cpu_threads">Processor cores it may use <small>Only for spotting by its look.</small></label>
+            <span class="with-unit"><input type="number" id="cpu_threads" data-setting="cpu_threads" inputmode="numeric"> cores</span>
+          </div>
+          <p class="field-error" data-error-for="cpu_threads"></p>
+
+          <h3>Measure the speed on this computer</h3>
+          <p class="quiet">Runs for about ten seconds on recorded pictures, with your saved settings. It does not touch the game, the keyboard or the mouse.</p>
+          <p><button id="measure" class="button small" type="button">Measure speed</button></p>
+          <ul id="measure-result" class="plain-list" role="status"></ul>
+        </div>
+      </details>
+
+      <details class="section" id="section-limits">
+        <summary>Session limits <span class="section-mark" data-section-mark></span></summary>
+        <div class="section-body">
+          <div class="row">
+            <label for="stop_after_minutes">Stop after this long <small>Counted on the clock from the moment you press Start, including time spent paused or waiting. 0 means no limit.</small></label>
+            <span class="with-unit"><input type="number" id="stop_after_minutes" data-setting="stop_after_minutes" inputmode="numeric"> minutes</span>
+          </div>
+          <p class="field-error" data-error-for="stop_after_minutes"></p>
+          <div class="row">
+            <label for="stop_after_clicks">Stop after this many clicks on the bobber <small>A simple way to stop before your bags fill up. 0 means no limit.</small></label>
+            <span class="with-unit"><input type="number" id="stop_after_clicks" data-setting="stop_after_clicks" inputmode="numeric"> clicks</span>
+          </div>
+          <p class="field-error" data-error-for="stop_after_clicks"></p>
+          <div class="row">
+            <label for="stop_after_misses">Stop after this many casts in a row with no bite seen <small>Usually the wrong key, or the game is not zoomed in with the buttons and bars hidden. 0 means never.</small></label>
+            <span class="with-unit"><input type="number" id="stop_after_misses" data-setting="stop_after_misses" inputmode="numeric"> casts</span>
+          </div>
+          <p class="field-error" data-error-for="stop_after_misses"></p>
+        </div>
+      </details>
+
+      <details class="section" id="section-diagnostics">
+        <summary>Diagnostics</summary>
+        <div class="section-body">
+          <div class="row wrap">
+            <p>Not working as it should? Save a report and send that file to whoever is helping you. <small>You read it first. It holds words and numbers only, unless you choose to add pictures of your game.</small></p>
+            <button id="report" class="button small" type="button">Save a report</button>
+          </div>
+          <p id="report-message" class="note" role="status" hidden></p>
+          <div class="row wrap">
+            <p>Erase what is kept for a report: the recorded casts, the pictures of clicks, the last picture and the activity list. <small>It is only ever kept in this app's memory, and is gone when the app closes.</small></p>
+            <button id="erase" class="button small" type="button">Erase diagnostic history</button>
+          </div>
+          <p id="erase-message" class="note" role="status" hidden></p>
+          <p class="quiet" id="session-line"></p>
+        </div>
+      </details>
+
+      <details class="section" id="section-assistant">
+        <summary>AI assistant <span class="optional">optional</span> <span class="section-mark" data-section-mark></span></summary>
+        <div class="section-body">
+          <div class="row">
+            <label for="assistant_enabled">Use the assistant <small>A language model that explains things and suggests settings. It never touches the game, and the app works the same without it.</small></label>
+            <input class="switch" type="checkbox" id="assistant_enabled" data-setting="assistant_enabled">
+          </div>
+          <div id="assistant-settings" hidden>
+            <div class="row stacked">
+              <label for="assistant_url">Where it runs <small>Ollama: http://localhost:11434/v1 · LM Studio: http://localhost:1234/v1</small></label>
+              <input type="text" id="assistant_url" data-setting="assistant_url" spellcheck="false" autocomplete="off">
+            </div>
+            <p class="field-error" data-error-for="assistant_url"></p>
+            <div class="row stacked">
+              <label for="assistant_model">Which model <small>For example qwen3:8b</small></label>
+              <input type="text" id="assistant_model" data-setting="assistant_model" spellcheck="false" autocomplete="off" list="assistant-models">
+              <datalist id="assistant-models"></datalist>
+            </div>
+            <p class="field-error" data-error-for="assistant_model"></p>
+          </div>
+
+          <div id="assistant-body" hidden>
+            <div class="where">
+              <span id="assistant-where" class="badge">On this computer</span>
+              <span id="assistant-where-text" class="quiet"></span>
+            </div>
+            <div id="assistant-consent" class="consent" hidden>
+              <p id="assistant-consent-text"></p>
+              <p class="inline">
+                <button id="assistant-allow" class="button small" type="button">Allow sending to this computer</button>
+                <button id="assistant-withdraw" class="button small" type="button" hidden>Withdraw permission</button>
+              </p>
+            </div>
+            <p class="inline">
+              <button id="assistant-test" class="button small" type="button">Check the connection</button>
+              <button id="assistant-shared" class="button small" type="button">See what is shared</button>
             </p>
-            <p id="check-message" class="note" hidden></p>
-            <div id="look-result" hidden>
-              <img id="look-picture" class="result-picture" alt="What it sees of your game right now">
-              <p><b id="look-caption">This is what it sees.</b> Does it look like the picture above: your game, with water and no buttons or bars?</p>
-              <p class="answers">
-                <button id="look-yes" class="button primary" type="button">Yes, it does</button>
-                <button id="look-no" class="button" type="button">Not yet</button>
-              </p>
-              <p id="look-help" class="quiet" hidden>Fix it in the game, then press <b>Check my game</b> again. If <kbd>Alt</kbd>+<kbd>Z</kbd> opens something else on your computer, give <b>Toggle User Interface</b> another key in the game's Keybindings.</p>
+            <p id="assistant-test-result" class="quiet" role="status"></p>
+
+            <ol id="chat" class="chat" aria-live="polite"></ol>
+            <div id="suggestions" class="suggestions">
+              <button class="chip-button" type="button">Set me up: fishing is on 1, my lure is on 2 and lasts 10 minutes</button>
+              <button class="chip-button" type="button">It keeps missing bites. What should I check?</button>
+              <button class="chip-button" type="button">Make it use less of my computer</button>
             </div>
+            <form id="chat-form" class="chat-form">
+              <label class="visually-hidden" for="chat-input">Your question</label>
+              <textarea id="chat-input" rows="2" maxlength="4000" placeholder="Ask a question, or say how you want to fish"></textarea>
+              <button id="chat-send" class="button primary" type="submit">Send</button>
+            </form>
           </div>
-        </li>
-
-        <li id="step-cast">
-          <div class="step-head">
-            <h3>Try one cast</h3>
-            <button class="link" type="button" data-reopen="cast" hidden>Try again</button>
-          </div>
-          <div class="step-body" id="cast-body">
-            <p>It casts once in the game and clicks the bobber when it sees a bite. Then this page comes back and shows you what it clicked. Keep your hand off the mouse while it does.</p>
-            <p class="step-action"><button id="test-cast" class="button primary" type="button">Do one test cast</button></p>
-            <p id="cast-message" class="note" hidden></p>
-            <div id="cast-result" hidden>
-              <img id="cast-picture" class="result-picture" alt="The picture it was looking at, with a box around what it clicked">
-              <p><b>It clicked inside the green box.</b> Is that your bobber?</p>
-              <p class="answers">
-                <button id="cast-yes" class="button primary" type="button">Yes, it worked</button>
-                <button id="cast-no" class="button" type="button">No</button>
-              </p>
-              <p id="cast-help" class="quiet" hidden>Then it took something else for a bite. Check that the game looks like the picture in step 2, and try again.</p>
-            </div>
-          </div>
-        </li>
-      </ol>
-      <p id="guide-done" class="note" hidden>You are all set. Press <b>Start fishing</b> whenever you like.</p>
-    </fieldset>
-  </section>
-
-  <section class="card" id="live-block" aria-labelledby="preview-title" hidden>
-    <h2 id="preview-title">What it sees</h2>
-    <div class="preview-frame">
-      <img id="preview" alt="The latest picture it took of the game">
-    </div>
-    <p class="quiet">A white box is where it has found your bobber. A green box is a bite it would click. An orange box is something it noticed but would not click.</p>
-  </section>
-
-  <details class="card" id="clicks-block" hidden>
-    <summary>What it clicked <span id="clicks-count" class="count"></span></summary>
-    <p class="quiet">The picture it was looking at each time it clicked, newest first. Tap one to see it bigger.</p>
-    <ol id="clicks" class="clicks"></ol>
-  </details>
-
-  <details class="card" id="more">
-    <summary>More options</summary>
-    <p class="quiet">You can leave all of these alone.</p>
-    <p id="more-locked" class="note" hidden>Stop first to change these.</p>
-    <fieldset id="more-settings">
-      <legend class="visually-hidden">More options</legend>
-
-      <h3>Using a lure?</h3>
-      <div class="row">
-        <label for="lure_enabled">Put a lure on when it starts, and a new one each time it runs out.</label>
-        <input class="switch" type="checkbox" id="lure_enabled" data-setting="lure_enabled">
-      </div>
-      <div id="lure-options" hidden>
-        <div class="row">
-          <p>The key your lure is on.</p>
-          <button class="keycap" type="button" data-key-setting="lure_key" aria-label="Lure key">Choose a key</button>
         </div>
-        <p class="field-error" data-error-for="lure_key"></p>
-        <div class="row">
-          <label for="lure_minutes">A lure lasts</label>
-          <span class="with-unit"><input type="number" id="lure_minutes" data-setting="lure_minutes" min="1" max="240" inputmode="numeric"> minutes</span>
-        </div>
-        <p class="field-error" data-error-for="lure_minutes"></p>
-      </div>
+      </details>
 
-      <h3>How it spots a bite</h3>
-      <div class="choices" role="radiogroup" aria-label="How it spots a bite">
-        <label><input type="radio" name="spot_bites_by" value="both" data-setting="spot_bites_by"><span><b>Both ways</b><small>Works in every version</small></span></label>
-        <label><input type="radio" name="spot_bites_by" value="movement" data-setting="spot_bites_by"><span><b>By movement</b><small>For Classic; lightest</small></span></label>
-        <label><input type="radio" name="spot_bites_by" value="look" data-setting="spot_bites_by"><span><b>By its look</b><small>Cataclysm and later</small></span></label>
+      <div id="save-bar" class="save-bar" hidden>
+        <p id="save-summary" role="status"></p>
+        <span class="inline">
+          <button id="discard" class="button small" type="button">Discard</button>
+          <button id="save" class="button primary small" type="button">Save changes</button>
+        </span>
       </div>
-      <p class="quiet">By movement, it finds your bobber after each cast and watches it for the jolt of a bite. By its look, it recognises the spray, which it learnt from the Cataclysm version of the game.</p>
-      <p class="field-error" data-error-for="spot_bites_by"></p>
+    </section>
 
-      <h3>Go easier on my computer</h3>
-      <div class="choices" role="radiogroup" aria-label="How much of the game it watches">
-        <label><input type="radio" name="scan_area" value="full" data-setting="scan_area"><span><b>Watch the whole game</b><small>Works everywhere</small></span></label>
-        <label><input type="radio" name="scan_area" value="center75" data-setting="scan_area"><span><b>Watch the middle</b><small>Lighter</small></span></label>
-        <label><input type="radio" name="scan_area" value="center50" data-setting="scan_area"><span><b>Watch a small middle</b><small>Lightest</small></span></label>
-      </div>
-      <p class="quiet">With the lighter choices the bobber has to land in the middle. <b>Check my game</b> shows the area as a blue box.</p>
-      <p class="field-error" data-error-for="scan_area"></p>
+  </div>
 
-      <h3>Stop on its own</h3>
-      <div class="row">
-        <label for="stop_after_minutes">After this long <small>0 means keep going until I stop it</small></label>
-        <span class="with-unit"><input type="number" id="stop_after_minutes" data-setting="stop_after_minutes" min="0" max="1440" inputmode="numeric"> minutes</span>
-      </div>
-      <p class="field-error" data-error-for="stop_after_minutes"></p>
-      <div class="row">
-        <label for="stop_after_catches">After this many catches <small>A simple way to stop before your bags fill up. 0 means no limit.</small></label>
-        <span class="with-unit"><input type="number" id="stop_after_catches" data-setting="stop_after_catches" min="0" max="10000" inputmode="numeric"> catches</span>
-      </div>
-      <p class="field-error" data-error-for="stop_after_catches"></p>
-      <div class="row">
-        <label for="stop_after_misses">After this many casts in a row with no bite <small>Usually the wrong key, or the game is not zoomed in with the buttons and bars hidden. 0 means never.</small></label>
-        <span class="with-unit"><input type="number" id="stop_after_misses" data-setting="stop_after_misses" min="0" max="100" inputmode="numeric"> casts</span>
-      </div>
-      <p class="field-error" data-error-for="stop_after_misses"></p>
-      <div class="row">
-        <label for="pause_on_mouse_move">Let go when I move the mouse <small>Move the mouse and it pauses until you press Resume.</small></label>
-        <input class="switch" type="checkbox" id="pause_on_mouse_move" data-setting="pause_on_mouse_move">
-      </div>
+  <div class="column">
 
-      <h3>Keys in the game</h3>
-      <div class="row">
-        <label for="pause_hotkey">Pause</label>
-        <select id="pause_hotkey" data-setting="pause_hotkey" data-hotkeys></select>
+    <section class="card" aria-labelledby="preview-title">
+      <h2 id="preview-title">What it sees</h2>
+      <div class="preview-frame">
+        <img id="preview" alt="The latest picture it took of the game" hidden>
+        <p id="preview-empty" class="quiet">No picture yet. A picture is only taken while the game is the window in front.</p>
       </div>
-      <p class="field-error" data-error-for="pause_hotkey"></p>
-      <div class="row">
-        <label for="stop_hotkey">Stop</label>
-        <select id="stop_hotkey" data-setting="stop_hotkey" data-hotkeys></select>
-      </div>
-      <p class="field-error" data-error-for="stop_hotkey"></p>
+      <p id="preview-caption" class="quiet"></p>
+      <p class="quiet">A white box is where it has found your bobber. A green box is a bite it would click. An orange box is something it noticed but would not click.</p>
+    </section>
 
-      <h3>Fine tuning</h3>
-      <div class="row">
-        <label for="cast_seconds">Wait for a bite <small>How long before it casts again.</small></label>
-        <span class="with-unit"><input type="number" id="cast_seconds" data-setting="cast_seconds" min="5" max="60" inputmode="numeric"> seconds</span>
-      </div>
-      <p class="field-error" data-error-for="cast_seconds"></p>
-      <div class="row">
-        <label for="confidence">How sure it must be <small>For spotting a bite by its look. Lower it a little if it keeps missing bites.</small></label>
-        <span class="with-unit"><input type="number" id="confidence" data-setting="confidence" data-percent min="50" max="95" inputmode="numeric"> %</span>
-      </div>
-      <p class="field-error" data-error-for="confidence"></p>
-    </fieldset>
+    <details class="card" id="clicks-block" hidden>
+      <summary>What it clicked <span id="clicks-count" class="count"></span></summary>
+      <p class="quiet">The picture it was looking at each time it clicked in this session, newest first. Choose one to see it bigger.</p>
+      <ol id="clicks" class="clicks"></ol>
+    </details>
 
-    <h3>Ask the assistant <span class="optional">optional</span></h3>
-    <div class="row">
-      <label for="assistant_enabled">A helper that runs on your own computer. <small>It can explain things and suggest settings. It never touches the game.</small></label>
-      <input class="switch" type="checkbox" id="assistant_enabled" data-setting="assistant_enabled">
-    </div>
-    <div id="assistant-body" hidden>
-      <div class="row stacked">
-        <label for="assistant_url">Where it runs <small>Ollama: http://localhost:11434/v1 · LM Studio: http://localhost:1234/v1</small></label>
-        <input type="text" id="assistant_url" data-setting="assistant_url" spellcheck="false" autocomplete="off">
-      </div>
-      <p class="field-error" data-error-for="assistant_url"></p>
-      <div class="row stacked">
-        <label for="assistant_model">Which model <small>For example qwen3:8b</small></label>
-        <input type="text" id="assistant_model" data-setting="assistant_model" spellcheck="false" autocomplete="off" list="assistant-models">
-        <datalist id="assistant-models"></datalist>
-      </div>
-      <p class="field-error" data-error-for="assistant_model"></p>
-      <div class="assistant-test">
-        <button id="assistant-test" class="button small" type="button">Check the connection</button>
-        <span id="assistant-test-result" role="status"></span>
-      </div>
+    <details class="card" id="activity">
+      <summary>Activity</summary>
+      <ol id="log" class="log" aria-live="off"></ol>
+    </details>
 
-      <ol id="chat" class="chat" aria-live="polite"></ol>
-      <div id="suggestions" class="suggestions">
-        <button class="chip-button" type="button">Set me up: fishing is on 1, my lure is on 2 and lasts 10 minutes</button>
-        <button class="chip-button" type="button">It keeps missing fish. What should I check?</button>
-        <button class="chip-button" type="button">Make it use less of my computer</button>
-      </div>
-      <form id="chat-form" class="chat-form">
-        <label class="visually-hidden" for="chat-input">Your question</label>
-        <textarea id="chat-input" rows="2" maxlength="4000" placeholder="Ask a question, or say how you want to fish"></textarea>
-        <button id="chat-send" class="button primary" type="submit">Send</button>
-      </form>
-    </div>
-  </details>
-
-  <details class="card" id="activity">
-    <summary>What it has been doing</summary>
-    <ol id="log" class="log" aria-live="off"></ol>
-  </details>
+  </div>
 
 </main>
 
@@ -294,9 +445,35 @@
   <form method="dialog"><button class="button" type="submit">Close</button></form>
 </dialog>
 
+<dialog id="report-dialog" aria-labelledby="report-title">
+  <h2 id="report-title">Save a report</h2>
+  <p>This is everything the report holds. Your user name, your home folder and your computer's name have been taken out, and the address of your assistant is left out. Read it before you send it to anyone.</p>
+  <pre id="report-text" tabindex="0" aria-label="The text of the report"></pre>
+  <label class="check">
+    <input type="checkbox" id="report-pictures">
+    <span><b>Also include pictures of my game</b> <span id="report-pictures-count"></span>
+      <small id="report-pictures-what"></small></span>
+  </label>
+  <p class="dialog-actions">
+    <button id="report-cancel" class="button" type="button">Cancel</button>
+    <button id="report-save" class="button primary" type="button">Save the report</button>
+  </p>
+</dialog>
+
+<dialog id="shared-dialog" aria-labelledby="shared-title">
+  <h2 id="shared-title">What the assistant is sent</h2>
+  <p id="shared-where"></p>
+  <h3>Sent with each question</h3>
+  <ul id="shared-sent"></ul>
+  <h3>Never sent</h3>
+  <ul id="shared-never"></ul>
+  <h3>What would go with your next question, word for word</h3>
+  <pre id="shared-text" tabindex="0" aria-label="What would be sent"></pre>
+  <p id="shared-also" class="quiet"></p>
+  <form method="dialog" class="dialog-actions"><button class="button" type="submit">Close</button></form>
+</dialog>
+
 <footer class="foot">
-  <span>Not working as it should? <button id="report" class="link" type="button">Save a report</button> and send that file to whoever is helping you.</span>
-  <span id="report-message" hidden></span>
   <span>Using a bot is against Blizzard's rules and can get an account closed. Use it at your own risk.</span>
   <span id="version"></span>
 </footer>

@@ -33,7 +33,7 @@ def test_save_keeps_every_change_or_none_of_them(app):
 
     assert status == 200 and reply['saved'] is False
     assert reply['errors'] == {'confidence': 'must be between 50% and 95%'}
-    assert reply['labels'] == {'confidence': 'How sure it must be'}
+    assert reply['labels'] == {'confidence': 'Score needed to count as a bite'}
     assert (settings_of(app).cast_seconds, settings_of(app).fishing_key) == (20, '')   # the two good ones were not kept either
 
     status, reply = post(app, '/api/settings/save', {'changes': {'cast_seconds': 30, 'confidence': 0.7, 'fishing_key': 'f'}})

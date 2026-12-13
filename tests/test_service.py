@@ -372,7 +372,7 @@ def test_a_stop_by_a_safeguard_is_marked_as_one(service, platform):
 
     snapshot = service.snapshot()
     assert snapshot['stopped_by_safeguard'] is True
-    assert snapshot['message'].startswith('Stopped: no bite on the last cast.')
+    assert snapshot['message'].startswith('Stopped: no bite seen on the last cast.')
 
     service.store.update({'stop_after_misses': 0})
     service.start()

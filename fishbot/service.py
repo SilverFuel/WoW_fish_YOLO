@@ -24,7 +24,7 @@ from pathlib import Path
 from fishbot import __version__, keys, report
 from fishbot.engine import FishingBot, Stats, StopRequest
 from fishbot.platforms import GameWindowNotFound
-from fishbot.settings import RANGES, Settings, is_this_computer, other_computer, problems_before_start
+from fishbot.settings import LABELS, RANGES, Settings, is_this_computer, other_computer, problems_before_start
 from fishbot.vision import Vision, looks_blank, render_preview
 
 HOTKEY_POLL_SEC = 0.03
@@ -42,9 +42,10 @@ NO_PICTURE_NOT_IN_FRONT = ('The game did not come to the front, so no picture wa
 class Session:
     """One press of Start, Practice or the test cast, from the moment it was asked for."""
 
-    def __init__(self, kind, limit_minutes=0):
+    def __init__(self, kind, limit_minutes=0, keys=None):
         self.kind = kind  # 'fishing', 'practice' or 'test'
         self.limit_minutes = limit_minutes
+        self.keys = keys or {}  # the stop and pause keys this session listens for, whatever is saved later
         self.id = f'{time.strftime("%Y%m%d-%H%M%S")}-{secrets.token_hex(2)}'
         self.started = time.time()
         self.started_at = time.monotonic()  # where the time limit counts from
@@ -144,7 +145,8 @@ class BotService:
             if missing:
                 return missing
 
-            session = Session('practice' if practice else 'test' if test else 'fishing', settings.stop_after_minutes)
+            session = Session('practice' if practice else 'test' if test else 'fishing', settings.stop_after_minutes,
+                              {'stop': settings.stop_hotkey, 'pause': settings.pause_hotkey})
             self._session, self._window = session, window
             self._starting = True
             self._pause_while_starting = False
@@ -625,6 +627,9 @@ class BotService:
                 'game': game,
                 # '' while the pause and stop keys can be read; otherwise why not, for as long as the session runs.
                 'hotkeys_problem': self._hotkeys_problem if self.running else '',
+                # The keys that stop and pause it right now: a running session keeps the ones it started with.
+                'keys_in_use': (dict(session.keys) if self.running and session is not None
+                                else {'stop': settings.stop_hotkey, 'pause': settings.pause_hotkey}),
                 'clicks': [{name: value for name, value in click.items() if name != 'picture'}
                            for click in reversed(self._clicks)],
                 'stats': dict(asdict(stats), elapsed_seconds=round(elapsed),
@@ -633,6 +638,7 @@ class BotService:
                                           if sighting is not None and self._method != 'movement' else None)),
                 'settings': settings.to_dict(),
                 'defaults': Settings().to_dict(),
+                'labels': dict(LABELS),
                 'ranges': {name: list(limits) for name, limits in RANGES.items()},
                 'profiles': self.store.profiles(),
                 'has_backup': self.store.has_backup(),

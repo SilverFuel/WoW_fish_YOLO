@@ -1,0 +1,122 @@
+# What changed
+
+## 2.1.0
+
+A review of version 2.0.0 for reliability, privacy and honesty about what the app knows. Ten defects were
+reproduced before anything was changed, with `tools/review_checks.py`, which you can run yourself. None of
+them can be reproduced in this version.
+
+**Not yet run on Windows or a Mac.** This version was prepared and tested on Linux, against the pretend game
+and stand-ins. The automatic checks on Windows and macOS run when it is published to GitHub, and that has not
+happened yet. Until they pass, treat everything specific to Windows and macOS in this version as untested.
+See [Details](docs/details.md#what-has-and-has-not-been-tested).
+
+### Fixed: stopping
+
+- **The stop key was ignored while it was starting up.** `F9` pressed while the model and the controls were
+  loading did nothing, and a cast followed. The keys are now listened for before anything is loaded, and a
+  stop asked for at any moment is kept until it is acted on.
+- **Input could follow a stop.** Every key press and click now goes through one gate that checks for a stop
+  first. A stop waits, for up to a second, for a key press that is already under way.
+- **A stop key that cannot be read was silent.** The bar at the top now says so and points at the Stop button.
+
+### Fixed: time limits
+
+- **The time limit was only looked at between casts.** With a one-minute limit, a click was still sent at
+  63 seconds, and a session that was paused or waiting for the game ran on for ever. The limit is now one
+  fixed moment, counted from when you press Start, and it is checked in every state and before every key
+  press and click. **Paused time counts.**
+
+### Fixed: the test cast
+
+- **A test cast could cast twice.** If the game lost the front during the one cast, it cast again. A test
+  cast now presses the fishing key once at most. Its result is one of: clicked, no bite seen, interrupted
+  (with the reason), or stopped. It never tries again by itself.
+
+### Fixed: privacy
+
+- **A picture was taken although the game was not in front**, and it went into the report. A picture is now
+  only taken while the game is checked to be the window in front, and checked again right after; a picture
+  that fails either check is thrown away without being shown or kept.
+- **Reports always included pictures.** A report is now text only unless you tick **Also include pictures of
+  my game**. The report window shows the text before it is saved.
+- **Reports named you.** The text of a report now leaves out your user name, your computer's name and your
+  home folder, and the titles of other windows.
+- **Two sessions were mixed in one report.** Every session has its own identifier, and a report covers one
+  session. A picture left from an earlier session is cleared when a new one starts.
+- **New:** Erase diagnostic history, under Diagnostics.
+
+### Fixed: what the numbers say
+
+- **"Caught" counted clicks.** The app cannot see whether a fish was caught, so it no longer says so. It
+  counts casts, clicks on the bobber, casts with no bite seen, and interrupted casts. The setting "Stop after
+  this many catches" is now "Stop after this many clicks on the bobber"; your saved value is carried over.
+- **A bite spotted by movement was shown as "0% sure".** Each click now says how it was spotted: by its look,
+  with the vision model's score, or by movement, as so many times what a bite takes. Neither is presented as
+  a chance of being right.
+- **Practice did not say that it goes by look only.** It does now, on the page and in the documents.
+
+### Faster and lighter
+
+- **The vision model is only loaded when it is needed**, and let go when a session ends. Spotting bites by
+  movement alone no longer loads it at all.
+- **Turning a captured screen into a picture is about 40 times faster**, with the identical result. At
+  3840 x 2160 that was about 41 ms of every look.
+- The small pictures kept for a report and drawn for the page are made faster.
+- **New:** Measure speed, under Performance, and `tools/benchmark.py`: what one look costs on your computer,
+  measured on made-up pictures without the game. See [How fast it is](docs/performance.md), with the
+  before-and-after table in [performance-results.md](docs/performance-results.md).
+
+### The page
+
+- A new dark page that shows at a glance: the status, the game, the mode, how bites are spotted, the session
+  time and time left, and the four counts. Start, Practice, Pause and Stop stay in view, with the stop key.
+- Settings in six sections: General, Detection, Performance, Session limits, Diagnostics, AI assistant.
+- Changes are collected and saved together, or not at all. Unsaved changes are listed. A value out of range
+  is marked where you typed it.
+- Profiles, export and import, restore defaults, and undo the last save.
+- Closing the browser no longer stops or disturbs a session. The keys and the limits keep working.
+
+### The assistant
+
+- It cannot change the stop key, the pause key, the mouse safeguard or its own settings, and it cannot switch
+  a limit off.
+- Nothing is sent to another computer until you allow that address. The page shows whether the assistant is
+  on this computer or another one, and **See what is shared** shows the exact text.
+- It is never sent a picture. Activity lines have your names taken out before they are sent.
+- Its suggestions are checked like your own typing, and applied only when you press the button.
+
+### Setting up
+
+- **Every part is installed at one exact, tested version.** Before, each start could bring newer versions
+  of everything.
+- **An update is built beside the set-up you have** and only takes its place once it has passed a check.
+  If it fails, the old set-up is kept and used.
+- The starters refuse, before downloading, a Python that is too old or 32-bit, and a Mac older than macOS 15.
+- **Only one copy runs at a time.** A second start opens the page of the first.
+- Closing the text window, logging off or shutting down stops fishing first.
+- `bot.py --check` checks a set-up without starting anything.
+- **The settings file has a version.** A file from 2.0 is brought up to date and the original is kept beside
+  it. A file that cannot be used is put aside, never deleted.
+
+### Measuring
+
+- **New:** `tools/evaluate.py` measures how well bites are spotted, away from the game: on recorded videos,
+  your own screenshots, labelled pictures and repeatable made-up scenes. See
+  [Measuring how well it spots bites](docs/evaluation.md).
+- `tools/review_checks.py` tries to reproduce the ten defects above against any copy of the project.
+
+### Removed
+
+- **The junk-deleting macro** is gone from the documents. It was never tested in the game, and it deletes
+  items for good.
+
+### Needs a newer system than before
+
+- On a Mac, macOS 15 or newer. One of the pinned parts is not made for older ones. A set-up you already have
+  keeps working.
+
+## 2.0.0
+
+The version this review started from: Windows and Mac, a page in the browser, the ONNX model, safeguards,
+guided set-up, and spotting a bite by movement as well as by its look.

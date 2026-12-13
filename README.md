@@ -11,17 +11,19 @@ You run it from one page in your browser, on Windows or Mac. Everything stays on
 
 1. **Get Python 3.13** (it is free) from [python.org](https://www.python.org/downloads/). Choose version
    **3.13**, not the very newest one, which is too new for this. On Windows, tick **Add python.exe to PATH**
-   in the installer.
+   in the installer. On a Mac it needs macOS 15 or newer.
 2. **Get this folder** and unzip it somewhere you can find it again.
 3. **Double-click the starter** inside the folder:
    - Windows: `Start on Windows.bat`
    - Mac: `Start on Mac.command`
 
 The first time, it sets itself up. That takes a few minutes and needs the internet once. Then the page opens
-in your browser. Leave the small text window open while you fish. Double-clicking the starter again brings
-the same page back instead of starting a second copy.
+in your browser. Leave the small text window open while you fish. Only one copy runs at a time:
+double-clicking the starter again brings the same page back.
 
-More on installing, updating and going back to the set-up that worked: [Installing](docs/install.md).
+Every part it needs is installed at one exact, tested version, in a folder of its own inside this one. When a
+new version of the app needs other parts, the set-up you have is kept until the new one has been checked.
+More: [Setting up and updating](docs/install.md).
 
 ## First use
 
@@ -106,7 +108,7 @@ it keeps clicking the same spot. The page says why. Then:
 
 ## More
 
-- [Installing](docs/install.md): set-up, updating, backing up, starting over
+- [Setting up and updating](docs/install.md): what the starter does, updating, going back, starting over
 - [Help](docs/help.md): when something is not working, Mac permissions, the optional assistant
 - [How it keeps you safe](docs/safeguards.md): what it checks before it clicks, and what it cannot do
 - [Measuring how well it spots bites](docs/evaluation.md): with recordings and screenshots, away from the game

@@ -320,6 +320,8 @@ def main(argv=None):
             return 1
 
         store = SettingsStore(settings_path, platform.SYSTEM)
+        for notice in store.notices:  # a settings file that was brought up to date, or could not be used
+            print(notice)
         try:
             _, errors = store.update(changes_from(args))
         except OSError as error:

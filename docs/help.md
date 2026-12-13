@@ -14,13 +14,27 @@ offer to open it, go to System Settings > Privacy & Security, scroll down, and p
 button there gives you the very newest Python, which is too new for this, so pick 3.13 from the list of
 versions. On Windows, tick **Add python.exe to PATH** in the installer. Then double-click the starter again.
 
-**Setting up does not finish.** Check your internet connection and try again. If the text window says your
-Python may be too new, install Python 3.13 as well. You do not have to remove the one you have: the starter
-picks the one that works.
+**Setting up does not finish.** The text window says why in one sentence, and `setup-log.txt` in the app's
+folder has the details. Most often it is the internet connection: check it and double-click the starter
+again. If you already had a set-up that worked, it is left as it was and the app starts with it. If the
+window says your Python may be too new, install Python 3.13 as well. You do not have to remove the one you
+have: the starter picks the one that works. Every message is explained in
+[Setting up and updating](install.md).
+
+**It says an update is waiting, but the app is still running.** Press **Quit** on the page, then double-click
+the starter again.
+
+**It says a part it needs is missing or broken.** Double-click the starter again. It builds a fresh set-up
+and keeps the old one until the new one works.
+
+**I want to check the set-up myself.** In the app's folder: `.venv\Scripts\python.exe bot.py --check` on
+Windows, `.venv/bin/python bot.py --check` on a Mac.
 
 Which Pythons work: 3.13 is the one this is tested with, along with 3.11. Python 3.12 should work the same, and
 so should 3.14 on Windows and on Macs with an Apple chip: the parts this needs are published for them, but
 those two are not part of the automatic tests. Anything newer has to wait until the parts this needs catch up.
+On a Mac with an Intel chip it has to be 3.11, 3.12 or 3.13, and any Mac needs macOS 15 or newer; the
+starter says so before it downloads anything.
 
 **My Mac asks to install "command line developer tools".** Press Cancel. That is your Mac looking for Python.
 Install Python 3.13 from python.org instead, then double-click the starter again.
@@ -194,7 +208,8 @@ are not working, use the **Stop** button. On a Mac, see [On a Mac](#on-a-mac) ab
 to bring the page back. To close the app, press **Quit** on the page, or close the text window.
 
 **It says it is already running.** Only one copy runs at a time. Double-clicking the starter again brings back
-the page of the copy that is running.
+the page of the copy that is running. If it says the copy runs in a text window without a page, that copy
+was started with `--console`: close it first.
 
 ## The assistant (optional)
 

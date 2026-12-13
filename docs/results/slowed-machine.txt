@@ -1,0 +1,89 @@
+The tests of version 2.1.0 on a machine slowed down on purpose.
+Made on Linux (4 shared processors), Python 3.13.18, against the pretend game. Nothing real was captured, pressed or clicked.
+The tests were held to two processor cores, and busy programs were held to the same two:
+
+    taskset -c 0,1 python -c "while True: pass" &        (twice for the first run, four times for the second)
+    taskset -c 0,1 python -m pytest tests -q -rf --durations=8
+
+Why: three tests failed on GitHub's Windows and Mac machines that had passed there before. Each allowed a fixed
+length of time for something a busy machine did more slowly. This looks for more of the kind without waiting
+for GitHub to find them one at a time. It is a slowed Linux machine and not one of GitHub's, so a run without
+failures here does not prove that none is left.
+
+
+===== First run: two busy programs on the same two cores =====
+The three tests that had failed on GitHub were already corrected. One more test failed, and was then corrected.
+
+........................................................................ [  8%]
+........................................................................ [ 17%]
+........................................................................ [ 26%]
+........................................................................ [ 35%]
+........................................................................ [ 43%]
+........................................................................ [ 52%]
+.........sss............................................................ [ 61%]
+.................F........s............................................. [ 70%]
+........................................................................ [ 78%]
+........................................................................ [ 87%]
+........................................................................ [ 96%]
+.............................                                            [100%]
+=================================== FAILURES ===================================
+________ test_processor_time_goes_up_with_work_and_hardly_with_waiting _________
+
+    def test_processor_time_goes_up_with_work_and_hardly_with_waiting():
+        started = resources.cpu_seconds()
+        time.sleep(0.2)
+        waited = resources.cpu_seconds() - started
+        deadline = time.perf_counter() + 0.2
+        while time.perf_counter() < deadline:
+            sum(range(1000))
+        worked = resources.cpu_seconds() - started - waited
+    
+        assert waited < 0.15
+>       assert worked > 0.1
+E       assert 0.09941202299998508 > 0.1
+
+tests/test_resources.py:48: AssertionError
+============================= slowest 12 durations =============================
+30.70s call     tests/test_endurance.py::test_a_longer_run_keeps_its_memory_and_its_threads_level
+20.49s call     tests/test_endurance.py::test_every_kind_of_session_can_follow_every_other
+17.56s call     tests/test_endurance.py::test_starting_and_stopping_over_and_over_leaves_nothing_behind[both]
+17.13s call     tests/test_endurance.py::test_starting_and_stopping_over_and_over_leaves_nothing_behind[movement]
+15.67s call     tests/test_endurance.py::test_the_pictures_kept_for_a_report_have_an_upper_limit
+14.83s call     tests/test_vision.py::test_both_ways_another_anglers_bite_is_left_alone_and_ours_is_still_clicked
+14.83s call     tests/test_server_settings.py::test_a_browser_that_goes_away_mid_request_leaves_no_trace_and_breaks_nothing
+13.52s call     tests/test_benchmark.py::test_the_watch_area_is_what_gets_measured
+13.47s call     tests/test_service.py::test_by_movement_alone_it_fishes_without_the_model_having_a_say
+13.18s call     tests/test_evaluation.py::test_a_made_up_video_is_written_with_its_labels_and_measured
+12.09s call     tests/test_motion.py::test_the_bobber_and_the_bite_are_found_in_a_picture_wider_than_16_to_9[size0]
+12.02s call     tests/test_service.py::test_a_stop_by_a_safeguard_is_marked_as_one
+=========================== short test summary info ============================
+FAILED tests/test_resources.py::test_processor_time_goes_up_with_work_and_hardly_with_waiting
+1 failed, 816 passed, 4 skipped in 684.06s (0:11:24)
+
+
+===== Second run: four busy programs on the same two cores, after that correction =====
+Here the tests were left about a quarter of one processor core.
+
+........................................................................ [  8%]
+........................................................................ [ 17%]
+........................................................................ [ 26%]
+........................................................................ [ 35%]
+........................................................................ [ 43%]
+........................................................................ [ 52%]
+.........sss..................................................Started. This is the pretend game, so use the buttons on this page to pause and stop.
+.......... [ 61%]
+..........................s............................................. [ 70%]
+........................................................................ [ 78%]
+........................................................................ [ 87%]
+........................................................................ [ 96%]
+.............................                                            [100%]
+============================= slowest 8 durations ==============================
+31.09s call     tests/test_endurance.py::test_a_longer_run_keeps_its_memory_and_its_threads_level
+27.04s call     tests/test_vision.py::test_both_ways_another_anglers_bite_is_left_alone_and_ours_is_still_clicked
+23.61s call     tests/test_endurance.py::test_every_kind_of_session_can_follow_every_other
+20.66s call     tests/test_endurance.py::test_the_pictures_kept_for_a_report_have_an_upper_limit
+20.18s call     tests/test_evaluation.py::test_a_made_up_video_is_written_with_its_labels_and_measured
+18.83s call     tests/test_benchmark.py::test_the_watch_area_is_what_gets_measured
+18.18s call     tests/test_endurance.py::test_starting_and_stopping_over_and_over_leaves_nothing_behind[both]
+17.74s call     tests/test_endurance.py::test_starting_and_stopping_over_and_over_leaves_nothing_behind[movement]
+817 passed, 4 skipped in 859.10s (0:14:19)

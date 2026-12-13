@@ -19,9 +19,11 @@ still open. It is written to be read without the code.
   the game.** When you said to, the branch was pushed to your fork, and GitHub ran the tests, the starters
   and the desktop check on Windows, on a Mac with an Apple chip and on an Intel Mac. **The first run failed
   on both systems**, in six of its twelve parts. What it found is in part 1 and is corrected. The fifth run
-  passed in all twelve. A sixth run of the very same code then failed in one test on the Mac, a test that
-  depended on how well that machine keeps time; that test is corrected too. The state of the latest run is
-  on the **Actions** page of the branch on GitHub.
+  passed in all twelve. A sixth and a seventh run then failed in three tests that had passed on the same
+  machines before. Each of them allowed a fixed length of time for something a busy machine did more
+  slowly. Those three are corrected, and so are three more of the same kind, found here by running the
+  tests on a machine slowed down on purpose and by reading them. The app was not at fault in any of the six.
+  The state of the latest run is on the **Actions** page of the branch on GitHub.
 - **The branch `review/2.1.0` is on your fork, and nothing else was published.** No pull request was opened,
   and `master` is untouched. After the first push, each correction below was pushed to the same branch, so
   that the Windows and macOS checks could run on it. Version 2.0.0 is kept as the tag
@@ -143,8 +145,11 @@ knowing about, because they show what the checks are good for, and where they we
 
 Everything up to here was done on Linux. When the branch was pushed, GitHub ran the checks on Windows and
 macOS for the first time, and six of the twelve parts failed. None of this had shown on Linux. It took five
-runs to get from six failures to none: three, then one, then one, then none. A sixth run, of the same code
-with only these documents changed, failed again in one test on the Mac. That one is the fifth test below.
+runs to get from six failures to none: three, then one, then one, then none. Then the tests themselves
+turned out to be the weak point. A sixth run, of the same code with only these documents changed, failed in
+one test on the Mac. A seventh failed in two others, one on Windows and one on the Mac. All three had passed
+on the same machines before. They are the last three in the list of tests below. What was done so that the
+next one is not found the same way comes after that list.
 
 Two of the findings were in 2.0.0 as well and are numbered above: the 35 seconds (31) and the lines that
 were held back (32). The rest were faults in the new work:
@@ -176,15 +181,15 @@ were held back (32). The rest were faults in the new work:
   What the dialog said cannot be read from a build machine. So this is a likely connection and not a proven
   one, and one more reason the question is no longer asked.
 
-**Five tests were wrong, not the app.** Each tested something beside the thing it was named for, and that
-showed on a different machine:
+**Six tests failed on those machines and were wrong, not the app.** Each tested something beside the thing
+it was named for, and that showed on a different machine:
 
 - The endurance test expected the system's count of threads to be exactly the same before and after.
   Windows ended one of its own threads during the run. It now expects that the app has started no thread of
   its own that is still there, and that the system's count has not climbed.
-- The same test expected at most two looks to be dropped, whatever the cause. It now expects no look to run
-  over its time, and no looks missing but the ones the computer took by waking the program late. On a
-  machine that keeps time that is the same check as before. On one that does not, it asks less than before.
+  The same test also expected at most two looks to be dropped, whatever the cause. It now expects no look
+  to run over its time, and no looks missing but the ones the computer took by waking the program late. On
+  a machine that keeps time that is the same check as before. On one that does not, it asks less than before.
 - The test that two sessions do not share pictures compared how many pictures and clicks each one had. On
   the slowest Windows machine one pretend cast saw no bite and ran its full length, which made the counts
   differ. It now looks for the first session's pictures among the second's, which is the defect itself. Why
@@ -192,7 +197,6 @@ showed on a different machine:
 - The test that Quit still works when the page has gone hung up in a way that makes Windows throw the request
   away before the app has read it. For this one case it now hangs up the ordinary way. The abrupt way is
   still used by the tests it was written for.
-
 - The test that a short tap of the stop key during start-up is enough held the key for 0.12 seconds. In one
   of six runs, the Mac machine did not let the part of the app that listens for the keys run for that long,
   and the tap was missed. The test now holds the key until the app has looked at it twice, and lets go long
@@ -202,10 +206,44 @@ showed on a different machine:
   checked whether loading the real vision model can hold the listener up in the same way on any computer.
   Measured here three times: the longest gap between two looks at the keys was 50 ms while the model loaded,
   where 30 ms is usual. See part 5 for what follows from reading the keys this way.
+- The test that erasing the history during a session keeps the session going looked for the picture of the
+  next click at the moment that click was counted. The app counts a click first and stores its picture a
+  few thousandths of a second later. On Windows the test looked in between. It now waits for the picture.
+  Tried here: with the storing made slow, the test as it was fails and the corrected one passes; and the
+  corrected one fails if nothing is kept after an erase, or if the erase stops the session.
+- The test that a test cast which loses the front does not cast again took the game from the front for 0.6
+  seconds and expected the app to notice. The app asks whether the game is in front before and after each
+  look, so a loss that begins and ends within one look is not seen. That was reproduced here by making one
+  look last 1.1 seconds or more: the test then fails just as it did on the Mac machine, with the cast going
+  on to its bite and the fishing key pressed once. That a look took that long on the Mac machine in that run
+  was not measured; a look by the vision model usually takes 0.6 seconds there. The test now keeps the game
+  from the front until the app has noticed, and then checks what it is named for, that the fishing key is
+  not pressed a second time. With the old behaviour put back, where an interrupted test cast is cast again,
+  it fails. Part 5 has the limit this shows.
 
-A sixth test, written during this very work for the late waking, expected the test machine to keep time.
+One more test, written during this very work for the late waking, expected the test machine to keep time.
 The Mac machine did not, and measured 99.8 ms where the test allowed 80. It now expects at least what it
 adds itself.
+
+**After the seventh run the tests were put under load here, instead of waiting for GitHub to find the next
+one.** The last three failures have one thing in common: a test allowed a fixed length of time for
+something the app does beside its main work, and a busy machine took longer. Two things were done about it.
+
+- The whole suite was run on a machine slowed down on purpose: held to two of its processor cores, and those
+  shared with busy programs. Shared with two, 816 of the 817 tests passed. The one that failed was of the
+  same kind: the test that processor time goes up with work did 0.2 seconds of work by the clock, which on
+  the shared machine came to just under 0.1 seconds of processor time. It now works until the processor
+  time shows. After that, shared with four busy programs, which left the tests about a quarter of one core,
+  all 817 passed. Both runs are in `docs/results/slowed-machine.txt`. A slowed Linux machine is not one of
+  GitHub's Windows or Mac machines, so this does not prove that no such test is left.
+- Every fixed wait in the tests was read. Two more made the same kind of assumption and were corrected
+  before they failed anywhere. The test of the pause key waited half a second for the app to see the key
+  come up; it now counts how often the app has asked about the key. The test that the time limit counts
+  from the moment Start was pressed allowed 0.3 seconds for Start to answer; it now checks that the moment
+  was taken before Start answered, which is the thing itself.
+
+Each of these corrected tests was run with its defect put back, and fails then. None of them needed a
+change to the app.
 
 ## 2. Every defect that was corrected, and the test that guards it
 
@@ -247,10 +285,11 @@ refused the second copy all the same, but the search is now right by itself. The
 
 No test was deleted: all 246 test functions of 2.0.0 are still there under the same names. Where a test
 checked something that was itself the defect (the count that was called "caught", for example), what it
-expects was changed to the corrected behaviour. Five tests were changed after the runs on Windows and macOS;
-part 1 says how and why for each. One of them, the endurance test, now asks less than before on a computer
-that wakes programs late, and the same as before on any other. Another, the short tap of the stop key, no
-longer says how short a tap may be in seconds; part 5 does. No other test was loosened.
+expects was changed to the corrected behaviour. Nine tests were corrected after the runs on Windows and
+macOS without the app being at fault; part 1 says how and why for each. One of them, the endurance test, now
+asks less than before on a computer that wakes programs late, and the same as before on any other. Two no
+longer put a number of seconds on something: how short a tap of the stop key may be, and how short a loss of
+the front is still noticed. Part 5 says what those are instead. No other test was loosened.
 
 ## 3. Speed, before and after
 
@@ -439,6 +478,11 @@ The full tables, what each number means and how to repeat the runs are in
   0.03 seconds, shorter than a key can be tapped. On one of GitHub's Mac machines the gap was once longer
   than 0.12 seconds, and a tap of that length was missed. If a tap of `F9` does nothing, hold it a moment
   longer. The **Stop** button on the page does not depend on any of this.
+- **Whether the game is in front is asked before and after each look, and again right before every key
+  press and click.** If another window comes to the front and goes again within a single look, the app
+  does not notice, and the cast carries on. Nothing is pressed or clicked in that time. A look takes between
+  a hundredth of a second and about 0.6 seconds, depending on how bites are spotted and on the computer
+  (part 3).
 - **It cannot see your bags, your catch or the fish.** It counts what it did, never what you got.
 - **Short random waits around the click are inherited from the original** and were left exactly as they
   were. Nothing was added to make the app harder for the game to notice, and nothing reads the game's memory,
@@ -511,7 +555,7 @@ In the order they would help most:
 | Installation instructions | `docs/install.md` |
 | Troubleshooting | `docs/help.md` |
 | The changelog | `CHANGELOG.md` |
-| The test results | In `docs/results/`: `tests.txt`, `page-check.txt`, `starter-check.txt`, `setup-check.txt`, `review-checks-2.0.0.txt`, `review-checks-2.1.0.txt`, and `github-checks.txt` for the runs on Windows and macOS |
+| The test results | In `docs/results/`: `tests.txt`, `page-check.txt`, `starter-check.txt`, `setup-check.txt`, `review-checks-2.0.0.txt`, `review-checks-2.1.0.txt`, `slowed-machine.txt`, and `github-checks.txt` for the runs on Windows and macOS |
 | Speed before and after | `docs/performance-results.md`, with `docs/results/speed-2.0.0.json` and `speed-2.1.0.json` |
 | Bite spotting before and after | `docs/evaluation.md`, with `docs/results/scenarios-2.0.0.json` and `scenarios-2.1.0.json` |
 | Defects found, defects corrected, limits, what was not verified, roadmap | This page |

@@ -39,8 +39,10 @@ def test_processor_time_goes_up_with_work_and_hardly_with_waiting():
     started = resources.cpu_seconds()
     time.sleep(0.2)
     waited = resources.cpu_seconds() - started
-    deadline = time.perf_counter() + 0.2
-    while time.perf_counter() < deadline:
+    # Work until it shows, however long that takes by the clock: on a machine shared with other programs,
+    # 0.2 seconds of trying came to less than 0.1 seconds of processor time, and that is not a fault here.
+    deadline = time.perf_counter() + 30
+    while resources.cpu_seconds() - started - waited <= 0.1 and time.perf_counter() < deadline:
         sum(range(1000))
     worked = resources.cpu_seconds() - started - waited
 

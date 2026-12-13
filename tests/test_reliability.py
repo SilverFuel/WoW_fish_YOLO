@@ -467,8 +467,11 @@ def test_a_test_cast_that_loses_the_front_does_not_cast_again(service, platform)
     assert wait_for(lambda: len(presses(platform)) == 1, timeout=15)
     time.sleep(1.5)
 
-    platform.window.foreground = False     # the game loses the front for a moment, then gets it back
-    time.sleep(0.6)
+    # The game loses the front, and has it back as soon as the app has noticed. How soon that is, is not
+    # for this test to say: the app asks at each look, and on a slow machine one look once outlasted the
+    # 0.6 seconds this test used to allow, so the loss was never seen and the cast went on to its bite.
+    platform.window.foreground = False
+    assert wait_for(lambda: service.snapshot()['stats']['interrupted'] == 1, timeout=30)
     platform.window.foreground = True
 
     assert wait_for(lambda: not service.running, timeout=30)
@@ -669,12 +672,13 @@ def test_the_service_counts_the_limit_from_the_request_not_from_when_loading_end
     release = slow_to_load(platform)
     before = time.monotonic()
     service.start()
+    returned = time.monotonic()
     time.sleep(0.5)
     left_while_loading = service.snapshot()['session']['seconds_left']
     release.set()
     assert wait_for(lambda: service.snapshot()['state'] == 'fishing')
 
-    assert before <= asked['started_at'] <= before + 0.3        # the moment Start was pressed
+    assert before <= asked['started_at'] <= returned            # the moment Start was pressed, taken before it answered
     assert asked['built'] - asked['started_at'] >= 0.5          # and loading time came off the limit
     assert asked['stop_request'] is service._session.stop
     assert left_while_loading is not None and left_while_loading <= 30 * 60
@@ -751,7 +755,8 @@ def test_erasing_while_it_runs_keeps_the_session_going(service, platform):
 
     assert service.running
     assert wait_for(lambda: service.snapshot()['stats']['clicks'] >= 2, timeout=30)
-    assert len(service.snapshot()['clicks']) >= 1
+    # A click is counted first and its picture is kept a moment later, so wait for the picture.
+    assert wait_for(lambda: len(service.snapshot()['clicks']) >= 1, timeout=10)
 
 
 # ===== Found on the way: the model is only loaded when it is needed =====

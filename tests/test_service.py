@@ -1,4 +1,5 @@
 """The background service, driven through the simulated game with the real detector."""
+import collections
 import threading
 import time
 
@@ -18,6 +19,7 @@ class DemoPlatform:
     def __init__(self, bite_after=(2.1, 2.3)):  # a bite sooner than 2 s after casting counts as suspicious
         self.game = demo.DemoGame(bite_after=bite_after)
         self.keys_down = set()
+        self.key_asks = collections.Counter()   # how often the app asked about each key
         self.window_missing = False
         self.missing_permissions = []
         self.brought_back = []
@@ -37,6 +39,7 @@ class DemoPlatform:
         return demo.DemoWindow()
 
     def key_is_down(self, name):
+        self.key_asks[name] += 1
         return name in self.keys_down
 
     def permission_problems(self):
@@ -413,7 +416,8 @@ def test_hotkeys_pause_and_stop_the_session(service, platform):
     assert service.snapshot()['state'] == 'paused'
 
     platform.keys_down = set()
-    time.sleep(0.5)  # long enough for the poller to see the key come up, even on a busy machine
+    asked = platform.key_asks['f8']
+    assert wait_for(lambda: platform.key_asks['f8'] >= asked + 2)   # the app has seen the key come up, however busy the machine
     platform.keys_down = {'f8'}
     assert wait_for(lambda: service.snapshot()['state'] == 'fishing')
 

@@ -5,6 +5,9 @@
 A report (the page's "Save a report") holds the last casts as small pictures. This prints, for
 every picture, how sure the detector was when it happened and how sure it is now, and where it
 looked. With a folder given, it also saves each cast's surest pictures with the box drawn in.
+
+The report has to have been saved with its pictures. To have the casts counted as well (spotted in
+time or not, by each way of spotting a bite), use: python tools/evaluate.py report <the same file>
 """
 import io
 import json
@@ -28,7 +31,19 @@ def main():
     if len(sys.argv) < 2:
         print(__doc__)
         return 2
-    archive = zipfile.ZipFile(sys.argv[1])
+    try:
+        archive = zipfile.ZipFile(sys.argv[1])
+    except (OSError, zipfile.BadZipFile) as error:
+        print(f'{sys.argv[1]} could not be opened as a report ({error}).', file=sys.stderr)
+        return 2
+    names = archive.namelist()
+    if not any(name.startswith('casts/') and name.lower().endswith('.jpg') for name in names):
+        # Nothing to run the detector on. Say so, rather than print empty tables.
+        if 'report.txt' in names:
+            print(archive.read('report.txt').decode('utf-8', 'replace').split('== What it has been doing ==')[0])
+        print('This report holds no pictures of casts: it was saved without them, or no cast had been made yet.\n'
+              'There is nothing to look at again. Save a report with the pictures included, and use that.', file=sys.stderr)
+        return 2
     out = Path(sys.argv[2]) if len(sys.argv) > 2 else None
     if out is not None:
         out.mkdir(parents=True, exist_ok=True)
@@ -40,6 +55,9 @@ def main():
     for cast in casts:
         looks = json.loads(archive.read(f'casts/{cast}/looks.json'))
         pictures = sorted(name for name in archive.namelist() if name.startswith(f'casts/{cast}/') and name.endswith('.jpg'))
+        if not pictures:
+            print(f'\n{cast}: no pictures were kept for this cast.')
+            continue
         print(f'\n{cast}: {len(pictures)} pictures')
         print('  seconds   look: then    now   box now (x1, y1, x2, y2)       | movement: then           now                 held back')
         replayed = []

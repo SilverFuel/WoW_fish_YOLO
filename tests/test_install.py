@@ -5,6 +5,7 @@ stood in for. tools/check_launcher.py does the real thing, through the starter.
 """
 import os
 import stat
+import subprocess
 import sys
 import threading
 from pathlib import Path
@@ -482,6 +483,24 @@ def test_files_missing_from_the_app_folder_are_named(root, pretend):
 ])
 def test_what_pip_printed_becomes_one_plain_sentence(pip_printed, expected):
     assert expected in install.explain(pip_printed)
+
+
+# ----- it runs before anything is installed -----
+
+def test_setting_up_needs_nothing_but_python_itself(tmp_path):
+    """The starter runs this with a bare Python. One import of an installed part here and nobody could set up."""
+    root = Path(install.__file__).resolve().parent.parent
+    bare = ('import sys; sys.path.insert(0, sys.argv[1]); '
+            'import fishbot.install, fishbot.instance; from fishbot.settings import default_path; '
+            'print(fishbot.install.app_is_running())')
+
+    # -S leaves out everything that was installed: only what comes with Python can be imported.
+    own_profile = dict(os.environ, WOW_FISH_YOLO_SETTINGS=str(tmp_path / 'settings.json'))
+    result = subprocess.run([sys.executable, '-S', '-c', bare, str(root)], env=own_profile,
+                            capture_output=True, text=True, timeout=120)
+
+    assert result.returncode == 0, result.stderr
+    assert result.stdout.strip() == 'False'  # and it could look for a running copy, and found none
 
 
 # ----- the small tools underneath -----

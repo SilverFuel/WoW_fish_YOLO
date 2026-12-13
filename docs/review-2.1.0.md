@@ -23,7 +23,8 @@ still open. It is written to be read without the code.
   machines before. Each of them allowed a fixed length of time for something a busy machine did more
   slowly. Those three are corrected, and so are three more of the same kind, found here by running the
   tests on a machine slowed down on purpose and by reading them. The app was not at fault in any of the six.
-  The state of the latest run is on the **Actions** page of the branch on GitHub.
+  The eighth run, with those corrections, passed in all twelve. One run that passes does not prove that no
+  such test is left. The state of the latest run is on the **Actions** page of the branch on GitHub.
 - **The branch `review/2.1.0` is on your fork, and nothing else was published.** No pull request was opened,
   and `master` is untouched. After the first push, each correction below was pushed to the same branch, so
   that the Windows and macOS checks could run on it. Version 2.0.0 is kept as the tag
@@ -48,7 +49,7 @@ is handed over.
 
 None of the checks above looked at a real screen, pressed a real key or touched a running game.
 
-Then, on machines provided by GitHub ([this run](https://github.com/SilverFuel/WoW_fish_YOLO/actions/runs/49136339308)):
+Then, on machines provided by GitHub ([this run](https://github.com/SilverFuel/WoW_fish_YOLO/actions/runs/49147084311), the eighth; only these documents were changed after it):
 
 | Check | Where | Result |
 |---|---|---|
@@ -149,7 +150,7 @@ runs to get from six failures to none: three, then one, then one, then none. The
 turned out to be the weak point. A sixth run, of the same code with only these documents changed, failed in
 one test on the Mac. A seventh failed in two others, one on Windows and one on the Mac. All three had passed
 on the same machines before. They are the last three in the list of tests below. What was done so that the
-next one is not found the same way comes after that list.
+next one is not found the same way comes after that list. The eighth run passed in all twelve parts.
 
 Two of the findings were in 2.0.0 as well and are numbered above: the 35 seconds (31) and the lines that
 were held back (32). The rest were faults in the new work:
@@ -167,11 +168,11 @@ were held back (32). The rest were faults in the new work:
   A test on Windows looked in between the two. The log line is now written first.
 - **The speed check blamed the app for the machine's timing, and the first explanation for it was wrong.**
   On the Mac machines the speed check dropped between a sixth and a third of its looks, although a look by
-  movement took 20 ms or less there. This was first taken for the cost of starting the system's `ps` once a
+  movement took about 20 ms or less there. This was first taken for the cost of starting the system's `ps` once a
   second to read the memory in use, which is how a Mac was asked. That was replaced by asking macOS
   directly, which is right in itself, because no other program is started for it any more. The looks were
   still dropped. Measuring the waits showed the cause: after each wait between two looks, the machine woke
-  the program 40 ms late on the Apple chip and 34 ms late on Intel. The speed check now measures that and
+  the program 24 to 45 ms late, depending on the machine and the run. The speed check now measures that and
   says which of the two it was, instead of advising a smaller watch area. The fishing loop waits the same
   way, so this is also a limit of the app: see part 5.
 - **A system dialog on the Mac's screen, once.** In the one run where the timing tool asked the system for
@@ -216,7 +217,7 @@ it was named for, and that showed on a different machine:
   look, so a loss that begins and ends within one look is not seen. That was reproduced here by making one
   look last 1.1 seconds or more: the test then fails just as it did on the Mac machine, with the cast going
   on to its bite and the fishing key pressed once. That a look took that long on the Mac machine in that run
-  was not measured; a look by the vision model usually takes 0.6 seconds there. The test now keeps the game
+  was not measured; a look by the vision model takes about half a second there. The test now keeps the game
   from the front until the app has noticed, and then checks what it is named for, that the fishing key is
   not pressed a second time. With the old behaviour put back, where an interrupted test cast is cast again,
   it fails. Part 5 has the limit this shows.
@@ -370,20 +371,21 @@ These are shared machines too, and one short run is a rough number.
 
 | | Windows (4 processors) | Mac, Apple chip (3 processors) | Mac, Intel (4 processors) |
 |---|---|---|---|
-| One look by movement | 9.3 ms | 20 ms | 9.2 ms |
-| One look both ways | 296 ms | 624 ms | 523 ms |
-| Looks a second made by movement, of 5 asked for | 5 | 4.12 | 4.25 |
-| Woken late after each wait | too little to cost a look | 40 ms | 34 ms |
-| Memory after the run both ways | 216 MB | 344 MB | 223 MB |
-| A start, from nothing to the page, with the pretend game | 0.3 to 1.8 s | 0.2 to 0.5 s | 0.5 to 0.7 s |
+| One look by movement | 10 ms | 21 ms | 8.6 ms |
+| One look both ways | 271 ms | 462 ms | 643 ms |
+| Looks a second made by movement, of 5 asked for | 5 | 4.04 | 4.42 |
+| Woken late after each wait | too little to cost a look | 45 ms | 24 ms |
+| Memory after the run both ways | 213 MB | 344 MB | 220 MB |
+| A start, from nothing to the page, with the pretend game | 0.3 to 0.4 s | 0.3 to 0.7 s | 0.4 to 0.5 s |
 
-By movement the Windows machine made all five looks a second. Both Macs did not, though a look took them
-20 ms and 9.2 ms: they woke the program late after each wait. With the vision model none of the three
-made five looks a second in this run. These numbers move a good deal from run to run on such machines: one
-run earlier, the same kind of Windows machine took 147 ms for a look both ways and did make all five. The
-longest start on Windows, 1.8 s, was one of two starts made at the same moment: it waited a second and a
-half for an answer from the port the other one was just trying. Whether a computer of your own is like any
-of this was not measured.
+These are from the eighth run, the one in `docs/results/github-checks.txt`. By movement the Windows machine
+made all five looks a second. Both Macs did not, though a look took them 21 ms and 8.6 ms: they woke the
+program late after each wait. With the vision model none of the three made five looks a second in this run.
+These numbers move a good deal from run to run on such machines. In earlier runs of the same check a look
+both ways took the Windows machine 147 ms and 296 ms, the Mac with an Apple chip 624 ms and the Intel Mac
+523 ms; at 147 ms the Windows machine did make all five. In one earlier run a start on Windows took 1.8 s.
+It was one of two starts made at the same moment, and it waited a second and a half for an answer from the
+port the other one was just trying. Whether a computer of your own is like any of this was not measured.
 
 The full table, with every size and every way of spotting a bite, is in
 [performance-results.md](performance-results.md). How to read it and how to repeat it is in
@@ -461,7 +463,7 @@ The full tables, what each number means and how to repeat the runs are in
   for the cause.
 - **On a computer that wakes programs late, it looks less often than you asked for.** The fishing loop waits
   out the rest of each look's share of a second, and does not hurry afterwards to catch up. GitHub's Mac
-  machines woke it 34 ms to 40 ms late after each wait, which gave 4.12 to 4.25 looks a
+  machines woke it 24 ms to 45 ms late after each wait, which gave 4.04 to 4.42 looks a
   second where 5 were asked for. Those are shared, virtual machines. A Mac of your own was not measured;
   **Measure speed** on the page now says so when your computer does this and it costs looks.
 

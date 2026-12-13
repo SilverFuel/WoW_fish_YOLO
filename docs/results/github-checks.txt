@@ -1,47 +1,47 @@
 The automatic checks on GitHub's machines, for version 2.1.0.
-Run: https://github.com/SilverFuel/WoW_fish_YOLO/actions/runs/49136339308
-Commit: 099c443
+Run: https://github.com/SilverFuel/WoW_fish_YOLO/actions/runs/49147084311
+Commit: 28b24fa
 Taken from the logs of that run. Long lines are cut at 400 characters. "(...)" marks left-out lines.
 None of these machines is the computer of the person who uses the app, and none ran the game.
 
 ====================================================================================================
 windows-latest / Python 3.11: success
-Machine image: windows-2025-vs2026. Started 2026-12-13T16:48:03Z, ended 2026-12-13T16:58:50Z.
+Machine image: windows-2025-vs2026. Started 2026-12-13T18:29:11Z, ended 2026-12-13T18:39:40Z.
 
-818 passed, 3 skipped in 607.74s (0:10:07)
+818 passed, 3 skipped in 589.22s (0:09:49)
 
 ====================================================================================================
 windows-latest / Python 3.13: success
-Machine image: windows-2025-vs2026. Started 2026-12-13T16:48:04Z, ended 2026-12-13T16:58:39Z.
+Machine image: windows-2025-vs2026. Started 2026-12-13T18:29:11Z, ended 2026-12-13T18:39:11Z.
 
-818 passed, 3 skipped in 594.29s (0:09:54)
+818 passed, 3 skipped in 551.25s (0:09:11)
 
 ====================================================================================================
 macos-latest / Python 3.13: success
-Machine image: macos-26-arm64. Started 2026-12-13T16:48:04Z, ended 2026-12-13T16:59:16Z.
+Machine image: macos-26-arm64. Started 2026-12-13T18:29:12Z, ended 2026-12-13T18:38:49Z.
 
-820 passed, 1 skipped in 648.10s (0:10:48)
+820 passed, 1 skipped in 563.91s (0:09:23)
 
 ====================================================================================================
 ubuntu-latest / Python 3.11: success
-Machine image: ubuntu-26.04. Started 2026-12-13T16:48:03Z, ended 2026-12-13T16:56:05Z.
+Machine image: ubuntu-26.04. Started 2026-12-13T18:29:11Z, ended 2026-12-13T18:36:16Z.
 
-817 passed, 4 skipped in 466.69s (0:07:46)
+817 passed, 4 skipped in 412.63s (0:06:52)
 
 ====================================================================================================
 ubuntu-latest / Python 3.13: success
-Machine image: ubuntu-26.04. Started 2026-12-13T16:48:03Z, ended 2026-12-13T16:56:25Z.
+Machine image: ubuntu-26.04. Started 2026-12-13T18:29:12Z, ended 2026-12-13T18:36:46Z.
 
-817 passed, 4 skipped in 487.67s (0:08:07)
+817 passed, 4 skipped in 432.06s (0:07:12)
 
 ====================================================================================================
 Launcher / windows-latest: success
-Machine image: windows-2025-vs2026. Started 2026-12-13T16:48:03Z, ended 2026-12-13T16:49:55Z.
+Machine image: windows-2025-vs2026. Started 2026-12-13T18:29:12Z, ended 2026-12-13T18:31:06Z.
 
 PASS  with no Python it says which one to get (exit code 1): 'WoW Fish YOLO needs Python 3.13, which is free. 1. Get Python 3.13 (64-bit) from https://www.python.org/downloads/ 2. In its installer, tick "Add python.exe to PATH". 3. Double-click this file again. Press any key to continue . . .'
 PASS  with only a too-new Python it says so (exit code 1): 'Setting up WoW Fish YOLO. This happens once and takes a few minutes... 1 of 3 Making a place for it... 2 of 3 Downloading what it needs. This is the slow part... Setting up did not finish. One of the parts it needs is not available for this Python on this system. (ERROR: No matching distribution found for onnxruntime==1.32.0) It used Pyth
-PASS  the starter sets everything up and brings the page up (the page answered {'app': 'wow-fish-yolo', 'demo': True} after 46 s)
-PASS  started twice at the same moment, one copy runs and the other only points at its page: 'Another window is already setting up WoW Fish YOLO here. Waiting for it to finish... WoW Fish YOLO is already running. Opening its page. The page: http://127.0.0.1:8947/ Setting up WoW Fish YOLO. This happens once and takes a few minutes... 1 of 3 Making a place for it... 2 of 3 Downloading what it needs.
+PASS  the starter sets everything up and brings the page up (the page answered {'app': 'wow-fish-yolo', 'demo': True} after 49 s)
+PASS  started twice at the same moment, one copy runs and the other only points at its page: 'Setting up WoW Fish YOLO. This happens once and takes a few minutes... 1 of 3 Making a place for it... 2 of 3 Downloading what it needs. This is the slow part... 3 of 3 Checking that it works... Done. WoW Fish YOLO is running. The page: http://127.0.0.1:8947/ Keep this window open while you fish. To quit,
 PASS  and it was set up once, not twice
 PASS  the page itself is served
 PASS  the set-up carries the list it was built from, and the mark that the app has started with it
@@ -49,52 +49,25 @@ PASS  starting it again later only points at the page too: 'WoW Fish YOLO is alr
 PASS  Quit ends the starter cleanly (exit code 0)
 PASS  its own check passes in the set-up the starter made: 'v-python-headless 5.1.0.95 OK mss 10.2.0 OK pyautogui 0.9.54 OK psutil 7.2.2 OK pywin32 312 OK The model file loads and answers (49 MB). OK The parts for Windows load. Everything it needs is in place.'
 PASS  the list of parts now asks for a version that does not exist
-PASS  an update that cannot be installed leaves the app starting with the set-up that worked (the page answered {'app': 'wow-fish-yolo', 'demo': True} after 8 s): 'Updating what WoW Fish YOLO needs. This takes a few minutes. The set-up you have is kept until the new one works. 1 of 3 Making a place for it... 2 of 3 Downloading what it needs. This is the slow part... Setting up did not finish. One 
+PASS  an update that cannot be installed leaves the app starting with the set-up that worked (the page answered {'app': 'wow-fish-yolo', 'demo': True} after 9 s): 'Updating what WoW Fish YOLO needs. This takes a few minutes. The set-up you have is kept until the new one works. 1 of 3 Making a place for it... 2 of 3 Downloading what it needs. This is the slow part... Setting up did not finish. One 
 PASS  the set-up in use is still the one from before, and the details of the failure were written down
 PASS  Quit ends the starter cleanly (exit code 0)
 PASS  the set-up was cut off with the new one half built: 'Updating what WoW Fish YOLO needs. This takes a few minutes. The set-up you have is kept until the new one works. 1 of 3 Making a place for it... 2 of 3 Downloading what it needs. This is the slow part...'
 PASS  the set-up from before was not touched and still passes its check
-PASS  the next start clears the half-built one away and finishes the update (the page answered {'app': 'wow-fish-yolo', 'demo': True} after 19 s): 'Updating what WoW Fish YOLO needs. This takes a few minutes. The set-up you have is kept until the new one works. 1 of 3 Making a place for it... 2 of 3 Downloading what it needs. This is the slow part... 3 of 3 Checking that it works... Done. WoW Fish
+PASS  the next start clears the half-built one away and finishes the update (the page answered {'app': 'wow-fish-yolo', 'demo': True} after 20 s): 'Updating what WoW Fish YOLO needs. This takes a few minutes. The set-up you have is kept until the new one works. 1 of 3 Making a place for it... 2 of 3 Downloading what it needs. This is the slow part... 3 of 3 Checking that it works... Done. WoW Fish
 PASS  the new set-up is in use, and the one from before is kept beside it for now
 PASS  Quit ends the starter cleanly (exit code 0)
-PASS  the start after that has nothing to set up (the page answered {'app': 'wow-fish-yolo', 'demo': True} after 3 s): 'WoW Fish YOLO is running. The page: http://127.0.0.1:8947/ Keep this window open while you fish. To quit, press Quit on the page or close this window.'
+PASS  the start after that has nothing to set up (the page answered {'app': 'wow-fish-yolo', 'demo': True} after 2 s): 'WoW Fish YOLO is running. The page: http://127.0.0.1:8947/ Keep this window open while you fish. To quit, press Quit on the page or close this window.'
 PASS  and the set-up from before is cleared away, now that the app has started with the new one
 PASS  Quit ends the starter cleanly (exit code 0)
 
 ====================================================================================================
 Launcher / macos-latest: success
-Machine image: macos-26-arm64. Started 2026-12-13T16:48:04Z, ended 2026-12-13T16:48:56Z.
+Machine image: macos-26-arm64. Started 2026-12-13T18:29:12Z, ended 2026-12-13T18:30:28Z.
 
 PASS  with no Python it says which one to get (exit code 1): 'WoW Fish YOLO needs Python 3.13, which is free. 1. Get Python 3.13 from https://www.python.org/downloads/ 2. Double-click this file again.'
 PASS  with only a too-new Python it says so (exit code 1): 'Setting up WoW Fish YOLO. This happens once and takes a few minutes... 1 of 3 Making a place for it... 2 of 3 Downloading what it needs. This is the slow part... Setting up did not finish. One of the parts it needs is not available for this Python on this system. (ERROR: No matching distribution found for onnxruntime==1.32.0) It used Pyth
-PASS  the starter sets everything up and brings the page up (the page answered {'app': 'wow-fish-yolo', 'demo': True} after 19 s)
-PASS  started twice at the same moment, one copy runs and the other only points at its page: 'Another window is already setting up WoW Fish YOLO here. Waiting for it to finish... WoW Fish YOLO is already running. Opening its page. The page: http://127.0.0.1:8947/ Setting up WoW Fish YOLO. This happens once and takes a few minutes... 1 of 3 Making a place for it... 2 of 3 Downloading what it needs.
-PASS  and it was set up once, not twice
-PASS  the page itself is served
-PASS  the set-up carries the list it was built from, and the mark that the app has started with it
-PASS  starting it again later only points at the page too: 'WoW Fish YOLO is already running. Opening its page. The page: http://127.0.0.1:8947/'
-PASS  Quit ends the starter cleanly (exit code 0)
-PASS  its own check passes in the set-up the starter made: 'ework-quartz 13.0 OK pyobjc-framework-cocoa 13.0 OK pyobjc-framework-applicationservices 13.0 OK The model file loads and answers (49 MB). OK The parts for macOS load. Everything it needs is in place.'
-PASS  the list of parts now asks for a version that does not exist
-PASS  an update that cannot be installed leaves the app starting with the set-up that worked (the page answered {'app': 'wow-fish-yolo', 'demo': True} after 5 s): 'Updating what WoW Fish YOLO needs. This takes a few minutes. The set-up you have is kept until the new one works. 1 of 3 Making a place for it... 2 of 3 Downloading what it needs. This is the slow part... Setting up did not finish. One 
-PASS  the set-up in use is still the one from before, and the details of the failure were written down
-PASS  Quit ends the starter cleanly (exit code 0)
-PASS  the set-up was cut off with the new one half built: 'Updating what WoW Fish YOLO needs. This takes a few minutes. The set-up you have is kept until the new one works. 1 of 3 Making a place for it... 2 of 3 Downloading what it needs. This is the slow part...'
-PASS  the set-up from before was not touched and still passes its check
-PASS  the next start clears the half-built one away and finishes the update (the page answered {'app': 'wow-fish-yolo', 'demo': True} after 7 s): 'Updating what WoW Fish YOLO needs. This takes a few minutes. The set-up you have is kept until the new one works. 1 of 3 Making a place for it... 2 of 3 Downloading what it needs. This is the slow part... 3 of 3 Checking that it works... Done. WoW Fish 
-PASS  the new set-up is in use, and the one from before is kept beside it for now
-PASS  Quit ends the starter cleanly (exit code 0)
-PASS  the start after that has nothing to set up (the page answered {'app': 'wow-fish-yolo', 'demo': True} after 1 s): 'WoW Fish YOLO is running. The page: http://127.0.0.1:8947/ Keep this window open while you fish. To quit, press Quit on the page or close this window.'
-PASS  and the set-up from before is cleared away, now that the app has started with the new one
-PASS  Quit ends the starter cleanly (exit code 0)
-
-====================================================================================================
-Launcher / macos-15-intel: success
-Machine image: macos-15. Started 2026-12-13T16:48:04Z, ended 2026-12-13T16:50:29Z.
-
-PASS  with no Python it says which one to get (exit code 1): 'WoW Fish YOLO needs Python 3.13, which is free. 1. Get Python 3.13 from https://www.python.org/downloads/ 2. Double-click this file again.'
-PASS  with only a too-new Python it says so (exit code 1): 'On a Mac with an Intel chip it needs Python 3.11, 3.12 or 3.13, and this is Python 3.15: one of its parts is no longer made for anything newer there. Get Python 3.13 from https://www.python.org/downloads/ More help: docs/install.md'
-PASS  the starter sets everything up and brings the page up (the page answered {'app': 'wow-fish-yolo', 'demo': True} after 60 s)
+PASS  the starter sets everything up and brings the page up (the page answered {'app': 'wow-fish-yolo', 'demo': True} after 24 s)
 PASS  started twice at the same moment, one copy runs and the other only points at its page: 'Setting up WoW Fish YOLO. This happens once and takes a few minutes... 1 of 3 Making a place for it... 2 of 3 Downloading what it needs. This is the slow part... 3 of 3 Checking that it works... Done. WoW Fish YOLO is running. The page: http://127.0.0.1:8947/ Keep this window open while you fish. To quit,
 PASS  and it was set up once, not twice
 PASS  the page itself is served
@@ -103,12 +76,39 @@ PASS  starting it again later only points at the page too: 'WoW Fish YOLO is alr
 PASS  Quit ends the starter cleanly (exit code 0)
 PASS  its own check passes in the set-up the starter made: 'ework-quartz 13.0 OK pyobjc-framework-cocoa 13.0 OK pyobjc-framework-applicationservices 13.0 OK The model file loads and answers (49 MB). OK The parts for macOS load. Everything it needs is in place.'
 PASS  the list of parts now asks for a version that does not exist
-PASS  an update that cannot be installed leaves the app starting with the set-up that worked (the page answered {'app': 'wow-fish-yolo', 'demo': True} after 11 s): 'Updating what WoW Fish YOLO needs. This takes a few minutes. The set-up you have is kept until the new one works. 1 of 3 Making a place for it... 2 of 3 Downloading what it needs. This is the slow part... Setting up did not finish. One
+PASS  an update that cannot be installed leaves the app starting with the set-up that worked (the page answered {'app': 'wow-fish-yolo', 'demo': True} after 9 s): 'Updating what WoW Fish YOLO needs. This takes a few minutes. The set-up you have is kept until the new one works. 1 of 3 Making a place for it... 2 of 3 Downloading what it needs. This is the slow part... Setting up did not finish. One 
 PASS  the set-up in use is still the one from before, and the details of the failure were written down
 PASS  Quit ends the starter cleanly (exit code 0)
 PASS  the set-up was cut off with the new one half built: 'Updating what WoW Fish YOLO needs. This takes a few minutes. The set-up you have is kept until the new one works. 1 of 3 Making a place for it... 2 of 3 Downloading what it needs. This is the slow part...'
 PASS  the set-up from before was not touched and still passes its check
-PASS  the next start clears the half-built one away and finishes the update (the page answered {'app': 'wow-fish-yolo', 'demo': True} after 38 s): 'Updating what WoW Fish YOLO needs. This takes a few minutes. The set-up you have is kept until the new one works. 1 of 3 Making a place for it... 2 of 3 Downloading what it needs. This is the slow part... 3 of 3 Checking that it works... Done. WoW Fish
+PASS  the next start clears the half-built one away and finishes the update (the page answered {'app': 'wow-fish-yolo', 'demo': True} after 14 s): 'Updating what WoW Fish YOLO needs. This takes a few minutes. The set-up you have is kept until the new one works. 1 of 3 Making a place for it... 2 of 3 Downloading what it needs. This is the slow part... 3 of 3 Checking that it works... Done. WoW Fish
+PASS  the new set-up is in use, and the one from before is kept beside it for now
+PASS  Quit ends the starter cleanly (exit code 0)
+PASS  the start after that has nothing to set up (the page answered {'app': 'wow-fish-yolo', 'demo': True} after 1 s): 'WoW Fish YOLO is running. The page: http://127.0.0.1:8947/ Keep this window open while you fish. To quit, press Quit on the page or close this window.'
+PASS  and the set-up from before is cleared away, now that the app has started with the new one
+PASS  Quit ends the starter cleanly (exit code 0)
+
+====================================================================================================
+Launcher / macos-15-intel: success
+Machine image: macos-15. Started 2026-12-13T18:29:13Z, ended 2026-12-13T18:31:09Z.
+
+PASS  with no Python it says which one to get (exit code 1): 'WoW Fish YOLO needs Python 3.13, which is free. 1. Get Python 3.13 from https://www.python.org/downloads/ 2. Double-click this file again.'
+PASS  with only a too-new Python it says so (exit code 1): 'On a Mac with an Intel chip it needs Python 3.11, 3.12 or 3.13, and this is Python 3.15: one of its parts is no longer made for anything newer there. Get Python 3.13 from https://www.python.org/downloads/ More help: docs/install.md'
+PASS  the starter sets everything up and brings the page up (the page answered {'app': 'wow-fish-yolo', 'demo': True} after 43 s)
+PASS  started twice at the same moment, one copy runs and the other only points at its page: 'Another window is already setting up WoW Fish YOLO here. Waiting for it to finish... WoW Fish YOLO is already running. Opening its page. The page: http://127.0.0.1:8947/ Setting up WoW Fish YOLO. This happens once and takes a few minutes... 1 of 3 Making a place for it... 2 of 3 Downloading what it needs.
+PASS  and it was set up once, not twice
+PASS  the page itself is served
+PASS  the set-up carries the list it was built from, and the mark that the app has started with it
+PASS  starting it again later only points at the page too: 'WoW Fish YOLO is already running. Opening its page. The page: http://127.0.0.1:8947/'
+PASS  Quit ends the starter cleanly (exit code 0)
+PASS  its own check passes in the set-up the starter made: 'ework-quartz 13.0 OK pyobjc-framework-cocoa 13.0 OK pyobjc-framework-applicationservices 13.0 OK The model file loads and answers (49 MB). OK The parts for macOS load. Everything it needs is in place.'
+PASS  the list of parts now asks for a version that does not exist
+PASS  an update that cannot be installed leaves the app starting with the set-up that worked (the page answered {'app': 'wow-fish-yolo', 'demo': True} after 9 s): 'Updating what WoW Fish YOLO needs. This takes a few minutes. The set-up you have is kept until the new one works. 1 of 3 Making a place for it... 2 of 3 Downloading what it needs. This is the slow part... Setting up did not finish. One 
+PASS  the set-up in use is still the one from before, and the details of the failure were written down
+PASS  Quit ends the starter cleanly (exit code 0)
+PASS  the set-up was cut off with the new one half built: 'Updating what WoW Fish YOLO needs. This takes a few minutes. The set-up you have is kept until the new one works. 1 of 3 Making a place for it... 2 of 3 Downloading what it needs. This is the slow part...'
+PASS  the set-up from before was not touched and still passes its check
+PASS  the next start clears the half-built one away and finishes the update (the page answered {'app': 'wow-fish-yolo', 'demo': True} after 29 s): 'Updating what WoW Fish YOLO needs. This takes a few minutes. The set-up you have is kept until the new one works. 1 of 3 Making a place for it... 2 of 3 Downloading what it needs. This is the slow part... 3 of 3 Checking that it works... Done. WoW Fish
 PASS  the new set-up is in use, and the one from before is kept beside it for now
 PASS  Quit ends the starter cleanly (exit code 0)
 PASS  the start after that has nothing to set up (the page answered {'app': 'wow-fish-yolo', 'demo': True} after 3 s): 'WoW Fish YOLO is running. The page: http://127.0.0.1:8947/ Keep this window open while you fish. To quit, press Quit on the page or close this window.'
@@ -117,41 +117,41 @@ PASS  Quit ends the starter cleanly (exit code 0)
 
 ====================================================================================================
 Desktop probe / windows-latest: success
-Machine image: windows-2025-vs2026. Started 2026-12-13T16:48:03Z, ended 2026-12-13T16:49:53Z.
+Machine image: windows-2025-vs2026. Started 2026-12-13T18:29:11Z, ended 2026-12-13T18:30:49Z.
 
 How long starting takes (python tools/start_timing.py):
 One start, the first on this run:
-      195 ms  loading its parts
-       92 ms  looking for a copy that is already running
+      211 ms  loading its parts
+       64 ms  looking for a copy that is already running
         1 ms  the one-copy lock
-       32 ms  the pretend game and the fishing service
-        0 ms  the page
-       86 ms  starting Python itself, and closing again
-      406 ms  in all
-One start, again:
-      131 ms  loading its parts
-       51 ms  looking for a copy that is already running
-        1 ms  the one-copy lock
-       10 ms  the pretend game and the fishing service
-        0 ms  the page
-       77 ms  starting Python itself, and closing again
-      270 ms  in all
-Two starts at the same moment, number 1:
-      148 ms  loading its parts
-       63 ms  looking for a copy that is already running
-        1 ms  the one-copy lock
-       11 ms  the pretend game and the fishing service
+       36 ms  the pretend game and the fishing service
         0 ms  the page
        87 ms  starting Python itself, and closing again
-      310 ms  in all
-Two starts at the same moment, number 2:
-      148 ms  loading its parts
-     1581 ms  looking for a copy that is already running
+      399 ms  in all
+One start, again:
+      145 ms  loading its parts
+       61 ms  looking for a copy that is already running
         1 ms  the one-copy lock
-       11 ms  the pretend game and the fishing service
+       13 ms  the pretend game and the fishing service
         0 ms  the page
-       80 ms  starting Python itself, and closing again
-     1821 ms  in all
+      100 ms  starting Python itself, and closing again
+      320 ms  in all
+Two starts at the same moment, number 1:
+      170 ms  loading its parts
+       71 ms  looking for a copy that is already running
+        1 ms  the one-copy lock
+       13 ms  the pretend game and the fishing service
+        0 ms  the page
+       86 ms  starting Python itself, and closing again
+      341 ms  in all
+Two starts at the same moment, number 2:
+      166 ms  loading its parts
+       72 ms  looking for a copy that is already running
+        1 ms  the one-copy lock
+       13 ms  the pretend game and the fishing service
+        0 ms  the page
+       87 ms  starting Python itself, and closing again
+      339 ms  in all
 
 The desktop check (python tools/desktop_probe.py):
 Probing Windows with Python 3.13.17
@@ -159,7 +159,7 @@ PASS  find the window: found, exists() = True
 PASS  bring it to the front: is_foreground() = True
 PASS  locate its drawing area: bot says {'left': 168, 'top': 191, 'width': 640, 'height': 360}; the window says x=168 y=191 w=640 h=360 (title bar included: 0 px)
 PASS  capture the screen: 640x360 pixels for a 640x360 region, blank = False, average difference from the picture shown = 0.0 of 255
-PASS  detect the splash and place it on the screen: found at (512, 439), expected about (512, 439), score 0.901, 282 ms
+PASS  detect the splash and place it on the screen: found at (512, 439), expected about (512, 439), score 0.901, 247 ms
 PASS  press a key: the window received [('key', 'f')]
 PASS  stay in front while keys are pressed: 97 samples: not in front 0 times, no drawing area 0 times; windows in front when it was not: []
 PASS  move the mouse and right-click: the window received [('button', 3, 344, 248)], expected a right button near (344, 248)
@@ -168,7 +168,7 @@ PASS  permissions and focus as the system reports them: no permissions needed; i
 PASS  still in front after: focus() from another thread: returned None; 50 samples, not in front 0 times;
 PASS  still in front after: press a key from another thread: returned None; 50 samples, not in front 0 times;
 PASS  still in front after: capture the screen from another thread: returned (360, 640, 3); 50 samples, not in front 0 times;
-PASS  come to the front from behind another program, then hand the front back: another program took the front: True (is_foreground=False); after focus(): is_foreground=True; noted 393328 as in front beforehand; after handing back: front is 393328, test window in front: False
+PASS  come to the front from behind another program, then hand the front back: another program took the front: True (is_foreground=False); after focus(): is_foreground=True; noted 720920 as in front beforehand; after handing back: front is 720920, test window in front: False
 PASS  whether the mouse pointer shows up in what the bot sees (information): the pointer is not captured: score 0.901 with the pointer on the splash, 0.901 with it elsewhere
 PASS  one whole cast with the real fishing loop: casts 1, clicks 1; window received key f: True, right-clicks: [('button', 3, 344, 248)]; picture just before the cast: score 0.901, in front True; error in the loop: None; paused: False; log: ['Cast 1. Waiting for a bite...', 'Saw a bite by its look (score 90%) and clicked the bobber (click 1).']; calls: ['0.00s window.focus=None', '0.70s vision.bef
 PASS  moving the mouse makes the bot let go: paused before the mouse moved: False, after: True; clicks sent: []; log: ['Cast 1. Waiting for a bite...', 'Paused because you moved the mouse. Press Resume when you are ready.']
@@ -176,29 +176,29 @@ PASS  read a hotkey: F8 read as False before, True while held, False after
 
 How fast it looks (python tools/benchmark.py --quick):
 A game window of 1920 x 1080, spotting bites both ways, 5 looks a second, 2 processor threads for the model.
-One look usually takes 296 ms; 19 in 20 are done within 306 ms.
-It could not keep up with 5 looks a second: it managed 3.39, so 8 of 25 looks were dropped. Fewer looks a second, or a smaller watch area, would fit.
-Where the time goes: the model looking at it 279 ms, watching the bobber for movement 7.3 ms, keeping the look for a report 2.9 ms, shrinking it for the model 1.8 ms, turning the captured screen into a picture 0.9 ms, reading the model's answer 0.7 ms, checking that the picture is not black 0.1 ms.
-Processor: 190% of one core on average, which is 48% of this computer's 4 cores.
-Memory: 216 MB without the test pictures; loading the model added 134 MB and took 307 ms.
+One look usually takes 271 ms; 19 in 20 are done within 290 ms.
+It could not keep up with 5 looks a second: it managed 3.66, so 6 of 25 looks were dropped. Fewer looks a second, or a smaller watch area, would fit.
+Where the time goes: the model looking at it 253 ms, watching the bobber for movement 7.0 ms, keeping the look for a report 2.9 ms, shrinking it for the model 2.9 ms, turning the captured screen into a picture 1.4 ms, reading the model's answer 1.0 ms, checking that the picture is not black 0.1 ms.
+Processor: 188% of one core on average, which is 47% of this computer's 4 cores.
+Memory: 213 MB without the test pictures; loading the model added 134 MB and took 451 ms.
 Too short a run to tell whether memory grows over time. Run it for a few minutes to see.
 Graphics card: the model runs on CPUExecutionProvider. This copy of ONNX Runtime has no way to use a graphics card.
 Nothing was captured, pressed or clicked. The time the operating system needs to capture the screen is not included, and neither is a game using the processor at the same time.
 A game window of 1920 x 1080, spotting bites by movement only, 5 looks a second, 2 processor threads for the model.
-One look usually takes 9.3 ms; 19 in 20 are done within 11 ms.
+One look usually takes 10 ms; 19 in 20 are done within 12 ms.
 It kept up with 5 looks a second: 25 looks in 5 seconds, none late.
-Where the time goes: watching the bobber for movement 8.3 ms, keeping the look for a report 2.6 ms, turning the captured screen into a picture 0.9 ms, checking that the picture is not black 0.1 ms.
+Where the time goes: watching the bobber for movement 9.1 ms, keeping the look for a report 3.5 ms, turning the captured screen into a picture 1.4 ms, checking that the picture is not black 0.1 ms.
 Processor: 12% of one core on average, which is 3% of this computer's 4 cores.
 Memory: 74 MB without the test pictures. The model was not needed and was not loaded.
 Too short a run to tell whether memory grows over time. Run it for a few minutes to see.
 Graphics card: Not looked at: ONNX Runtime is not loaded in a run that spots bites by movement only.
 Nothing was captured, pressed or clicked. The time the operating system needs to capture the screen is not included, and neither is a game using the processor at the same time.
 A game window of 1920 x 1080, spotting bites by its look only, 5 looks a second, 2 processor threads for the model.
-One look usually takes 277 ms; 19 in 20 are done within 288 ms.
-It could not keep up with 5 looks a second: it managed 3.53, so 7 of 25 looks were dropped. Fewer looks a second, or a smaller watch area, would fit.
-Where the time goes: the model looking at it 277 ms, keeping the look for a report 2.5 ms, shrinking it for the model 1.8 ms, turning the captured screen into a picture 0.8 ms, reading the model's answer 0.7 ms, checking that the picture is not black 0.1 ms.
-Processor: 194% of one core on average, which is 48% of this computer's 4 cores.
-Memory: 205 MB without the test pictures; loading the model added 135 MB and took 297 ms.
+One look usually takes 260 ms; 19 in 20 are done within 285 ms.
+It could not keep up with 5 looks a second: it managed 3.77, so 6 of 25 looks were dropped. Fewer looks a second, or a smaller watch area, would fit.
+Where the time goes: the model looking at it 250 ms, keeping the look for a report 3.3 ms, shrinking it for the model 2.8 ms, turning the captured screen into a picture 1.4 ms, reading the model's answer 1.0 ms, checking that the picture is not black 0.1 ms.
+Processor: 185% of one core on average, which is 46% of this computer's 4 cores.
+Memory: 202 MB without the test pictures; loading the model added 134 MB and took 445 ms.
 Too short a run to tell whether memory grows over time. Run it for a few minutes to see.
 Graphics card: the model runs on CPUExecutionProvider. This copy of ONNX Runtime has no way to use a graphics card.
 Nothing was captured, pressed or clicked. The time the operating system needs to capture the screen is not included, and neither is a game using the processor at the same time.
@@ -207,41 +207,41 @@ Cache hit occurred on the primary key setup-python-Windows-x64-python-3.13.17-pi
 
 ====================================================================================================
 Desktop probe / macos-latest: success
-Machine image: macos-26-arm64. Started 2026-12-13T16:48:05Z, ended 2026-12-13T16:50:18Z.
+Machine image: macos-26-arm64. Started 2026-12-13T18:29:12Z, ended 2026-12-13T18:31:26Z.
 
 How long starting takes (python tools/start_timing.py):
 One start, the first on this run:
-      358 ms  loading its parts
-       15 ms  looking for a copy that is already running
-        1 ms  the one-copy lock
-       41 ms  the pretend game and the fishing service
+      488 ms  loading its parts
+       12 ms  looking for a copy that is already running
+        0 ms  the one-copy lock
+       33 ms  the pretend game and the fishing service
         0 ms  the page
-       70 ms  starting Python itself, and closing again
-      485 ms  in all
+      125 ms  starting Python itself, and closing again
+      658 ms  in all
 One start, again:
-      172 ms  loading its parts
-        8 ms  looking for a copy that is already running
-        0 ms  the one-copy lock
-       10 ms  the pretend game and the fishing service
-        0 ms  the page
-       63 ms  starting Python itself, and closing again
-      253 ms  in all
-Two starts at the same moment, number 1:
-      149 ms  loading its parts
-        6 ms  looking for a copy that is already running
-        0 ms  the one-copy lock
-       11 ms  the pretend game and the fishing service
-        0 ms  the page
-       89 ms  starting Python itself, and closing again
-      255 ms  in all
-Two starts at the same moment, number 2:
-      134 ms  loading its parts
-       11 ms  looking for a copy that is already running
+      186 ms  loading its parts
+       18 ms  looking for a copy that is already running
         0 ms  the one-copy lock
        12 ms  the pretend game and the fishing service
         0 ms  the page
-       92 ms  starting Python itself, and closing again
-      249 ms  in all
+      100 ms  starting Python itself, and closing again
+      316 ms  in all
+Two starts at the same moment, number 1:
+      203 ms  loading its parts
+        8 ms  looking for a copy that is already running
+        0 ms  the one-copy lock
+       15 ms  the pretend game and the fishing service
+        0 ms  the page
+      123 ms  starting Python itself, and closing again
+      349 ms  in all
+Two starts at the same moment, number 2:
+      211 ms  loading its parts
+        8 ms  looking for a copy that is already running
+        0 ms  the one-copy lock
+       15 ms  the pretend game and the fishing service
+        0 ms  the page
+      145 ms  starting Python itself, and closing again
+      379 ms  in all
 
 The desktop check (python tools/desktop_probe.py):
 Probing macOS with Python 3.13.17
@@ -249,92 +249,93 @@ PASS  find the window: found, exists() = True
 PASS  bring it to the front: is_foreground() = True
 PASS  locate its drawing area: bot says {'left': 160, 'top': 160, 'width': 640, 'height': 392}; the window says x=160 y=192 w=640 h=360 (title bar included: 32 px)
 PASS  capture the screen: 640x392 pixels for a 640x392 region, blank = False, average difference from the picture shown = 0.1 of 255
-PASS  detect the splash and place it on the screen: found at (504, 440), expected about (504, 440), score 0.901, 812 ms
+PASS  detect the splash and place it on the screen: found at (504, 440), expected about (504, 440), score 0.901, 775 ms
 PASS  press a key: the window received [('key', 'f')]
-PASS  stay in front while keys are pressed: 47 samples: not in front 0 times, no drawing area 0 times; windows in front when it was not: []
+PASS  stay in front while keys are pressed: 44 samples: not in front 0 times, no drawing area 0 times; windows in front when it was not: []
 PASS  move the mouse and right-click: the window received [('button', 2, 344, 248)], expected a right button near (344, 248)
-PASS  facts about this computer for the report: System: macOS 26.7.3 on arm64 | Allowed to see the screen: True | Allowed to press keys and click: True | Screens: 1024 x 768 at (0, 0), 1024 x 768 pixels | Program in front (process id): 1266 | Game window (process id, window number): (1266, 30) | Game window is in front: True | Game picture area: {'left': 160, 'top': 160, 'width': 640, 'height': 39
-PASS  permissions and focus as the system reports them: screen recording allowed=True, accessibility allowed=True, problems=[]; me=1266 window-order=1266 keyboard-focus=1266 workspace=1266 top=[('Window Server', 2147483630, 28, 28), ('Window Server', 2147483630, 28, 28), ('Control Center', 25, 31, 30), ('Control Center', 25, 42, 30), ('Control Center', 25, 154, 30)]
+PASS  facts about this computer for the report: System: macOS 26.7.3 on arm64 | Allowed to see the screen: True | Allowed to press keys and click: True | Screens: 1024 x 768 at (0, 0), 1024 x 768 pixels | Program in front (process id): 1308 | Game window (process id, window number): (1308, 28) | Game window is in front: True | Game picture area: {'left': 160, 'top': 160, 'width': 640, 'height': 39
+PASS  permissions and focus as the system reports them: screen recording allowed=True, accessibility allowed=True, problems=[]; me=1308 window-order=1308 keyboard-focus=1308 workspace=1308 top=[('Window Server', 2147483630, 28, 28), ('Window Server', 2147483630, 28, 28), ('Control Center', 25, 31, 30), ('Control Center', 25, 42, 30), ('Control Center', 25, 154, 30)]
 PASS  still in front after: focus() from another thread: returned None; 23 samples, not in front 0 times;
-PASS  still in front after: press a key from another thread: returned None; 25 samples, not in front 0 times;
-PASS  still in front after: capture the screen from another thread: returned (392, 640, 3); 21 samples, not in front 0 times;
-PASS  what macOS says about the window around a key press: the window is number 30 || before: on-screen windows of this process [(30, 'Fishbot desktop probe', 0, 1.0, 640, 392)]; asked directly: onscreen=True layer=0 alpha=1.0; capture_region=found || after +0.0s: on-screen windows of this process [(30, 'Fishbot desktop probe', 0, 1.0, 640, 392)]; asked directly: onscreen=True layer=0 alpha=1.0; c
-PASS  come to the front from behind another program, then hand the front back: another program took the front: True (me=1266 window-order=1477 keyboard-focus=1477 workspace=1477 top=[('Window Server', 2147483630, 28, 28), ('Window Server', 2147483630, 28, 28), ('Control Center', 25, 31, 30), ('Control Center', 25, 42, 30), ('Control Center', 25, 154, 30)]); after focus(): me=1266 window-order=1266
-PASS  whether the mouse pointer shows up in what the bot sees (information): the pointer is not captured: score 0.901 with the pointer on the splash, 0.901 with it elsewhere
-PASS  one whole cast with the real fishing loop: casts 1, clicks 1; window received key f: True, right-clicks: [('button', 2, 344, 248)]; picture just before the cast: score 0.901, in front True; error in the loop: None; paused: False; log: ['Cast 1. Waiting for a bite...', 'Saw a bite by its look (score 90%) and clicked the bobber (click 1).']; calls: ['0.00s window.focus=None', '0.85s vision.bef
+PASS  still in front after: press a key from another thread: returned None; 23 samples, not in front 0 times;
+PASS  still in front after: capture the screen from another thread: returned (392, 640, 3); 25 samples, not in front 0 times;
+PASS  what macOS says about the window around a key press: the window is number 28 || before: on-screen windows of this process [(28, 'Fishbot desktop probe', 0, 1.0, 640, 392)]; asked directly: onscreen=True layer=0 alpha=1.0; capture_region=found || after +0.0s: on-screen windows of this process [(28, 'Fishbot desktop probe', 0, 1.0, 640, 392)]; asked directly: onscreen=True layer=0 alpha=1.0; c
+PASS  come to the front from behind another program, then hand the front back: another program took the front: True (me=1308 window-order=1542 keyboard-focus=1542 workspace=1542 top=[('Window Server', 2147483630, 23, 22), ('Window Server', 2147483630, 28, 28), ('Window Server', 2147483630, 28, 28), ('Control Center', 25, 31, 30), ('Control Center', 25, 42, 30)]); after focus(): me=1308 window-orde
+PASS  whether the mouse pointer shows up in what the bot sees (information): the pointer is part of the capture: score 0.773 with the pointer on the splash, 0.901 with it elsewhere
+PASS  one whole cast with the real fishing loop: casts 1, clicks 1; window received key f: True, right-clicks: [('button', 2, 344, 248)]; picture just before the cast: score 0.901, in front True; error in the loop: None; paused: False; log: ['Cast 1. Waiting for a bite...', 'Saw a bite by its look (score 90%) and clicked the bobber (click 1).']; calls: ['0.00s window.focus=None', '0.74s vision.bef
 PASS  moving the mouse makes the bot let go: paused before the mouse moved: False, after: True; clicks sent: []; log: ['Cast 1. Waiting for a bite...', 'Paused because you moved the mouse. Press Resume when you are ready.']
 PASS  whether a function key pressed by a program disturbs later keys (information): the letter after a function key was taken as fn+F and switched the window to full screen; window at start {'X': 160.0, 'Height': 392.0, 'Y': 160.0, 'Width': 640.0}, after "f" alone {'X': 160.0, 'Height': 392.0, 'Y': 160.0, 'Width': 640.0}, after F5 then "f" {'X': 0.0, 'Height': 768.0, 'Y': 0.0, 'Width': 1024.0}
 PASS  read a hotkey: F8 read as False before, True while held, False after
 
 How fast it looks (python tools/benchmark.py --quick):
 A game window of 1920 x 1080, spotting bites both ways, 5 looks a second, 2 processor threads for the model.
-One look usually takes 624 ms; 19 in 20 are done within 721 ms.
-It could not keep up with 5 looks a second: it managed 1.52, so 18 of 26 looks were dropped. Fewer looks a second, or a smaller watch area, would fit.
-Where the time goes: the model looking at it 653 ms, watching the bobber for movement 19 ms, keeping the look for a report 4.4 ms, shrinking it for the model 0.7 ms, reading the model's answer 0.7 ms, turning the captured screen into a picture 0.5 ms, checking that the picture is not black 0.4 ms.
-Processor: 169% of one core on average, which is 56% of this computer's 3 cores.
-Memory: 344 MB without the test pictures; loading the model added 157 MB and took 237 ms.
+One look usually takes 462 ms; 19 in 20 are done within 600 ms.
+It could not keep up with 5 looks a second: it managed 1.73, so 16 of 25 looks were dropped. Fewer looks a second, or a smaller watch area, would fit.
+Where the time goes: the model looking at it 437 ms, watching the bobber for movement 20 ms, keeping the look for a report 3.8 ms, reading the model's answer 1.7 ms, shrinking it for the model 0.8 ms, turning the captured screen into a picture 0.3 ms, checking that the picture is not black 0.2 ms.
+Processor: 176% of one core on average, which is 59% of this computer's 3 cores.
+Memory: 344 MB without the test pictures; loading the model added 157 MB and took 215 ms.
 Too short a run to tell whether memory grows over time. Run it for a few minutes to see.
+The number of threads went from 4 to 5 during the run.
 Graphics card: the model runs on CPUExecutionProvider. This copy of ONNX Runtime could also use CoreMLExecutionProvider, which the app does not use.
 Nothing was captured, pressed or clicked. The time the operating system needs to capture the screen is not included, and neither is a game using the processor at the same time.
 A game window of 1920 x 1080, spotting bites by movement only, 5 looks a second, 2 processor threads for the model.
-One look usually takes 20 ms; 19 in 20 are done within 27 ms.
-It made 4.12 looks a second where 5 were asked for, so 4 of 25 looks were dropped. The looks themselves were quick enough: after each wait this computer woke the program about 40 ms late. That is the computer's timing; a smaller watch area would not change it.
-Where the time goes: watching the bobber for movement 19 ms, keeping the look for a report 5.1 ms, turning the captured screen into a picture 0.7 ms, checking that the picture is not black 0.3 ms.
-Processor: 14% of one core on average, which is 4% of this computer's 3 cores.
+One look usually takes 21 ms; 19 in 20 are done within 23 ms.
+It made 4.04 looks a second where 5 were asked for, so 5 of 26 looks were dropped. The looks themselves were quick enough: after each wait this computer woke the program about 45 ms late. That is the computer's timing; a smaller watch area would not change it.
+Where the time goes: watching the bobber for movement 17 ms, keeping the look for a report 4.6 ms, turning the captured screen into a picture 0.3 ms, checking that the picture is not black 0.3 ms.
+Processor: 13% of one core on average, which is 4% of this computer's 3 cores.
 Memory: 106 MB without the test pictures. The model was not needed and was not loaded.
 Too short a run to tell whether memory grows over time. Run it for a few minutes to see.
 Graphics card: Not looked at: ONNX Runtime is not loaded in a run that spots bites by movement only.
 Nothing was captured, pressed or clicked. The time the operating system needs to capture the screen is not included, and neither is a game using the processor at the same time.
 A game window of 1920 x 1080, spotting bites by its look only, 5 looks a second, 2 processor threads for the model.
-One look usually takes 607 ms; 19 in 20 are done within 752 ms.
-It could not keep up with 5 looks a second: it managed 1.55, so 17 of 25 looks were dropped. Fewer looks a second, or a smaller watch area, would fit.
-Where the time goes: the model looking at it 625 ms, keeping the look for a report 7.2 ms, reading the model's answer 0.9 ms, shrinking it for the model 0.6 ms, checking that the picture is not black 0.3 ms, turning the captured screen into a picture 0.3 ms.
-Processor: 175% of one core on average, which is 58% of this computer's 3 cores.
-Memory: 331 MB without the test pictures; loading the model added 156 MB and took 304 ms.
+One look usually takes 468 ms; 19 in 20 are done within 586 ms.
+It could not keep up with 5 looks a second: it managed 1.52, so 18 of 26 looks were dropped. Fewer looks a second, or a smaller watch area, would fit.
+Where the time goes: the model looking at it 510 ms, keeping the look for a report 4.0 ms, shrinking it for the model 1.8 ms, reading the model's answer 0.9 ms, turning the captured screen into a picture 0.6 ms, checking that the picture is not black 0.3 ms.
+Processor: 179% of one core on average, which is 60% of this computer's 3 cores.
+Memory: 332 MB without the test pictures; loading the model added 157 MB and took 403 ms.
 Too short a run to tell whether memory grows over time. Run it for a few minutes to see.
 Graphics card: the model runs on CPUExecutionProvider. This copy of ONNX Runtime could also use CoreMLExecutionProvider, which the app does not use.
 Nothing was captured, pressed or clicked. The time the operating system needs to capture the screen is not included, and neither is a game using the processor at the same time.
 Cache hit occurred on the primary key setup-python-macOS-arm64-python-3.13.17-pip-3443810af22455afc4b8d81bcbc11895d06e234151cd256e820d26fa9f1619a0, not saving cache.
-Copying '/Users/runner/.gitconfig' to '/Users/runner/work/_temp/15465700-bf8d-46fe-8c78-8ae6a6f4b007/.gitconfig'
+Copying '/Users/runner/.gitconfig' to '/Users/runner/work/_temp/c4f32524-5449-4f8d-9a3b-477024690053/.gitconfig'
 
 
 ====================================================================================================
 Desktop probe / macos-15-intel: success
-Machine image: macos-15. Started 2026-12-13T16:48:05Z, ended 2026-12-13T16:50:35Z.
+Machine image: macos-15. Started 2026-12-13T18:29:14Z, ended 2026-12-13T18:31:49Z.
 
 How long starting takes (python tools/start_timing.py):
 One start, the first on this run:
-      467 ms  loading its parts
-       22 ms  looking for a copy that is already running
+      321 ms  loading its parts
+       18 ms  looking for a copy that is already running
         1 ms  the one-copy lock
-       57 ms  the pretend game and the fishing service
+       52 ms  the pretend game and the fishing service
         0 ms  the page
-      136 ms  starting Python itself, and closing again
-      683 ms  in all
+       95 ms  starting Python itself, and closing again
+      487 ms  in all
 One start, again:
-      308 ms  loading its parts
-       19 ms  looking for a copy that is already running
-        1 ms  the one-copy lock
-       25 ms  the pretend game and the fishing service
-        0 ms  the page
-      132 ms  starting Python itself, and closing again
-      485 ms  in all
-Two starts at the same moment, number 1:
-      306 ms  loading its parts
+      262 ms  loading its parts
        20 ms  looking for a copy that is already running
         1 ms  the one-copy lock
-       22 ms  the pretend game and the fishing service
+       21 ms  the pretend game and the fishing service
         0 ms  the page
-      152 ms  starting Python itself, and closing again
-      501 ms  in all
-Two starts at the same moment, number 2:
-      309 ms  loading its parts
-       19 ms  looking for a copy that is already running
+      117 ms  starting Python itself, and closing again
+      421 ms  in all
+Two starts at the same moment, number 1:
+      268 ms  loading its parts
+       17 ms  looking for a copy that is already running
         1 ms  the one-copy lock
-       22 ms  the pretend game and the fishing service
+       20 ms  the pretend game and the fishing service
         0 ms  the page
-      152 ms  starting Python itself, and closing again
-      503 ms  in all
+      143 ms  starting Python itself, and closing again
+      449 ms  in all
+Two starts at the same moment, number 2:
+      261 ms  loading its parts
+       14 ms  looking for a copy that is already running
+        1 ms  the one-copy lock
+       21 ms  the pretend game and the fishing service
+        0 ms  the page
+      148 ms  starting Python itself, and closing again
+      445 ms  in all
 
 The desktop check (python tools/desktop_probe.py):
 Probing macOS with Python 3.13.17
@@ -342,58 +343,58 @@ PASS  find the window: found, exists() = True
 PASS  bring it to the front: is_foreground() = True
 PASS  locate its drawing area: bot says {'left': 160, 'top': 160, 'width': 640, 'height': 388}; the window says x=160 y=188 w=640 h=360 (title bar included: 28 px)
 PASS  capture the screen: 640x388 pixels for a 640x388 region, blank = False, average difference from the picture shown = 0.1 of 255
-PASS  detect the splash and place it on the screen: found at (504, 436), expected about (504, 436), score 0.906, 839 ms
+PASS  detect the splash and place it on the screen: found at (504, 436), expected about (504, 436), score 0.906, 446 ms
 PASS  press a key: the window received [('key', 'f')]
-PASS  stay in front while keys are pressed: 61 samples: not in front 0 times, no drawing area 0 times; windows in front when it was not: []
+PASS  stay in front while keys are pressed: 47 samples: not in front 0 times, no drawing area 0 times; windows in front when it was not: []
 PASS  move the mouse and right-click: the window received [('button', 2, 344, 248)], expected a right button near (344, 248)
-PASS  facts about this computer for the report: System: macOS 15.8.3 on x86_64 | Allowed to see the screen: True | Allowed to press keys and click: True | Screens: 1920 x 1080 at (0, 0), 1920 x 1080 pixels | Program in front (process id): 1841 | Game window (process id, window number): (1841, 26) | Game window is in front: True | Game picture area: {'left': 160, 'top': 160, 'width': 640, 'height':
-PASS  permissions and focus as the system reports them: screen recording allowed=True, accessibility allowed=True, problems=[]; me=1841 window-order=1841 keyboard-focus=1841 workspace=1841 top=[('Window Server', 2147483630, 10, 18), ('Spotlight', 25, 31, 24), ('Control Center', 25, 34, 24), ('Control Center', 25, 154, 24), ('Window Server', 24, 1920, 24)]
-PASS  still in front after: focus() from another thread: returned None; 33 samples, not in front 0 times;
-PASS  still in front after: press a key from another thread: returned None; 31 samples, not in front 0 times;
-PASS  still in front after: capture the screen from another thread: returned (388, 640, 3); 34 samples, not in front 0 times;
+PASS  facts about this computer for the report: System: macOS 15.8.3 on x86_64 | Allowed to see the screen: True | Allowed to press keys and click: True | Screens: 1920 x 1080 at (0, 0), 1920 x 1080 pixels | Program in front (process id): 1357 | Game window (process id, window number): (1357, 26) | Game window is in front: True | Game picture area: {'left': 160, 'top': 160, 'width': 640, 'height':
+PASS  permissions and focus as the system reports them: screen recording allowed=True, accessibility allowed=True, problems=[]; me=1357 window-order=1357 keyboard-focus=1357 workspace=1357 top=[('Window Server', 2147483630, 10, 18), ('Spotlight', 25, 31, 24), ('Control Center', 25, 34, 24), ('Control Center', 25, 154, 24), ('Window Server', 24, 1920, 24)]
+PASS  still in front after: focus() from another thread: returned None; 23 samples, not in front 0 times;
+PASS  still in front after: press a key from another thread: returned None; 25 samples, not in front 0 times;
+PASS  still in front after: capture the screen from another thread: returned (388, 640, 3); 22 samples, not in front 0 times;
 PASS  what macOS says about the window around a key press: the window is number 26 || before: on-screen windows of this process [(26, 'Fishbot desktop probe', 0, 1.0, 640, 388)]; asked directly: onscreen=True layer=0 alpha=1.0; capture_region=found || after +0.0s: on-screen windows of this process [(26, 'Fishbot desktop probe', 0, 1.0, 640, 388)]; asked directly: onscreen=True layer=0 alpha=1.0; c
-PASS  come to the front from behind another program, then hand the front back: another program took the front: True (me=1841 window-order=2106 keyboard-focus=2106 workspace=2106 top=[('Window Server', 2147483630, 10, 18), ('Spotlight', 25, 31, 24), ('Control Center', 25, 34, 24), ('Control Center', 25, 154, 24), ('Window Server', 24, 1920, 24)]); after focus(): me=1841 window-order=1841 keyboard-f
+PASS  come to the front from behind another program, then hand the front back: another program took the front: True (me=1357 window-order=1586 keyboard-focus=1586 workspace=1586 top=[('Window Server', 2147483630, 10, 18), ('Spotlight', 25, 31, 24), ('Control Center', 25, 34, 24), ('Control Center', 25, 154, 24), ('Window Server', 24, 1920, 24)]); after focus(): me=1357 window-order=1357 keyboard-f
 PASS  whether the mouse pointer shows up in what the bot sees (information): the pointer is not captured: score 0.906 with the pointer on the splash, 0.906 with it elsewhere
-PASS  one whole cast with the real fishing loop: casts 1, clicks 1; window received key f: True, right-clicks: [('button', 2, 344, 248)]; picture just before the cast: score 0.906, in front True; error in the loop: None; paused: False; log: ['Cast 1. Waiting for a bite...', 'Saw a bite by its look (score 91%) and clicked the bobber (click 1).']; calls: ['0.00s window.focus=None', '0.82s vision.bef
+PASS  one whole cast with the real fishing loop: casts 1, clicks 1; window received key f: True, right-clicks: [('button', 2, 344, 248)]; picture just before the cast: score 0.906, in front True; error in the loop: None; paused: False; log: ['Cast 1. Waiting for a bite...', 'Saw a bite by its look (score 91%) and clicked the bobber (click 1).']; calls: ['0.00s window.focus=None', '0.78s vision.bef
 PASS  moving the mouse makes the bot let go: paused before the mouse moved: False, after: True; clicks sent: []; log: ['Cast 1. Waiting for a bite...', 'Paused because you moved the mouse. Press Resume when you are ready.']
 PASS  whether a function key pressed by a program disturbs later keys (information): the letter after a function key was taken as fn+F and switched the window to full screen; window at start {'X': 160.0, 'Height': 388.0, 'Y': 160.0, 'Width': 640.0}, after "f" alone {'X': 160.0, 'Height': 388.0, 'Y': 160.0, 'Width': 640.0}, after F5 then "f" {'X': 0.0, 'Height': 1080.0, 'Y': 0.0, 'Width': 1920.0}
 PASS  read a hotkey: F8 read as False before, True while held, False after
 
 How fast it looks (python tools/benchmark.py --quick):
 A game window of 1920 x 1080, spotting bites both ways, 5 looks a second, 2 processor threads for the model.
-One look usually takes 523 ms; 19 in 20 are done within 1195 ms.
-It could not keep up with 5 looks a second: it managed 1.99, so 15 of 25 looks were dropped. Fewer looks a second, or a smaller watch area, would fit.
-Where the time goes: the model looking at it 573 ms, watching the bobber for movement 11 ms, keeping the look for a report 7.3 ms, reading the model's answer 2.7 ms, shrinking it for the model 2.1 ms, turning the captured screen into a picture 0.8 ms, checking that the picture is not black 0.7 ms.
-Processor: 178% of one core on average, which is 45% of this computer's 4 cores.
-Memory: 223 MB without the test pictures; loading the model added 99 MB and took 805 ms.
+One look usually takes 643 ms; 19 in 20 are done within 1015 ms.
+It could not keep up with 5 looks a second: it managed 1.37, so 21 of 29 looks were dropped. Fewer looks a second, or a smaller watch area, would fit.
+Where the time goes: the model looking at it 621 ms, watching the bobber for movement 12 ms, keeping the look for a report 6.3 ms, reading the model's answer 2.6 ms, shrinking it for the model 1.8 ms, turning the captured screen into a picture 0.7 ms, checking that the picture is not black 0.7 ms.
+Processor: 161% of one core on average, which is 40% of this computer's 4 cores.
+Memory: 220 MB without the test pictures; loading the model added 95 MB and took 764 ms.
 Too short a run to tell whether memory grows over time. Run it for a few minutes to see.
 Graphics card: the model runs on CPUExecutionProvider. This copy of ONNX Runtime could also use CoreMLExecutionProvider, which the app does not use.
 Nothing was captured, pressed or clicked. The time the operating system needs to capture the screen is not included, and neither is a game using the processor at the same time.
 A game window of 1920 x 1080, spotting bites by movement only, 5 looks a second, 2 processor threads for the model.
-One look usually takes 9.2 ms; 19 in 20 are done within 13 ms.
-It made 4.25 looks a second where 5 were asked for, so 3 of 25 looks were dropped. The looks themselves were quick enough: after each wait this computer woke the program about 34 ms late. That is the computer's timing; a smaller watch area would not change it.
-Where the time goes: watching the bobber for movement 7.2 ms, keeping the look for a report 4.6 ms, turning the captured screen into a picture 1.2 ms, checking that the picture is not black 0.5 ms.
-Processor: 11% of one core on average, which is 3% of this computer's 4 cores.
+One look usually takes 8.6 ms; 19 in 20 are done within 13 ms.
+It made 4.42 looks a second where 5 were asked for, so 2 of 25 looks were dropped. The looks themselves were quick enough: after each wait this computer woke the program about 24 ms late. That is the computer's timing; a smaller watch area would not change it.
+Where the time goes: keeping the look for a report 6.7 ms, watching the bobber for movement 6.5 ms, turning the captured screen into a picture 1.3 ms, checking that the picture is not black 0.6 ms.
+Processor: 21% of one core on average, which is 5% of this computer's 4 cores.
 Memory: 84 MB without the test pictures. The model was not needed and was not loaded.
 Too short a run to tell whether memory grows over time. Run it for a few minutes to see.
 Graphics card: Not looked at: ONNX Runtime is not loaded in a run that spots bites by movement only.
 Nothing was captured, pressed or clicked. The time the operating system needs to capture the screen is not included, and neither is a game using the processor at the same time.
 A game window of 1920 x 1080, spotting bites by its look only, 5 looks a second, 2 processor threads for the model.
-One look usually takes 439 ms; 19 in 20 are done within 1624 ms.
-It could not keep up with 5 looks a second: it managed 2.3, so 14 of 26 looks were dropped. Fewer looks a second, or a smaller watch area, would fit.
-Where the time goes: the model looking at it 418 ms, keeping the look for a report 5.4 ms, shrinking it for the model 2.2 ms, reading the model's answer 2.1 ms, turning the captured screen into a picture 1.0 ms, checking that the picture is not black 0.7 ms.
-Processor: 183% of one core on average, which is 46% of this computer's 4 cores.
-Memory: 213 MB without the test pictures; loading the model added 99 MB and took 2115 ms.
+One look usually takes 657 ms; 19 in 20 are done within 758 ms.
+It could not keep up with 5 looks a second: it managed 1.66, so 18 of 27 looks were dropped. Fewer looks a second, or a smaller watch area, would fit.
+Where the time goes: the model looking at it 646 ms, keeping the look for a report 6.7 ms, reading the model's answer 2.7 ms, shrinking it for the model 2.0 ms, turning the captured screen into a picture 1.0 ms, checking that the picture is not black 0.6 ms.
+Processor: 161% of one core on average, which is 40% of this computer's 4 cores.
+Memory: 216 MB without the test pictures; loading the model added 109 MB and took 2072 ms.
 Too short a run to tell whether memory grows over time. Run it for a few minutes to see.
 Graphics card: the model runs on CPUExecutionProvider. This copy of ONNX Runtime could also use CoreMLExecutionProvider, which the app does not use.
 Nothing was captured, pressed or clicked. The time the operating system needs to capture the screen is not included, and neither is a game using the processor at the same time.
 Cache hit occurred on the primary key setup-python-macOS-x64-python-3.13.17-pip-3443810af22455afc4b8d81bcbc11895d06e234151cd256e820d26fa9f1619a0, not saving cache.
-Copying '/Users/runner/.gitconfig' to '/Users/runner/work/_temp/5e6eb8a4-16d7-4f58-a0ec-501e64c0627b/.gitconfig'
+Copying '/Users/runner/.gitconfig' to '/Users/runner/work/_temp/9e05c259-47fe-485c-9253-e8396e283ce1/.gitconfig'
 
 
 ====================================================================================================
 Page in a browser: success
-Machine image: ubuntu-26.04. Started 2026-12-13T16:48:03Z, ended 2026-12-13T16:50:00Z.
+Machine image: ubuntu-26.04. Started 2026-12-13T18:29:12Z, ended 2026-12-13T18:31:06Z.
 
 139 checks passed, 0 failed.
 (...)

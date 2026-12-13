@@ -292,8 +292,9 @@ def test_the_paced_run_measures_how_late_the_computer_wakes_the_program(monkeypa
 
     paced = benchmark.run(mode='movement', **dict(SMALL, seconds=3))['paced']
 
+    # At least the 50 ms added here; a machine that wakes programs late by itself adds its own on top.
     assert paced['late'] == 0
-    assert 45 <= paced['woke_late_ms'] <= 80
+    assert paced['woke_late_ms'] >= 45
     assert paced['dropped'] >= 2
     assert paced['dropped'] <= 1 + paced['looks_lost_to_waking_late']
 

@@ -91,11 +91,11 @@ computer.
 
 ### Version 2.1.0, as it stands
 
-**Version 2.1.0 has only been run on Linux so far.** It was prepared without being published, and the checks
-on Windows and macOS described below run when a change is published to GitHub. Until that has happened and
-they have passed, everything in 2.1.0 that is specific to Windows or macOS is untested: the starters, the new
-set-up and update steps, the lock that keeps a second copy from starting, stopping when the text window is
-closed, and the report's facts about your screens and windows. Remove this paragraph once they have passed.
+**Version 2.1.0 has run on Linux and on GitHub's Windows and Mac machines. It has not run on a computer of
+your own, and not in the game.** The checks on Windows and macOS described below ran when the version was
+published to GitHub. Their first run failed on both systems; what it found was corrected, and
+[the review of this version](review-2.1.0.md) lists it. What a build machine cannot show is still open: a
+double-click on a starter, closing the text window on Windows while it fishes, your own screens, and the game.
 
 What was run for 2.1.0, on Linux with Python 3.13:
 
@@ -115,6 +115,8 @@ On machines provided by GitHub. If any of these fails, the change is marked as f
   starter file from a command line with the pretend game: the one-time set-up, the page coming up, a second
   start finding the first, and Quit. With a pretend Python it also checks what the starter says when there is
   no Python, or only one that is too new.
+- **How long starting takes and how fast it looks**, on the same three, with `tools/start_timing.py` and
+  `tools/benchmark.py --quick`. These only report. They do not pass or fail.
 - **The parts that touch your system**, on the same three. `tools/desktop_probe.py` runs the bot's own code
   against a test window: finding the window, bringing it to the front, taking its picture, seeing the splash,
   pressing a key and right-clicking, and a whole cast with the real fishing loop. It also checks that moving
@@ -167,6 +169,7 @@ python tools/review_checks.py          the ten defects found in 2.0.0: none shou
 python tools/check_launcher.py         the starter; works in a throwaway copy and downloads about 100 MB
 python tools/check_page.py             the page; needs Node.js with Playwright
 python tools/benchmark.py --quick      what one look costs on this computer
+python tools/start_timing.py           how long each part of starting takes on this computer
 python tools/evaluate.py --help        how well bites are spotted, on made-up scenes or your own recordings
 ```
 

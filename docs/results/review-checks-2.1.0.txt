@@ -28,21 +28,21 @@ NOT REPRODUCED  4c. With a 1 minute limit, a paused session is still alive at 90
 
 Test cast: it casts once, clicks the bobber if it sees a bite, then stops.
 Cast 1. Waiting for a bite...
-Saw a bite by its look (score 92%) and clicked the bobber (click 1).
+Saw a bite by its look (score 91%) and clicked the bobber (click 1).
 The test cast is done.
 Test cast: it casts once, clicks the bobber if it sees a bite, then stops.
 Cast 1. Waiting for a bite...
-Saw a bite by its look (score 91%) and clicked the bobber (click 1).
+Saw a bite by its look (score 90%) and clicked the bobber (click 1).
 The test cast is done.
 NOT REPRODUCED  5. Two sessions share cast number 1, and their pictures are merged into one cast in the report
-                (cast, pictures) after session 1: [(1, 10)]; after session 2: [(1, 11)]; pictures of session 1 still kept after session 2: 0; cast folders in the report: ['cast-0001']; clicks on show after the second session: 1
+                (cast, pictures) after session 1: [(1, 10)]; after session 2: [(1, 9)]; pictures of session 1 still kept after session 2: 0; cast folders in the report: ['cast-0001']; clicks on show after the second session: 1
 
 Test cast: it casts once, clicks the bobber if it sees a bite, then stops.
 Cast 1. Waiting for a bite...
-Saw a bite by movement (18.2 times what a bite takes) and clicked the bobber (click 1).
+Saw a bite by movement (19.0 times what a bite takes) and clicked the bobber (click 1).
 The test cast is done.
 NOT REPRODUCED  6. A click that was spotted by movement is recorded with a score of 0, which the page shows as "0% sure"
-                click record: [{'by': 'movement', 'score': None, 'strength': 18.23}]; report file: ['clicked/click-001-movement-18.2x.jpg']
+                click record: [{'by': 'movement', 'score': None, 'strength': 18.98}]; report file: ['clicked/click-001-movement-19.0x.jpg']
 
 NOT REPRODUCED  6b. Movement-only mode still loads the vision model
                 model loaded in a movement-only session: False
@@ -54,5 +54,5 @@ The test cast is done.
 NOT REPRODUCED  7. "Caught" goes up for every right-click; the app has no way to know a fish was caught
                 stats: {'casts': 1, 'clicks': 1, 'missed': 0}; test_result: 'clicked'
 
-0 of 10 reproduced in this copy, version 2.1.0
+0 of 10 reproduced in PROJECT
 exit 0

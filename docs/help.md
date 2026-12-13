@@ -215,7 +215,12 @@ to bring the page back. To close the app, press **Quit** on the page, or close t
 
 **It says it is already running.** Only one copy runs at a time. Double-clicking the starter again brings back
 the page of the copy that is running. If it says the copy runs in a text window without a page, that copy
-was started with `--console`: close it first.
+was started with `--console`: close it first. If it says it is already starting in another window, the first
+copy has not got its page up yet: it waits up to two minutes for it, and after that asks you to start it
+again in a moment.
+
+**The page takes a long time to come up.** `python tools/start_timing.py` shows how long each part of
+starting takes on your computer, with the pretend game.
 
 ## The assistant (optional)
 

@@ -6,9 +6,11 @@ A review of version 2.0.0 for reliability, privacy and honesty about what the ap
 reproduced before anything was changed, with `tools/review_checks.py`, which you can run yourself. None of
 them can be reproduced in this version.
 
-**Not yet run on Windows or a Mac.** This version was prepared and tested on Linux, against the pretend game
-and stand-ins. The automatic checks on Windows and macOS run when it is published to GitHub, and that has not
-happened yet. Until they pass, treat everything specific to Windows and macOS in this version as untested.
+**Run on Windows and Mac build machines; not yet on a computer of your own, and not in the game.** This
+version was prepared on Linux against the pretend game and stand-ins. GitHub's Windows and Mac machines then
+ran the tests, the starters, and the real window, capture, key and click code against a test window. Their
+first run failed on both systems. What it found is corrected and listed under
+[Found on Windows and macOS](#found-on-windows-and-macos) below.
 See [Details](docs/details.md#what-has-and-has-not-been-tested).
 
 ### Fixed: stopping
@@ -125,8 +127,32 @@ the real game.
   held by something that was not listening on it. It now looks past such a port, as the page itself does.
 - Closing the text window, logging off or shutting down stops fishing first.
 - `bot.py --check` checks a set-up without starting anything.
+- `tools/start_timing.py` shows how long each part of starting takes on your computer.
 - **The settings file has a version.** A file from 2.0 is brought up to date and the original is kept beside
   it. A file that cannot be used is put aside, never deleted.
+
+### Found on Windows and macOS
+
+Found when the automatic checks first ran on GitHub's Windows and Mac machines. None of it showed on Linux.
+
+- **The page could take 35 seconds longer to come up than it had to**, at every start. Python's own page
+  server asks the system for the computer's name when it starts, and on both Mac build machines that question
+  took 35 seconds (5 ms on the Windows one). The page never uses the name, so it is no longer asked. A start
+  on those Macs now takes under a second. 2.0.0 used the same page server.
+- **A second start gave up on a first copy that was still starting.** It waited 15 seconds for that copy's
+  page and then said the copy was "in a text window without a page", which was not true. It now waits for as
+  long as the first copy is starting, up to two minutes, takes its place if that copy ends, and says that it
+  is still starting if the page never comes.
+- **What the app says is shown line by line**, also when it is sent to a file or to another program. Before,
+  "WoW Fish YOLO is running" only showed there when the app ended. This was in 2.0.0 as well.
+- **A report kept the home folder when it was written with the other kind of slash**, which happens on
+  Windows (`C:/Users/you`). Your name itself was already taken out; now the folder is too.
+- **The warning that the pause and stop keys cannot be read** is in the log from the same moment it is on
+  the bar at the top. The log line could be a moment behind.
+- **The speed check tells looks that ran long from waits that ran long.** A computer can wake a program late
+  after each wait between two looks. On the Mac build machines that cost one look in five, and the speed
+  check blamed the looks and advised a smaller watch area. It now measures how late it is woken and says so.
+- On a Mac, memory and the number of threads are asked of macOS directly. No other program is started for it.
 
 ### Measuring
 

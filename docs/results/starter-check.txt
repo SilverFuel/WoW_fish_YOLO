@@ -1,12 +1,13 @@
 The starter of version 2.1.0: first set-up, a second start, and updates that fail, are cut off, and work.
 Made with: python tools/check_launcher.py
 on Linux (4 shared processors), Python 3.13.18, against the pretend game and stand-ins. Nothing real was captured, pressed or clicked.
-This runs "Start on Mac.command" with a shell on Linux. The Windows starter was not run.
+This runs "Start on Mac.command" with a shell on Linux. The same check with the Windows starter on Windows,
+and with the Mac starter on two Macs: see github-checks.txt.
 
 PASS  with no Python it says which one to get (exit code 1): 'WoW Fish YOLO needs Python 3.13, which is free. 1. Get Python 3.13 from https://www.python.org/downloads/ 2. Double-click this file again.'
 PASS  with only a too-new Python it says so (exit code 1): 'Setting up WoW Fish YOLO. This happens once and takes a few minutes... 1 of 3 Making a place for it... 2 of 3 Downloading what it needs. This is the slow part... Setting up did not finish. One of the parts it needs is not available for this Python on this system. (ERROR: No matching distribution found for onnxruntime==1.32.0) It used Python 3.15, which may be too new. Python 3.13 is known to work:'
 PASS  the starter sets everything up and brings the page up (the page answered {'app': 'wow-fish-yolo', 'demo': True} after 8 s)
-PASS  started twice at the same moment, one copy runs and the other only points at its page: 'Another window is already setting up WoW Fish YOLO here. Waiting for it to finish... WoW Fish YOLO is already running. Opening its page. The page: http://127.0.0.1:8947/ Setting up WoW Fish YOLO. This happens once and takes a few minutes... 1 of 3 Making a place for it... 2 of 3 Downloading what it needs. This is the slow part... 3 of 3 Checking that it works... Done. WoW Fish YOLO is running. The page: http://127.0.0.1:8947/ Keep this window open while you fish. To quit, press Quit on the page or close this window.'
+PASS  started twice at the same moment, one copy runs and the other only points at its page: 'Setting up WoW Fish YOLO. This happens once and takes a few minutes... 1 of 3 Making a place for it... 2 of 3 Downloading what it needs. This is the slow part... 3 of 3 Checking that it works... Done. WoW Fish YOLO is running. The page: http://127.0.0.1:8947/ Keep this window open while you fish. To quit, press Quit on the page or close this window. Another window is already setting up WoW Fish YOLO here. Waiting for it to finish... WoW Fish YOLO is already running. Opening its page. The page: http://127.0.0.1:8947/'
 PASS  and it was set up once, not twice
 PASS  the page itself is served
 PASS  the set-up carries the list it was built from, and the mark that the app has started with it

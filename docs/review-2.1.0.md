@@ -7,25 +7,29 @@ still open. It is written to be read without the code.
 
 - **Ten defects that had been reported were reproduced on 2.0.0 before anything was changed.** None of them
   can be reproduced on 2.1.0. `tools/review_checks.py` does both, on any copy of the project.
-- **Twenty-three more were found during the review**, by reading the code, by trying things, and by
-  measuring. All but two are corrected. The two that are left are limits of spotting a bite by movement,
-  and they are written down below with their numbers.
+- **Twenty-five more were found during the review**, by reading the code, by trying things, by measuring,
+  and, for the last two, by running the checks on Windows and macOS. All but two are corrected. The two that
+  are left are limits of spotting a bite by movement, and they are written down below with their numbers.
 - **Every correction is guarded by a test.** For the ten reported defects, the three faults in spotting a
-  bite and the missed running copy, the same check was also run against the code as it was, and fails there.
-- **The whole suite passes: 806 tests**, with 3 more skipped because they need Windows or macOS. Version
-  2.0.0 had 323.
-- **Nothing here was run on Windows, on a Mac or in the game.** The work was done on Linux against the
-  pretend game and stand-ins, and it has not been published, so the automatic checks on Windows and macOS
-  have not run. Everything specific to those systems is untested until they do.
-- **Nothing was pushed or published.** The work is on the local branch `review/2.1.0`. Version 2.0.0 is kept
-  as the tag `backup/2.0.0-before-review`, and it is what your fork still has on the branch
-  `feature/cross-platform-app`.
+  bite, the missed running copy and the slow start on a Mac, the same check was also run against the code as
+  it was, and fails there.
+- **The whole suite passes: 817 tests on Linux**, with 4 more skipped because they need Windows or macOS.
+  On GitHub's machines: 818 on Windows, 820 on a Mac. Version 2.0.0 had 323.
+- **It has now run on Windows and Mac build machines. It has still not run on a computer of your own, or in
+  the game.** When you said to, the branch was pushed to your fork, and GitHub ran the tests, the starters
+  and the desktop check on Windows, on a Mac with an Apple chip and on an Intel Mac. **The first run failed
+  on both systems**, in six of its twelve parts. What it found is in part 1 and is corrected; the fifth run
+  passed in all twelve.
+- **The branch `review/2.1.0` is on your fork, and nothing else was published.** No pull request was opened,
+  and `master` is untouched. After the first push, each correction below was pushed to the same branch, so
+  that the Windows and macOS checks could run on it. Version 2.0.0 is kept as the tag
+  `backup/2.0.0-before-review`, and it is what your fork still has on the branch `feature/cross-platform-app`.
 
 ## How it was checked
 
 | Check | What it is | Result |
 |---|---|---|
-| The test suite (`tests/`) | Every part of the app against the pretend game and stand-ins | 806 passed, 3 skipped (they need Windows or macOS) |
+| The test suite (`tests/`) | Every part of the app against the pretend game and stand-ins | 817 passed, 4 skipped (they need Windows or macOS) |
 | The same suite on 2.0.0, before any change | The starting point | 323 passed, 3 skipped |
 | The page in a real browser (`tools/check_page.py`) | The whole page, clicked through against the pretend game | 139 of 139 passed |
 | The starter (`tools/check_launcher.py`) | The Mac starter run by a shell on Linux: first set-up, a second start, updates that fail, are cut off, and work | 22 of 22 passed |
@@ -38,12 +42,29 @@ The complete output of the test suite, the page check, the starter check, the re
 check is in `docs/results/`. All of them were run once more, one after the other, on the code exactly as it
 is handed over.
 
-None of these checks looked at a real screen, pressed a real key or touched a running game.
+None of the checks above looked at a real screen, pressed a real key or touched a running game.
+
+Then, on machines provided by GitHub ([this run](https://github.com/SilverFuel/WoW_fish_YOLO/actions/runs/49136339308)):
+
+| Check | Where | Result |
+|---|---|---|
+| The test suite | Windows Server 2025, with Python 3.11 and with 3.13 | 818 passed, 3 skipped, both times |
+| The test suite | macOS 26 on an Apple chip, Python 3.13 | 820 passed, 1 skipped |
+| The test suite | Linux, with Python 3.11 and with 3.13 | 817 passed, 4 skipped, both times |
+| The starter (`tools/check_launcher.py`) | The Windows starter on Windows; the Mac starter on macOS 26 (Apple chip) and macOS 15 (Intel) | 22 of 22 on each of the three |
+| The desktop check (`tools/desktop_probe.py`) | The same three | 18 of 18 on Windows, 20 of 20 on each Mac |
+| The page in a real browser | Linux | Passed |
+
+The desktop check is the one check that uses a real desktop: it opens a test window of its own on the build
+machine, and runs the app's real code for finding a window, taking its picture, pressing a key and
+right-clicking against it, including one whole cast with the real fishing loop. It still is not the game.
+What these runs said, part by part, is in `docs/results/github-checks.txt`.
 
 ## 1. Every defect that was found
 
 "Measured" means a tool counted it on 2.0.0 and again on 2.1.0. "Review" means it was found by reading the
-code or trying the app during the review, and is now covered by a test.
+code or trying the app during the review, and is now covered by a test. "Windows and macOS checks" means it
+showed when the automatic checks first ran on GitHub's Windows and Mac machines.
 
 ### Reported, and reproduced before any change
 
@@ -87,6 +108,8 @@ code or trying the app during the review, and is now covered by a test.
 | 28 | By movement, a new bobber landing right beside the last one, still floating, can be missed | Measured: 2 of 15 | **Not corrected**, see part 5 |
 | 29 | With both ways together, another angler's bite was clicked as if it were ours | Measured: 12 of 12 casts where theirs came first | Corrected, on made-up scenes |
 | 30 | A second start could miss the copy that was already running, when the port next to the usual one was held by something that was not listening on it. In 2.0.0 a second copy then started | A test from 2.0.0 that failed in one of three complete runs | Corrected |
+| 31 | The page could take 35 seconds longer to come up than it had to, at every start. Python's own page server asks the system for the computer's name when it starts, and the page never uses it | Windows and macOS checks. Measured with `tools/start_timing.py` on 2.1.0 before the correction: 35.0 s on both Mac build machines, every time, and 5 ms on the Windows one. 2.0.0 uses the same page server; it was not timed there. A Mac of your own was not measured | Corrected: it is not asked. A whole start on those two Macs now takes 0.2 to 0.5 s and 0.5 to 0.7 s |
+| 32 | What the app says was held back when it was not said to a window. Sent to a file or to another program, "WoW Fish YOLO is running" only showed when the app ended, or not at all | Windows and macOS checks: the starter check on Windows read the file while the app ran. Then tried on 2.0.0: the file was still empty after the app had been ended | Corrected: every line shows as it is said |
 
 Two things in the documents were also wrong and are put right: the junk-deleting macro, which had never been
 tried in the game and deletes items for good, is removed; and the help page said very wide screens were
@@ -114,6 +137,63 @@ knowing about, because they show what the checks are good for, and where they we
   reproduced 40 of 40 times on 2.0.0 and 0 of 40 times on 2.1.0; check 5 was run 3 times on 2.0.0 and 8
   times on 2.1.0 with the same result.
 
+### What the first run on Windows and macOS found
+
+Everything up to here was done on Linux. When the branch was pushed, GitHub ran the checks on Windows and
+macOS for the first time, and six of the twelve parts failed. None of this had shown on Linux. It took five
+runs to get from six failures to none: three, then one, then one, then none.
+
+Two of the findings were in 2.0.0 as well and are numbered above: the 35 seconds (31) and the lines that
+were held back (32). The rest were faults in the new work:
+
+- **A second start gave up on a first copy that was still starting.** The one-copy lock is new in 2.1.0. A
+  second start waited 15 seconds for the first copy's page and then said that copy was "in a text window
+  without a page". That was not true, and on the Mac machines the first copy needed 35 seconds (defect 31).
+  A second start now waits for as long as the first is starting, up to two minutes. If the first copy ends,
+  the second takes its place. If the page never comes, it says that the app is still starting in another
+  window. A copy in the text window writes down that it has no page, so that case is still answered at once.
+- **A report kept the home folder when it was written with the other kind of slash.** Taking names out of
+  a report is new in 2.1.0. On Windows the same folder is written `C:\Users\you` by one program and
+  `C:/Users/you` by another. The name itself was taken out either way; the folder only in the first spelling.
+- **The warning that the stop key cannot be read could be on the bar a moment before it was in the log.**
+  A test on Windows looked in between the two. The log line is now written first.
+- **The speed check blamed the app for the machine's timing, and the first explanation for it was wrong.**
+  On the Mac machines the speed check dropped between a sixth and a third of its looks, although a look by
+  movement took 20 ms or less there. This was first taken for the cost of starting the system's `ps` once a
+  second to read the memory in use, which is how a Mac was asked. That was replaced by asking macOS
+  directly, which is right in itself, because no other program is started for it any more. The looks were
+  still dropped. Measuring the waits showed the cause: after each wait between two looks, the machine woke
+  the program 40 ms late on the Apple chip and 34 ms late on Intel. The speed check now measures that and
+  says which of the two it was, instead of advising a smaller watch area. The fishing loop waits the same
+  way, so this is also a limit of the app: see part 5.
+- **A system dialog on the Mac's screen, once.** In the one run where the timing tool asked the system for
+  the computer's name just before the desktop check, a window of macOS's own (260 x 250, from its
+  notification service) was on the screen, covered part of the test window, and the desktop check failed on
+  its picture. In the runs before and after, where nothing asked that question, there was no such window.
+  What the dialog said cannot be read from a build machine. So this is a likely connection and not a proven
+  one, and one more reason the question is no longer asked.
+
+**Four tests were wrong, not the app.** Each tested something beside the thing it was named for, and that
+showed on a different machine:
+
+- The endurance test expected the system's count of threads to be exactly the same before and after.
+  Windows ended one of its own threads during the run. It now expects that the app has started no thread of
+  its own that is still there, and that the system's count has not climbed.
+- The same test expected at most two looks to be dropped, whatever the cause. It now expects no look to run
+  over its time, and no looks missing but the ones the computer took by waking the program late. On a
+  machine that keeps time that is the same check as before. On one that does not, it asks less than before.
+- The test that two sessions do not share pictures compared how many pictures and clicks each one had. On
+  the slowest Windows machine one pretend cast saw no bite and ran its full length, which made the counts
+  differ. It now looks for the first session's pictures among the second's, which is the defect itself. Why
+  that pretend cast saw no bite there was not found out.
+- The test that Quit still works when the page has gone hung up in a way that makes Windows throw the request
+  away before the app has read it. For this one case it now hangs up the ordinary way. The abrupt way is
+  still used by the tests it was written for.
+
+A fifth test, written during this very work for the late waking, expected the test machine to keep time.
+The Mac machine did not, and measured 99.8 ms where the test allowed 80. It now expects at least what it
+adds itself.
+
 ## 2. Every defect that was corrected, and the test that guards it
 
 | # | Guarded by |
@@ -136,6 +216,14 @@ knowing about, because they show what the checks are good for, and where they we
 | 25, 26 | `tests/test_motion.py`: wide pictures, a bite at night, no false alarm in a dim scene (seven tests); `tools/evaluate.py` for the numbers |
 | 29 | `tests/test_vision.py`: another angler's bite is left alone and ours is still clicked (four tests); `tools/evaluate.py scenarios --methods both` for the numbers |
 | 30 | `tests/test_server.py`: a copy is still found past a port that is taken without anything listening on it. It fails every time on the code as it was |
+| 31 | `tests/test_server.py`: the page comes up without asking the system for the name of this computer. It fails on the code as it was. `tools/start_timing.py` for the time |
+| 32 | `tests/test_bot.py`: what it says shows at once even when it is not said to a window. Tried by hand on the code as it was, and on 2.0.0: the file stayed empty while the app ran |
+
+The faults in the new work that the Windows and macOS checks found are guarded as well: a second start that
+waits, finds the page without a written address, does not wait for ever, and takes over (`tests/test_bot.py`,
+five tests); the home folder in either spelling (`tests/test_report.py`); a Mac asked directly for memory and
+threads (`tests/test_resources.py`, three tests, one of which runs only on a Mac); late waking measured and
+said in words (`tests/test_benchmark.py`, two tests).
 
 Defect 30 is worth a word, because it shows why a test that fails only now and then is not waved through.
 The last complete run before hand-over had one failure, in a test that had passed in every run before. The
@@ -146,7 +234,9 @@ refused the second copy all the same, but the search is now right by itself. The
 
 No test was deleted: all 246 test functions of 2.0.0 are still there under the same names. Where a test
 checked something that was itself the defect (the count that was called "caught", for example), what it
-expects was changed to the corrected behaviour. No test was loosened to make it pass.
+expects was changed to the corrected behaviour. Four tests were changed after the runs on Windows and macOS;
+part 1 says how and why for each. One of them, the endurance test, now asks less than before on a computer
+that wakes programs late, and the same as before on any other. No other test was loosened.
 
 ## 3. Speed, before and after
 
@@ -201,7 +291,7 @@ not how fast it is on your computer.** **Measure speed** on the page gives you y
   pool of memory for each thread. With the library told to use one pool, 2.1.0 holds 299 MB whichever way
   ONNX Runtime is loaded. So it is the same work counted in a different place, not something the app keeps.
   It does not grow: over 30 sessions in a row it stayed at 313 to 314 MB from the second to the last.
-  Whether Windows and macOS show the same difference was not measured.
+  The comparison with 2.0.0 was not made on Windows or macOS.
 - **The first Start with the vision model takes about 0.05 s longer** (1454 ms against 1403 ms), because
   ONNX Runtime is loaded then and no longer when the app starts. Later Starts are the same. The lines
   "Model ready after" and "Memory the model added" in the full table are higher for the same reason.
@@ -219,6 +309,28 @@ not how fast it is on your computer.** **Measure speed** on the page gives you y
   quicker; how many it makes on yours is what **Measure speed** tells you.
 - The time the operating system needs to capture the screen is not in any of these numbers, and neither is
   a game using the processor at the same time.
+
+**On GitHub's Windows and Mac machines**
+
+One quick run on each (`tools/benchmark.py --quick`: a 1920 x 1080 window, five seconds), version 2.1.0 only.
+These are shared machines too, and one short run is a rough number.
+
+| | Windows (4 processors) | Mac, Apple chip (3 processors) | Mac, Intel (4 processors) |
+|---|---|---|---|
+| One look by movement | 9.3 ms | 20 ms | 9.2 ms |
+| One look both ways | 296 ms | 624 ms | 523 ms |
+| Looks a second made by movement, of 5 asked for | 5 | 4.12 | 4.25 |
+| Woken late after each wait | too little to cost a look | 40 ms | 34 ms |
+| Memory after the run both ways | 216 MB | 344 MB | 223 MB |
+| A start, from nothing to the page, with the pretend game | 0.3 to 1.8 s | 0.2 to 0.5 s | 0.5 to 0.7 s |
+
+By movement the Windows machine made all five looks a second. Both Macs did not, though a look took them
+20 ms and 9.2 ms: they woke the program late after each wait. With the vision model none of the three
+made five looks a second in this run. These numbers move a good deal from run to run on such machines: one
+run earlier, the same kind of Windows machine took 147 ms for a look both ways and did make all five. The
+longest start on Windows, 1.8 s, was one of two starts made at the same moment: it waited a second and a
+half for an answer from the port the other one was just trying. Whether a computer of your own is like any
+of this was not measured.
 
 The full table, with every size and every way of spotting a bite, is in
 [performance-results.md](performance-results.md). How to read it and how to repeat it is in
@@ -294,12 +406,17 @@ The full tables, what each number means and how to repeat the runs are in
   no guide to yours. **Measure speed** on the page tells you for your computer.
 - **After a session with the vision model it holds about 20 MB more than 2.0.0 did**, on Linux. See part 3
   for the cause.
+- **On a computer that wakes programs late, it looks less often than you asked for.** The fishing loop waits
+  out the rest of each look's share of a second, and does not hurry afterwards to catch up. GitHub's Mac
+  machines woke it 34 ms to 40 ms late after each wait, which gave 4.12 to 4.25 looks a
+  second where 5 were asked for. Those are shared, virtual machines. A Mac of your own was not measured;
+  **Measure speed** on the page now says so when your computer does this and it costs looks.
 
 **The system it runs on**
 
 - **A Mac needs macOS 15 or newer.** One of the pinned parts (OpenCV 5.1.0.95) is only published for
   macOS 15 and newer. An older Mac is told so before anything is downloaded. See part 7.
-- **Python 3.11 to 3.14**, 64-bit. The tests ran on 3.13 only this time.
+- **Python 3.11 to 3.14**, 64-bit. The tests ran on 3.11 and 3.13.
 
 **By design**
 
@@ -313,24 +430,26 @@ The full tables, what each number means and how to repeat the runs are in
 
 | What | Why not | What would verify it |
 |---|---|---|
-| Anything on Windows 11 | The work was done on Linux and not published | Publishing runs the checks on Windows automatically |
-| Anything on macOS, on an Apple chip or Intel | The same | The same |
-| The two starters by double-click | Only a command line was available; the Windows starter was not run at all | A double-click on each system |
-| One copy at a time, finding the copy that is already running, and stopping when the text window is closed, on Windows and macOS | These use different system calls on each system; only the Linux ones ran | The published checks, and closing the window once by hand |
-| The report's facts about screens and windows on Windows | Written without a Windows machine | Saving one report and reading it |
+| Windows 11 itself, and your PC | GitHub's Windows machine runs Windows Server 2025. It is close to Windows 11, and it is not your computer | Starting it on your PC |
+| Your Mac | GitHub's Macs ran macOS 26 on an Apple chip and macOS 15 on Intel, as shared virtual machines | Starting it on your Mac |
+| The two starters by double-click | The checks run the starter files from a command line, on all three systems | A double-click on each system |
+| Stopping when the text window is closed, on Windows | It is written for Windows, but no check closes a real text window. Ending when the system asks was checked on Linux and on a Mac | Closing the window once by hand while it fishes in the pretend game |
+| The report's facts about screens and windows on your PC | The desktop check prints them on GitHub's Windows machine, which has one small screen. Two 4K screens with scaling are another matter | Saving one report on your PC and reading it |
+| Whether your own computer wakes the app late between looks | Measured on build machines only | **Measure speed** on the page says so when it costs looks |
 | The real game, in any version | No game here, and the instructions for this review rule out touching a running one | A test cast, then a short session while you watch |
 | A real 21:9 or 32:9 screen, and a real night in the game | Made-up pictures only | A test cast on such a screen |
 | A real HDR capture | None was available | A recording with HDR on and one with it off, compared with `tools/evaluate.py` |
 | A real language model (LM Studio, Ollama) | The assistant was tested against a stand-in that speaks the same protocol | **Test connection** on the page, then one question |
 | A graphics card | None here; not used by the app | See the roadmap |
 | The speed on your computer | The numbers here are from a small shared machine | **Measure speed** on the page, or `tools/benchmark.py` |
-| Python 3.11, 3.12 and 3.14 | Only 3.13 was used here | The published checks cover 3.11 and 3.13 |
+| Python 3.12 and 3.14 | The checks ran with 3.11 and 3.13 | Running the tests with them |
 | A session of many hours | The longest run here was two minutes | `python tools/benchmark.py --sustained 3600` |
 
 ## 7. Decisions that are yours
 
-1. **Publishing.** Nothing was pushed. Pushing the branch `review/2.1.0` to your fork starts the checks on
-   Windows and macOS, which is the quickest way to close most of part 6. `master` is untouched either way.
+1. **A pull request, or merging.** The branch `review/2.1.0` is on your fork and its checks pass. Nothing
+   was opened or merged, and `master` and `feature/cross-platform-app` are as they were. Whether 2.1.0
+   replaces what is there, and when, is yours to say.
 2. **The Mac needs macOS 15.** This comes from keeping OpenCV at the one version the tests ran with. The other
    choice is an older OpenCV for Macs, which would run on older systems but is a version nothing here was
    tested with. It is one line in `requirements.in`; [Setting up](install.md) says how the pinned versions
@@ -342,21 +461,25 @@ The full tables, what each number means and how to repeat the runs are in
 
 In the order they would help most:
 
-1. **Publish, and let the Windows and macOS checks run.** Then remove the "not yet run on Windows or a Mac"
-   notes from the changelog and the details page, or fix what the checks find.
+1. **Start it on your own PC and your own Mac.** A double-click on each starter, the three set-up steps on
+   the page, a test cast, then a short session while you watch. On Windows, close the text window once while
+   it fishes in the pretend game. That closes most of what is left in part 6.
 2. **Record real fishing and mark the bites.** Twenty to thirty minutes gives 60 to 90 casts. That turns
    "tested on made-up scenes" into a measured number for your game, your screen and your settings, and it
    becomes the test set for every later change.
 3. **Catch a bite in the first two seconds** by letting the watcher start judging sooner when the bobber is
    found quickly. Measure it on the "early bites" scenes first.
-4. **A graphics card for the vision model, as an option.** On a fast desktop the processor is quick enough
-   for five looks a second, so this matters most for very wide windows and for more looks a second. It needs
+4. **A graphics card for the vision model, as an option.** On a fast desktop the processor is probably quick
+   enough for five looks a second (not measured here), so this matters most for very wide windows and for
+   more looks a second. It needs
    a different build of ONNX Runtime on Windows and a machine with the card to test on.
 5. **A smaller vision model** trained on the same pictures would be a few MB and several times faster.
 6. **More training pictures** from other regions and versions of the game, so that spotting by look works
    in Classic.
 7. **One download per system**, so that Python does not have to be installed first.
 8. **Shrink each picture once** and share it between the model, the watcher, the report and the page.
+9. **Keep to the asked number of looks on a computer that wakes programs late**, by pacing against the clock
+   instead of waiting out a fixed rest. Only worth doing if **Measure speed** shows it on a real computer.
 
 ## 9. Where everything is
 
@@ -369,7 +492,7 @@ In the order they would help most:
 | Installation instructions | `docs/install.md` |
 | Troubleshooting | `docs/help.md` |
 | The changelog | `CHANGELOG.md` |
-| The test results | In `docs/results/`: `tests.txt`, `page-check.txt`, `starter-check.txt`, `setup-check.txt`, `review-checks-2.0.0.txt`, `review-checks-2.1.0.txt` |
+| The test results | In `docs/results/`: `tests.txt`, `page-check.txt`, `starter-check.txt`, `setup-check.txt`, `review-checks-2.0.0.txt`, `review-checks-2.1.0.txt`, and `github-checks.txt` for the runs on Windows and macOS |
 | Speed before and after | `docs/performance-results.md`, with `docs/results/speed-2.0.0.json` and `speed-2.1.0.json` |
 | Bite spotting before and after | `docs/evaluation.md`, with `docs/results/scenarios-2.0.0.json` and `scenarios-2.1.0.json` |
 | Defects found, defects corrected, limits, what was not verified, roadmap | This page |

@@ -126,8 +126,8 @@ Press **Quit** on the page, or press CTRL+C in the text window. Either way fishi
 is left held down, then the page is closed, then the lock is let go.
 
 Closing the text window, logging off and shutting down are meant to do the same. There is a test for it that
-passes on Linux, which asks a running copy to end the way a Mac does. On Windows the same is written, but it
-has not been run on a real Windows computer yet.
+passes on Linux and on a Mac, by asking a running copy to end the way those systems do. On Windows the same
+is written, but no check closes a real text window there. Try it once by hand with the pretend game.
 
 ## For whoever maintains this: changing a version
 

@@ -3,7 +3,7 @@ Made with: python tools/check_page.py
 on Linux (4 shared processors), Python 3.13.18, against the pretend game and stand-ins. Nothing real was captured, pressed or clicked.
 
 WoW Fish YOLO is running.
-The page: http://127.0.0.1:50745/
+The page: http://127.0.0.1:46085/
 Keep this window open while you fish. To quit, press Quit on the page or close this window.
 PASS  the page opens and says Ready
 PASS  a newcomer is pointed at the three steps  [Three quick steps under Set-up, then press Start.]
@@ -73,14 +73,14 @@ PASS  Yes ticks the step and opens the last one
 Test cast: it casts once, clicks the bobber if it sees a bite, then stops.
 PASS  Do one test cast starts a test cast
 Cast 1. Waiting for a bite...
-Saw a bite by movement (23.3 times what a bite takes) and clicked the bobber (click 1).
+Saw a bite by movement (23.2 times what a bite takes) and clicked the bobber (click 1).
 The test cast is done.
 PASS  it comes back with a picture of what it clicked
 PASS  it was exactly one cast, and your own limits are untouched  [{"casts":1,"clicks":1,"result":"clicked"}]
-PASS  by movement alone it found the bobber and the bite, and reports movement in its own measure  [{"by":"movement","score":null,"strength":23.33}]
+PASS  by movement alone it found the bobber and the bite, and reports movement in its own measure  [{"by":"movement","score":null,"strength":23.24}]
 PASS  the page says the test cast is done, without an alarm
 PASS  the numbers say what was done and how the bite was spotted, not what was caught  [Spotted by its look: 0. By movement: 1.]
-PASS  a bite spotted by movement is not given a percentage  [Clicked here at 08:05:36. Spotted by movement: 23.3 times what a bite takes.]
+PASS  a bite spotted by movement is not given a percentage  [Clicked here at 16:57:50. Spotted by movement: 23.2 times what a bite takes.]
 PASS  No says what to check
 PASS  Yes finishes set-up and points at Start
 PASS  set-up stays finished when the page is opened again
@@ -91,13 +91,14 @@ PASS  the main card says what it is doing right now  [Cast 1. Waiting for a bite
 PASS  Pause and Stop can be pressed; Start and Practice cannot
 PASS  set-up is locked while it fishes, and the settings say when a change would apply
 PASS  What it sees shows the live picture while it fishes
-Saw a bite by its look (score 91%) and clicked the bobber (click 1).
+Saw a bite by its look (score 90%) and clicked the bobber (click 1).
 PASS  it clicks a bobber in the pretend game  [clicks 1]
-PASS  casts, time and the cost of one look are shown  [Spotted by its look: 1. By movement: 0. One look by the vision model takes about 111 ms.]
+PASS  casts, time and the cost of one look are shown  [Spotted by its look: 1. By movement: 0. One look by the vision model takes about 138 ms.]
+Cast 2. Waiting for a bite...
 PASS  a change saved while it runs applies from the next start, and the page says so  [Saved. A running session keeps its settings; these apply from the next start.]
-PASS  the activity list says how each bite was spotted, in plain sentences  [Saw a bite by movement (23.3 times what a bite takes) and clicked the bobber (click 1).]
+PASS  the activity list says how each bite was spotted, in plain sentences  [Saw a bite by movement (23.2 times what a bite takes) and clicked the bobber (click 1).]
 PASS  What it clicked appears once it has clicked  [What it clicked (1)]
-PASS  a click opens bigger with a plain caption  [Clicked here at 08:05:44. Spotted by its look: the vision model scored it 91%.]
+PASS  a click opens bigger with a plain caption  [Clicked here at 16:58:00. Spotted by its look: the vision model scored it 90%.]
 PASS  and closes with Escape
 Paused.
 PASS  Pause leads to Paused and offers Resume
@@ -113,21 +114,21 @@ Stopped.
 PASS  and shows nothing to count down once it is stopped
 Started. This is the pretend game, so use the buttons on this page to pause and stop.
 Cast 1. Waiting for a bite...
-Saw a bite by its look (score 90%) and clicked the bobber (click 1).
+Saw a bite by its look (score 91%) and clicked the bobber (click 1).
 Stopped: you reached your limit of 1 click on the bobber.
 PASS  a click limit stops it after that many clicks  [Stopped: you reached your limit of 1 click on the bobber.]
 PASS  and that is a calm stop: Ready, no alarm
 Test cast: it casts once, clicks the bobber if it sees a bite, then stops.
 Cast 1. Waiting for a bite...
-No bite seen on that cast. It saw nothing that looked like one.
-The test cast saw no bite. It saw nothing that looked like one.
-PASS  a test cast with no bite says so and what to check  [It did not see a bite on that cast. It saw nothing that looked like one. Check that your fishing key is right and that the game looks like the picture in step 2, then try again.]
+No bite seen on that cast. The closest thing it saw scored 90%, and it needs 95%.
+The test cast saw no bite. The closest thing it saw scored 90%, and it needs 95%.
+PASS  a test cast with no bite says so and what to check  [It did not see a bite on that cast. The closest thing it saw scored 90%, and it needs 95%. Check that your fishing key is right and that the game looks like the picture in step 2, then try again.]
 PASS  that is not an alarm, and it was still exactly one cast
 Started. This is the pretend game, so use the buttons on this page to pause and stop.
 Cast 1. Waiting for a bite...
-No bite seen on that cast. The closest thing it saw scored 92%, and it needs 95%.
-Stopped: no bite seen on the last cast. The closest thing it saw scored 92%, and it needs 95%. If it keeps coming that close, lower "Score needed to count as a bite" under Detection in the settings.
-PASS  it stops by itself when no bite is seen  [No bite seen on the last cast. The closest thing it saw scored 92%, and it needs 95%. If it keeps coming that close, lower "Score needed to count as a bite" under Detection in the settings.]
+No bite seen on that cast. The closest thing it saw scored 90%, and it needs 95%.
+Stopped: no bite seen on the last cast. The closest thing it saw scored 90%, and it needs 95%. If it keeps coming that close, lower "Score needed to count as a bite" under Detection in the settings.
+PASS  it stops by itself when no bite is seen  [No bite seen on the last cast. The closest thing it saw scored 90%, and it needs 95%. If it keeps coming that close, lower "Score needed to count as a bite" under Detection in the settings.]
 PASS  and shows three plain steps; the tab title says Stopped  [Stopped – WoW Fish YOLO]
 PASS  the heading says Stopped, not Ready, with a red dot  [Stopped]
 PASS  the cast is counted as one with no bite seen
@@ -146,13 +147,13 @@ Saw a bite by its look (score 91%) and clicked the bobber (click 1).
 PASS  and it clicks again
 Stopped.
 PASS  Save a report first shows what the report holds
-PASS  pictures are not included unless chosen, and the page says what they would show  [(26 pictures, about 255 KB)]
-PASS  the report is one file, and the page says it holds no pictures  [Saved as wow-fish-yolo-report-2026-12-13-0806.zip, normally in your Downloads folder. It holds the text you just read and the numbers behind it. No pictures.]
+PASS  pictures are not included unless chosen, and the page says what they would show  [(32 pictures, about 314 KB)]
+PASS  the report is one file, and the page says it holds no pictures  [Saved as wow-fish-yolo-report-2026-12-13-1658.zip, normally in your Downloads folder. It holds the text you just read and the numbers behind it. No pictures.]
 PASS  the choice is not remembered: pictures are off again the next time
-PASS  with the box ticked the pictures are in it, and the page says so  [1539 bytes without, 266717 with]
+PASS  with the box ticked the pictures are in it, and the page says so  [1573 bytes without, 328176 with]
 PASS  Cancel saves nothing
 PASS  Measure speed says it is measuring, and cannot be pressed twice
-PASS  Measure speed shows what one look costs on this computer, and says nothing was captured  [Measured for your game window as it is now: 640 x 360. | A game window of 640 x 360, spotting bites both ways, 5 looks a second, 2 processor threads for the model. | One look usually takes 113 ms; 19 in 20 are done within 118 ms.]
+PASS  Measure speed shows what one look costs on this computer, and says nothing was captured  [Measured for your game window as it is now: 640 x 360. | A game window of 640 x 360, spotting bites both ways, 5 looks a second, 2 processor threads for the model. | One look usually takes 134 ms; 19 in 20 are done within 151 ms.]
 PASS  and the button is ready again
 The diagnostic history was erased.
 PASS  Erase diagnostic history says it is done
@@ -162,7 +163,7 @@ PASS  the assistant is off until switched on
 PASS  a wrong address is refused
 PASS  a server on this computer is marked as such and needs no permission  [Your questions stay on this computer.]
 PASS  checking the connection finds qwen3:8b
-PASS  See what is shared shows, word for word, what goes with a question  [It goes to the model qwen3:8b on this computer (http://127.0.0.1:60943/v1). Nothing leaves this computer.]
+PASS  See what is shared shows, word for word, what goes with a question  [It goes to the model qwen3:8b on this computer (http://127.0.0.1:57711/v1). Nothing leaves this computer.]
 PASS  a suggestion lists each change in plain words, before and after  [It suggests these changes. Nothing changes unless you apply them. | How much of the game it watches: the middle → a small middle | Looks per second: 5 → 4 | Left out – Processor cores it may use: must be between 1 and 8 | Apply these changes | No thanks]
 PASS  nothing changes until you say so
 PASS  Apply these changes applies only what is allowed  [Applied.]

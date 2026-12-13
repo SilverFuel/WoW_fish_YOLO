@@ -23,7 +23,7 @@ REPRODUCED      3. A single test cast presses the fishing key twice after the ga
                 fishing key presses: 2; casts counted: 2; result: 'caught'; message: 'The test cast is done.'
 
 REPRODUCED      4a. With a 1 minute limit, input is still sent after 60 seconds
-                input after the limit: [('move', 61.38), ('click', 62.2)]; stopped at 64.2 s with 'Stopped: your 1 minute limit is up.'
+                input after the limit: [('move', 61.67), ('click', 62.0)]; stopped at 64.0 s with 'Stopped: your 1 minute limit is up.'
 
 REPRODUCED      4b. With a 1 minute limit, the session is still alive at 90 seconds while it waits for the game
                 state at 90 s: 'waiting'; ended by: 'the check ended it'
@@ -40,7 +40,7 @@ Cast 1. Waiting for a bite...
 Got a bite and clicked the bobber (1 so far).
 The test cast is done.
 REPRODUCED      5. Two sessions share cast number 1, and their pictures are merged into one cast in the report
-                (cast, pictures) after session 1: [(1, 11)]; after session 2: [(1, 22)]; pictures of session 1 still kept after session 2: 11; cast folders in the report: ['cast-0001']; clicks on show after the second session: 2
+                (cast, pictures) after session 1: [(1, 11)]; after session 2: [(1, 23)]; pictures of session 1 still kept after session 2: 11; cast folders in the report: ['cast-0001']; clicks on show after the second session: 2
 
 Test cast: it casts once, clicks the bobber if it sees a bite, then stops.
 Cast 1. Waiting for a bite...
@@ -59,5 +59,5 @@ The test cast is done.
 REPRODUCED      7. "Caught" goes up for every right-click; the app has no way to know a fish was caught
                 stats: {'casts': 1, 'looted': 1, 'missed': 0}; test_result: 'caught'
 
-10 of 10 reproduced in a copy of version 2.0.0
+10 of 10 reproduced in COPY_OF_2.0.0
 exit 1

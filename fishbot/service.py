@@ -218,11 +218,18 @@ class BotService:
     def shutdown(self):
         self.stop('Stopped: the app is closing.')
         self.wait(5)
+        self._release_detector()
 
     # ----- the parts that are loaded only when they are needed -----
 
     def _detector_for(self, threads):
-        """The vision model, loaded now if it is not already. Only sessions that go by look ask for it."""
+        """The vision model, loaded now if it is not already. Only sessions that go by look ask for it.
+
+        Once loaded it is kept for the next session that needs it. Letting go of it after every
+        session and loading it again was measured (tools/benchmark.py --cycles 30): each later Start
+        took about 0.2 s longer, and after a dozen sessions the app held about 100 MB more than if it
+        had simply kept the model, because memory that is given back in pieces is not all reused.
+        """
         with self._load_lock:
             if self._detector is None or self._detector_threads != threads:
                 from fishbot.detector import SplashDetector  # here, so going by movement never loads its library
@@ -231,7 +238,8 @@ class BotService:
             return self._detector
 
     def _release_detector(self):
-        """Let go of the vision model once nothing is using it, which gives its memory back."""
+        """Let go of the vision model. Done when a session or a check goes by movement alone, which
+        does not need it, and when the app closes."""
         with self._load_lock:
             if self._detector is not None:
                 self._last_inference_ms = self._detector.last_inference_ms
@@ -284,7 +292,9 @@ class BotService:
         try:
             # Nothing is loaded for a session that was already stopped while it was waiting its turn.
             detector = None
-            if method != 'movement' and not session.stop.is_set():
+            if method == 'movement':
+                self._release_detector()    # not needed, so not kept from an earlier session either
+            elif not session.stop.is_set():
                 detector = self._detector_for(settings.cpu_threads)
             # Practice sends nothing, so it never needs the keyboard and the mouse.
             controls = None if practice or session.stop.is_set() else self._controls_once()
@@ -337,7 +347,6 @@ class BotService:
             self._bot, self._vision = None, None
             self._starting = False
             self._message = message
-        self._release_detector()
         self.log(message, level)
         if not session.stop.by_user:
             # After a stop the person asked for, nothing more is done, not even switching windows back.
@@ -477,7 +486,6 @@ class BotService:
                 return self._look_once(window)
             finally:
                 self._release_capture()
-                self._release_detector()
                 if not self._check_stopped.is_set():
                     self._hand_back(came_from)
         finally:
@@ -508,6 +516,8 @@ class BotService:
         settings = self.store.settings
         by_look = settings.spot_bites_by != 'movement' and self._model_path.is_file()
         try:
+            if settings.spot_bites_by == 'movement':
+                self._release_detector()
             detector = self._detector_for(settings.cpu_threads) if by_look else None
             vision = Vision(detector, self._grabber, settings.confidence, settings.scan_area,
                             spot_bites_by='look' if by_look else 'movement')

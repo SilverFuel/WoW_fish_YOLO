@@ -755,16 +755,60 @@ def test_a_movement_only_session_never_loads_the_vision_model(service, platform,
     assert snapshot['test_result'] == 'clicked' and snapshot['session']['method'] == 'movement'
 
 
-def test_the_vision_model_is_let_go_of_when_the_session_ends(service, platform):
-    service.start()
-    assert wait_for(lambda: service.snapshot()['stats']['inference_ms'] > 0)   # it has looked at least once
-    assert service._detector is not None
+def test_the_vision_model_is_loaded_once_and_kept_for_the_next_session_that_needs_it(service, platform, monkeypatch):
+    # Letting go of it after every session and loading it again made every later Start slower and, measured
+    # over many sessions, left the app holding more memory than keeping it (tools/benchmark.py --cycles 30).
+    from fishbot import detector as detector_module
+    loads = []
+    real = detector_module.SplashDetector
+    monkeypatch.setattr(detector_module, 'SplashDetector', lambda *given: loads.append(given) or real(*given))
 
+    for _ in range(3):
+        service.start()
+        assert wait_for(lambda: service.snapshot()['stats']['inference_ms'] > 0)   # it has looked at least once
+        service.stop()
+        service.wait(10)
+    assert service.check_setup()['ok'] is True
+
+    assert len(loads) == 1 and service._detector is not None
+    assert service.snapshot()['stats']['inference_ms'] > 0
+
+
+def test_the_vision_model_is_let_go_of_when_a_session_goes_by_movement_alone(service, platform):
+    service.start()
+    assert wait_for(lambda: service.snapshot()['stats']['inference_ms'] > 0)
     service.stop()
     service.wait(10)
+    assert service._detector is not None
+
+    service.store.update({'spot_bites_by': 'movement'})
+    service.start()
+    assert wait_for(lambda: service.snapshot()['state'] == 'fishing')
+
+    assert service._detector is None                         # not kept for a session that does not use it
+    service.stop()
+    service.wait(10)
+    assert service._detector is None
+    assert service.snapshot()['stats']['inference_ms'] > 0   # the last number it measured stays readable
+
+
+def test_a_check_by_movement_alone_lets_go_of_the_vision_model_too(service, platform):
+    assert service.check_setup()['ok'] is True
+    assert service._detector is not None
+
+    service.store.update({'spot_bites_by': 'movement'})
+    assert service.check_setup()['ok'] is True
 
     assert service._detector is None
-    assert service.snapshot()['stats']['inference_ms'] > 0   # the last session's number stays readable
+
+
+def test_the_vision_model_is_let_go_of_when_the_app_closes(service, platform):
+    service.start()
+    assert wait_for(lambda: service.snapshot()['stats']['inference_ms'] > 0)
+
+    service.shutdown()
+
+    assert service._detector is None and not service.running
 
 
 def test_a_missing_model_file_is_said_plainly_and_movement_still_works(platform, tmp_path):

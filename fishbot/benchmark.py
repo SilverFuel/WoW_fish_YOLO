@@ -617,7 +617,8 @@ def service_cycles(cycles=5, mode='both', wait_seconds=60.0):
                                'stop_ms': round((time.monotonic() - stop_begun) * 1000),
                                'still_running': bool(service.running),
                                'memory_bytes': resources.memory_bytes(), 'threads': resources.thread_count()})
-            # Whether the model is still held once the session has stopped. Since 2.1 it is let go.
+            # Whether the model is still held once the session has stopped. It is, for the next session
+            # that goes by look; a session by movement alone lets go of it.
             model_kept = service._detector is not None if hasattr(service, '_detector') else None
         finally:
             service.shutdown()

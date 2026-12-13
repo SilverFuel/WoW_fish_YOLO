@@ -53,7 +53,7 @@ def test_starting_and_stopping_over_and_over_leaves_nothing_behind(service, mode
         one_session(service)
         gc.collect()
         memory.append(resources.memory_bytes())
-        assert service._detector is None                    # the model is let go after every session
+        assert (service._detector is None) == (mode == 'movement')     # kept only where a session uses it
         assert service._vision is None and service._bot is None
         assert settled_threads(threads_before) <= threads_before, f'a thread was left running after session {number + 1}'
 

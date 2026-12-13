@@ -7,7 +7,11 @@ to find out for yours without starting the game.
 
 ## The speed check
 
-`tools/benchmark.py` measures the app's own code on made-up pictures. **Nothing is captured, pressed or
+**The quick way, on the page:** open **Settings**, then **Performance**, and press **Measure speed**. It takes
+up to half a minute, works with the fishing stopped, and tells you in a few plain sentences what one look
+costs at your game window's size and whether your computer keeps up with the looks a second you have chosen.
+
+**The thorough way, from a command window:** `tools/benchmark.py` measures the app's own code on made-up pictures. **Nothing is captured, pressed or
 clicked**, and no game is needed. The pictures are the one real game screenshot that comes with the project
 (`example.png`), enlarged to the size of the game window you ask about, with a little grain and ripple added so
 that no two are the same. They go through the very code the app runs for every look.
@@ -78,7 +82,7 @@ from the second session on, something is not being let go.
 
 - **These numbers are a floor, not a promise.** The capture itself and a game using the same processor are
   not in them. A real session is somewhat slower.
-- **The size that counts is the game window's**, and with **Watch the middle** only that part of it.
+- **The size that counts is the game window's**, and with **The middle** or **A small middle** chosen under **Performance**, only that part of it.
 - **The vision model costs about the same at every 16:9 size**, because the picture is shrunk to the same
   model size first (640 wide for the whole window). A window wider than 16:9 gets a wider model picture in
   proportion, so the model takes longer there. Everything else in a look grows with the size of the window.

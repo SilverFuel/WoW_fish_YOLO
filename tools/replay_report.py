@@ -9,7 +9,6 @@ looked. With a folder given, it also saves each cast's surest pictures with the 
 The report has to have been saved with its pictures. To have the casts counted as well (spotted in
 time or not, by each way of spotting a bite), use: python tools/evaluate.py report <the same file>
 """
-import io
 import json
 import sys
 import zipfile
@@ -37,26 +36,21 @@ def main():
         print(f'{sys.argv[1]} could not be opened as a report ({error}).', file=sys.stderr)
         return 2
     names = archive.namelist()
+    words = archive.read('report.txt').decode('utf-8', 'replace') if 'report.txt' in names else ''
+    for heading in ('== Activity ==', '== What it has been doing =='):  # the second is from 2.0 and earlier
+        words = words.split(heading)[0]
+    print(words)
     if not any(name.startswith('casts/') and name.lower().endswith('.jpg') for name in names):
         # Nothing to run the detector on. Say so, rather than print empty tables.
-        if 'report.txt' in names:
-            print(archive.read('report.txt').decode('utf-8', 'replace').split('== What it has been doing ==')[0])
-        print('This report holds no pictures of casts: it was saved without them, or no cast had been made yet.\n'
-              'There is nothing to look at again. Save a report with the pictures included, and use that.', file=sys.stderr)
+        print('This report holds no pictures of casts. A report is text only unless "Also include pictures of my game"\n'
+              'was ticked when it was saved, and it holds none if no cast had been made yet. There is nothing to look at again.',
+              file=sys.stderr)
         return 2
     out = Path(sys.argv[2]) if len(sys.argv) > 2 else None
     if out is not None:
         out.mkdir(parents=True, exist_ok=True)
 
-    words = archive.read('report.txt').decode('utf-8', 'replace')
-    for heading in ('== Activity ==', '== What it has been doing =='):  # the second is from 2.0 and earlier
-        words = words.split(heading)[0]
-    print(words)
-    casts = sorted({name.split('/')[1] for name in archive.namelist() if name.startswith('casts/') and name.count('/') == 2})
-    if not casts:
-        print('This report holds no pictures, so there is nothing to look at again. A report is text only unless\n'
-              '"Also include pictures of my game" was ticked when it was saved.')
-        return 0
+    casts = sorted({name.split('/')[1] for name in names if name.startswith('casts/') and name.count('/') == 2})
     detector = SplashDetector(threads=2)
 
     for cast in casts:

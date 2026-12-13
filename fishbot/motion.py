@@ -8,7 +8,8 @@ else. That burst is the bite.
 
 Nothing here has learnt the look of a bobber, a splash or the water, so it does not depend on the
 version of the game the way the trained model does. It has been built against a simulation made
-from one real screenshot (tests/lake.py), not against the game.
+from one real screenshot (fishbot/lake.py), not against the game. ``tools/evaluate.py`` measures it
+on that simulation, and on recordings of the real game when there are some.
 """
 from __future__ import annotations
 
@@ -18,7 +19,11 @@ from dataclasses import dataclass
 import cv2
 import numpy as np
 
-WORK_WIDTH = 400              # pictures are shrunk to this width: a bobber is still ~20 wide, and fine noise is gone
+WORK_WIDTH = 400              # a 16:9 picture is shrunk to this width: a bobber is still ~20 wide, and fine noise is gone
+# On a screen wider than 16:9 the game shows more to the sides; things do not get bigger. So sizes
+# go by the width a 16:9 picture of the same height would have, and a wider picture stays wider.
+# (Measured with tools/evaluate.py: before this, no bite was spotted in a 32:9 picture.)
+USUAL_SHAPE = 16 / 9
 REFERENCE_PICTURES = 4        # how many pictures from before the cast are averaged into "the water without a bobber"
 LOOK_FOR_BOBBER_FROM_SEC = 1.0
 GIVE_UP_LOOKING_SEC = 7.0
@@ -33,6 +38,12 @@ WATCH_SPAN = 0.07             # half the side of the watched square around the b
 CALM_LOOKS = 3                # looks at the floating bobber before a burst can be judged; a bite sooner than that is missed
 # A bite is a burst of movement at the bobber. Against how much the spot moves while the bobber floats:
 BURST_RISE = 6.0              # it rises by at least this much (levels, mean of the busiest fifth of the spot),
+# In a dim scene everything differs by less, a bite included. There the rise only has to be this
+# share of how much the bobber itself stands out from the water, though never less than the least.
+# In ordinary light that share is more than BURST_RISE, so nothing changes there.
+# (Measured with tools/evaluate.py: at night a bite rose by 5.9 against the 6.0 it needed, and was missed.)
+BURST_RISE_SHARE_OF_BOBBER = 1 / 3
+BURST_RISE_LEAST = 2.0
 BURST_RISE_SPREADS = 5.0      # and by this many times the usual variation of the floating movement,
 BURST_TIMES_CALM = 2.0        # to at least this many times the floating movement,
 BURST_OVER_ELSEWHERE = 2.0    # and this many times what the rest of the picture did in the same instant.
@@ -65,13 +76,19 @@ def _small(frame):
     tan thing on blue water, so it shows in both. Using both keeps it apart from rough water.
     """
     height, width = frame.shape[:2]
-    scale = min(1.0, WORK_WIDTH / width)
+    scale = min(1.0, WORK_WIDTH / _usual_width(width, height))
     if scale < 1.0:
-        frame = cv2.resize(frame, (WORK_WIDTH, max(1, round(height * scale))), interpolation=cv2.INTER_AREA)
+        frame = cv2.resize(frame, (max(1, round(width * scale)), max(1, round(height * scale))), interpolation=cv2.INTER_AREA)
     blurred = cv2.GaussianBlur(frame, (3, 3), 0).astype(np.float32)
     brightness = blurred @ np.array([0.114, 0.587, 0.299], dtype=np.float32)
     colour = blurred[:, :, 2] - blurred[:, :, 0]
     return np.stack([brightness, colour]), scale
+
+
+def _usual_width(width, height):
+    """The width that sizes are measured against: the picture's own, or that of a 16:9 picture of
+    the same height if it is wider than that."""
+    return min(width, height * USUAL_SHAPE)
 
 
 def _difference(a, b):
@@ -144,8 +161,10 @@ class BobberWatcher:
             return self._look_for_bobber(small, scale, seconds_since_cast)
         return self._watch(small, scale)
 
-    def _span(self, share, width):
-        return max(3, int(round(share * width)))
+    def _span(self, share, shape):
+        """A share of the picture's usual width, in dots of the shrunk picture."""
+        height, width = shape[-2:]
+        return max(3, int(round(share * _usual_width(width, height))))
 
     def _look_for_bobber(self, small, scale, seconds):
         if seconds < LOOK_FOR_BOBBER_FROM_SEC:
@@ -162,7 +181,7 @@ class BobberWatcher:
         # Ripples differ from the empty water too, but not in the same place picture after picture.
         lasting = np.minimum.reduce(list(self._recent))
         height, width = lasting.shape
-        span = self._span(BOBBER_SPAN, width) | 1  # odd, so the blur is centred
+        span = self._span(BOBBER_SPAN, lasting.shape) | 1  # odd, so the blur is centred
         blobs = cv2.blur(lasting, (span, span))
         margin_x, margin_y = int(EDGE_MARGIN * width), int(EDGE_MARGIN * height)
         inside = blobs[margin_y:height - margin_y, margin_x:width - margin_x]
@@ -226,7 +245,7 @@ class BobberWatcher:
 
     def _watched(self, shape):
         height, width = shape[-2:]
-        half = self._span(WATCH_SPAN, width)
+        half = self._span(WATCH_SPAN, shape)
         x, y = self._bobber
         return max(0, x - half), max(0, y - half), min(width, x + half + 1), min(height, y + half + 1)
 
@@ -266,7 +285,8 @@ class BobberWatcher:
 
         calm = float(np.median(self._calm))
         spread = float(np.median(np.abs(np.array(self._calm) - calm))) * 1.4826
-        needed = max(BURST_RISE, BURST_RISE_SPREADS * spread, (BURST_TIMES_CALM - 1) * calm)
+        least = max(BURST_RISE_LEAST, min(BURST_RISE, BURST_RISE_SHARE_OF_BOBBER * self._found_strength))
+        needed = max(least, BURST_RISE_SPREADS * spread, (BURST_TIMES_CALM - 1) * calm)
         # 1.0 is exactly enough to count as a burst; the page and the report show this number.
         strength = max(0.0, here - calm) / needed
         if here < BURST_OVER_ELSEWHERE * around:

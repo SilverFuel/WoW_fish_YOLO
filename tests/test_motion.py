@@ -173,3 +173,70 @@ def test_it_gives_up_looking_for_a_bobber_that_never_shows():
 
     assert phases[0] == 'looking' and phases[-1] == 'lost'
     assert not watcher.found
+
+
+# ----- pictures wider than 16:9, and dim scenes -----
+#
+# Both were found by measuring (tools/evaluate.py): in version 2.0.0 no bite was spotted in a 32:9
+# picture or at night. These use the same scenes as that tool, made smaller to keep them quick.
+
+from fishbot import evaluation  # noqa: E402  (kept beside the tests that use it)
+
+
+def play(times=2, **differences):
+    scenario = evaluation.Scenario('a test scene', 'test', **{'size': (1280, 720), **differences})
+    return evaluation.run_scenario(scenario, 'movement', [1], times, keep_casts=True)
+
+
+def test_a_wider_picture_is_measured_by_its_height_not_its_width():
+    import numpy as np
+    usual, _ = motion._small(np.zeros((1440, 2560, 3), dtype=np.uint8))
+    wide, scale = motion._small(np.zeros((1440, 5120, 3), dtype=np.uint8))
+    narrow, narrow_scale = motion._small(np.zeros((1080, 1440, 3), dtype=np.uint8))
+    watcher = BobberWatcher()
+
+    # Twice as wide a screen shows twice as much water: the same height, the same size of bobber.
+    assert usual.shape == (2, 225, 400) and wide.shape == (2, 225, 800)
+    assert scale == pytest.approx(400 / 2560)
+    assert watcher._span(motion.BOBBER_SPAN, wide.shape) == watcher._span(motion.BOBBER_SPAN, usual.shape)
+    assert watcher._span(motion.WATCH_SPAN, wide.shape) == watcher._span(motion.WATCH_SPAN, usual.shape)
+    # A picture no wider than 16:9 is shrunk by its own width, as it always was.
+    assert narrow.shape == (2, 300, 400) and narrow_scale == pytest.approx(400 / 1440)
+
+
+@pytest.mark.parametrize('size', [(2560, 720), (1720, 720)])     # 32:9 and 21:9
+def test_the_bobber_and_the_bite_are_found_in_a_picture_wider_than_16_to_9(size):
+    row = play(size=size, wide=True)
+
+    assert (row['bites'], row['tp'], row['fp']) == (2, 2, 0)
+    assert all(cast['bobber_right'] for cast in row['cast_details'])
+    assert row['latency_sec']['max'] <= 0.8
+
+
+def test_a_bite_at_night_is_spotted():
+    row = play(capture='night')
+
+    assert (row['bites'], row['tp'], row['fp']) == (2, 2, 0)
+    assert row['latency_sec']['max'] <= 0.8
+
+
+@pytest.mark.parametrize('capture', ['night', 'HDR, too dark'])
+def test_a_floating_bobber_in_a_dim_scene_is_not_taken_for_a_bite(capture):
+    row = play(capture=capture, bite_after=None)
+
+    assert (row['fp'], row['tn']) == (0, 2)
+    assert row['calm_strength_max'] < 0.6      # as far below a bite as in daylight
+
+
+def test_in_ordinary_light_a_bite_has_to_rise_as_much_as_it_always_did():
+    # The floor only comes down when the bobber itself hardly stands out from the water.
+    def least(found_strength):
+        return max(motion.BURST_RISE_LEAST, min(motion.BURST_RISE, motion.BURST_RISE_SHARE_OF_BOBBER * found_strength))
+
+    lake = Lake(seed=1)
+    watcher = BobberWatcher()
+    fish(lake, watcher, 10.0, lake.random_spot(), bite_after=None, until=4.0)
+
+    assert least(watcher._found_strength) == motion.BURST_RISE       # the real screenshot's daylight
+    assert least(7.2) == pytest.approx(2.4)                           # as measured at night
+    assert least(1.0) == motion.BURST_RISE_LEAST

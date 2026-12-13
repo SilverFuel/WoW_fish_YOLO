@@ -1,0 +1,2530 @@
+{
+ "kind": "wow-fish-yolo evaluation",
+ "schema": 1,
+ "app_version": "2.1.0",
+ "command": "scenarios",
+ "made_at": "2026-12-13 05:59:02",
+ "settings": {
+  "seeds": [
+   1,
+   2
+  ],
+  "casts_per_seed": 2,
+  "methods": [
+   "both"
+  ],
+  "confidence": 0.8,
+  "full": false,
+  "only": null,
+  "match": null,
+  "threads": 2,
+  "bite_window_sec": 2.0,
+  "place_tolerance": 0.05
+ },
+ "environment": {
+  "python": "3.13.18",
+  "system": "Linux-6.18.44-fc-v1607-x86_64-with-glibc2.39",
+  "processors": 4,
+  "numpy": "2.5.5",
+  "opencv": "5.1.0",
+  "onnxruntime": "1.32.0"
+ },
+ "notes": [
+  "Simulated scenes only. Not a measurement of the real game."
+ ],
+ "rows": [
+  {
+   "name": "1918 x 1080, calm water, 5 looks a second (the baseline)",
+   "group": "baseline",
+   "method": "both",
+   "casts": 4,
+   "bites": 4,
+   "tp": 4,
+   "fp": 0,
+   "fn": 0,
+   "tn": 0,
+   "precision": 1.0,
+   "precision_range": [
+    0.5101,
+    1.0
+   ],
+   "recall": 1.0,
+   "recall_range": [
+    0.5101,
+    1.0
+   ],
+   "no_fish_casts": 0,
+   "false_alarm_rate": null,
+   "false_alarm_rate_range": null,
+   "outcomes": {
+    "hit": 4
+   },
+   "latency_sec": {
+    "median": 0.1,
+    "p90": 0.184,
+    "max": 0.205
+   },
+   "latencies": [
+    0.049,
+    0.064,
+    0.205,
+    0.135
+   ],
+   "missed_early_bites": 0,
+   "spotted_by": {
+    "movement": 2,
+    "look": 2
+   },
+   "false_alarms_by": {},
+   "ms_per_look": 197.1,
+   "bobber_found": 4,
+   "something_else_taken_for_the_bobber": 0,
+   "bobber_found_after_sec": {
+    "median": 2.0,
+    "p90": 2.0,
+    "max": 2.0
+   },
+   "bobber_off_by_max": 0.0109,
+   "calm_strength_max": 0.328,
+   "spotted_strength_min": 3.369
+  },
+  {
+   "name": "1280 x 720",
+   "group": "resolution",
+   "method": "both",
+   "casts": 4,
+   "bites": 4,
+   "tp": 4,
+   "fp": 0,
+   "fn": 0,
+   "tn": 0,
+   "precision": 1.0,
+   "precision_range": [
+    0.5101,
+    1.0
+   ],
+   "recall": 1.0,
+   "recall_range": [
+    0.5101,
+    1.0
+   ],
+   "no_fish_casts": 0,
+   "false_alarm_rate": null,
+   "false_alarm_rate_range": null,
+   "outcomes": {
+    "hit": 4
+   },
+   "latency_sec": {
+    "median": 0.1,
+    "p90": 0.184,
+    "max": 0.205
+   },
+   "latencies": [
+    0.049,
+    0.064,
+    0.205,
+    0.135
+   ],
+   "missed_early_bites": 0,
+   "spotted_by": {
+    "movement": 2,
+    "look": 2
+   },
+   "false_alarms_by": {},
+   "ms_per_look": 199.3,
+   "bobber_found": 4,
+   "something_else_taken_for_the_bobber": 0,
+   "bobber_found_after_sec": {
+    "median": 2.0,
+    "p90": 2.0,
+    "max": 2.0
+   },
+   "bobber_off_by_max": 0.0102,
+   "calm_strength_max": 0.328,
+   "spotted_strength_min": 3.343
+  },
+  {
+   "name": "2560 x 1440",
+   "group": "resolution",
+   "method": "both",
+   "casts": 4,
+   "bites": 4,
+   "tp": 4,
+   "fp": 0,
+   "fn": 0,
+   "tn": 0,
+   "precision": 1.0,
+   "precision_range": [
+    0.5101,
+    1.0
+   ],
+   "recall": 1.0,
+   "recall_range": [
+    0.5101,
+    1.0
+   ],
+   "no_fish_casts": 0,
+   "false_alarm_rate": null,
+   "false_alarm_rate_range": null,
+   "outcomes": {
+    "hit": 4
+   },
+   "latency_sec": {
+    "median": 0.1,
+    "p90": 0.184,
+    "max": 0.205
+   },
+   "latencies": [
+    0.049,
+    0.064,
+    0.205,
+    0.135
+   ],
+   "missed_early_bites": 0,
+   "spotted_by": {
+    "movement": 2,
+    "look": 2
+   },
+   "false_alarms_by": {},
+   "ms_per_look": 210.6,
+   "bobber_found": 4,
+   "something_else_taken_for_the_bobber": 0,
+   "bobber_found_after_sec": {
+    "median": 2.0,
+    "p90": 2.0,
+    "max": 2.0
+   },
+   "bobber_off_by_max": 0.011,
+   "calm_strength_max": 0.333,
+   "spotted_strength_min": 3.356
+  },
+  {
+   "name": "3840 x 2160",
+   "group": "resolution",
+   "method": "both",
+   "casts": 4,
+   "bites": 4,
+   "tp": 4,
+   "fp": 0,
+   "fn": 0,
+   "tn": 0,
+   "precision": 1.0,
+   "precision_range": [
+    0.5101,
+    1.0
+   ],
+   "recall": 1.0,
+   "recall_range": [
+    0.5101,
+    1.0
+   ],
+   "no_fish_casts": 0,
+   "false_alarm_rate": null,
+   "false_alarm_rate_range": null,
+   "outcomes": {
+    "hit": 4
+   },
+   "latency_sec": {
+    "median": 0.1,
+    "p90": 0.184,
+    "max": 0.205
+   },
+   "latencies": [
+    0.049,
+    0.064,
+    0.205,
+    0.135
+   ],
+   "missed_early_bites": 0,
+   "spotted_by": {
+    "movement": 2,
+    "look": 2
+   },
+   "false_alarms_by": {},
+   "ms_per_look": 216.2,
+   "bobber_found": 4,
+   "something_else_taken_for_the_bobber": 0,
+   "bobber_found_after_sec": {
+    "median": 2.0,
+    "p90": 2.0,
+    "max": 2.0
+   },
+   "bobber_off_by_max": 0.011,
+   "calm_strength_max": 0.329,
+   "spotted_strength_min": 3.363
+  },
+  {
+   "name": "3440 x 1440 (21:9, wider than the scene)",
+   "group": "resolution",
+   "method": "both",
+   "casts": 4,
+   "bites": 4,
+   "tp": 4,
+   "fp": 0,
+   "fn": 0,
+   "tn": 0,
+   "precision": 1.0,
+   "precision_range": [
+    0.5101,
+    1.0
+   ],
+   "recall": 1.0,
+   "recall_range": [
+    0.5101,
+    1.0
+   ],
+   "no_fish_casts": 0,
+   "false_alarm_rate": null,
+   "false_alarm_rate_range": null,
+   "outcomes": {
+    "hit": 4
+   },
+   "latency_sec": {
+    "median": 0.1,
+    "p90": 0.184,
+    "max": 0.205
+   },
+   "latencies": [
+    0.049,
+    0.064,
+    0.205,
+    0.135
+   ],
+   "missed_early_bites": 0,
+   "spotted_by": {
+    "movement": 2,
+    "look": 2
+   },
+   "false_alarms_by": {},
+   "ms_per_look": 268.7,
+   "bobber_found": 4,
+   "something_else_taken_for_the_bobber": 0,
+   "bobber_found_after_sec": {
+    "median": 2.0,
+    "p90": 2.0,
+    "max": 2.0
+   },
+   "bobber_off_by_max": 0.0122,
+   "calm_strength_max": 0.326,
+   "spotted_strength_min": 3.356
+  },
+  {
+   "name": "5120 x 1440 (32:9, twice as wide as the scene)",
+   "group": "resolution",
+   "method": "both",
+   "casts": 4,
+   "bites": 4,
+   "tp": 4,
+   "fp": 0,
+   "fn": 0,
+   "tn": 0,
+   "precision": 1.0,
+   "precision_range": [
+    0.5101,
+    1.0
+   ],
+   "recall": 1.0,
+   "recall_range": [
+    0.5101,
+    1.0
+   ],
+   "no_fish_casts": 0,
+   "false_alarm_rate": null,
+   "false_alarm_rate_range": null,
+   "outcomes": {
+    "hit": 4
+   },
+   "latency_sec": {
+    "median": 0.1,
+    "p90": 0.184,
+    "max": 0.205
+   },
+   "latencies": [
+    0.049,
+    0.064,
+    0.205,
+    0.135
+   ],
+   "missed_early_bites": 0,
+   "spotted_by": {
+    "movement": 2,
+    "look": 2
+   },
+   "false_alarms_by": {},
+   "ms_per_look": 376.8,
+   "bobber_found": 4,
+   "something_else_taken_for_the_bobber": 0,
+   "bobber_found_after_sec": {
+    "median": 2.0,
+    "p90": 2.0,
+    "max": 2.0
+   },
+   "bobber_off_by_max": 0.0105,
+   "calm_strength_max": 0.327,
+   "spotted_strength_min": 3.354
+  },
+  {
+   "name": "3.5 looks a second",
+   "group": "looks per second",
+   "method": "both",
+   "casts": 4,
+   "bites": 4,
+   "tp": 4,
+   "fp": 0,
+   "fn": 0,
+   "tn": 0,
+   "precision": 1.0,
+   "precision_range": [
+    0.5101,
+    1.0
+   ],
+   "recall": 1.0,
+   "recall_range": [
+    0.5101,
+    1.0
+   ],
+   "no_fish_casts": 0,
+   "false_alarm_rate": null,
+   "false_alarm_rate_range": null,
+   "outcomes": {
+    "hit": 4
+   },
+   "latency_sec": {
+    "median": 0.221,
+    "p90": 0.332,
+    "max": 0.379
+   },
+   "latencies": [
+    0.22,
+    0.379,
+    0.176,
+    0.221
+   ],
+   "missed_early_bites": 0,
+   "spotted_by": {
+    "look": 3,
+    "movement": 1
+   },
+   "false_alarms_by": {},
+   "ms_per_look": 203.6,
+   "bobber_found": 4,
+   "something_else_taken_for_the_bobber": 0,
+   "bobber_found_after_sec": {
+    "median": 2.43,
+    "p90": 2.43,
+    "max": 2.43
+   },
+   "bobber_off_by_max": 0.0109,
+   "calm_strength_max": 0.327,
+   "spotted_strength_min": 1.228
+  },
+  {
+   "name": "10 looks a second",
+   "group": "looks per second",
+   "method": "both",
+   "casts": 4,
+   "bites": 4,
+   "tp": 4,
+   "fp": 0,
+   "fn": 0,
+   "tn": 0,
+   "precision": 1.0,
+   "precision_range": [
+    0.5101,
+    1.0
+   ],
+   "recall": 1.0,
+   "recall_range": [
+    0.5101,
+    1.0
+   ],
+   "no_fish_casts": 0,
+   "false_alarm_rate": null,
+   "false_alarm_rate_range": null,
+   "outcomes": {
+    "hit": 4
+   },
+   "latency_sec": {
+    "median": 0.042,
+    "p90": 0.06,
+    "max": 0.064
+   },
+   "latencies": [
+    0.049,
+    0.064,
+    0.005,
+    0.035
+   ],
+   "missed_early_bites": 0,
+   "spotted_by": {
+    "movement": 4
+   },
+   "false_alarms_by": {},
+   "ms_per_look": 203.0,
+   "bobber_found": 4,
+   "something_else_taken_for_the_bobber": 0,
+   "bobber_found_after_sec": {
+    "median": 1.65,
+    "p90": 1.7,
+    "max": 1.7
+   },
+   "bobber_off_by_max": 0.0109,
+   "calm_strength_max": 0.253,
+   "spotted_strength_min": 2.798
+  },
+  {
+   "name": "water three times as rough",
+   "group": "water",
+   "method": "both",
+   "casts": 4,
+   "bites": 4,
+   "tp": 4,
+   "fp": 0,
+   "fn": 0,
+   "tn": 0,
+   "precision": 1.0,
+   "precision_range": [
+    0.5101,
+    1.0
+   ],
+   "recall": 1.0,
+   "recall_range": [
+    0.5101,
+    1.0
+   ],
+   "no_fish_casts": 0,
+   "false_alarm_rate": null,
+   "false_alarm_rate_range": null,
+   "outcomes": {
+    "hit": 4
+   },
+   "latency_sec": {
+    "median": 0.1,
+    "p90": 0.184,
+    "max": 0.205
+   },
+   "latencies": [
+    0.049,
+    0.064,
+    0.205,
+    0.135
+   ],
+   "missed_early_bites": 0,
+   "spotted_by": {
+    "movement": 2,
+    "look": 2
+   },
+   "false_alarms_by": {},
+   "ms_per_look": 200.2,
+   "bobber_found": 4,
+   "something_else_taken_for_the_bobber": 0,
+   "bobber_found_after_sec": {
+    "median": 2.0,
+    "p90": 2.0,
+    "max": 2.0
+   },
+   "bobber_off_by_max": 0.0101,
+   "calm_strength_max": 0.338,
+   "spotted_strength_min": 3.333
+  },
+  {
+   "name": "water six times as rough",
+   "group": "water",
+   "method": "both",
+   "casts": 4,
+   "bites": 4,
+   "tp": 4,
+   "fp": 0,
+   "fn": 0,
+   "tn": 0,
+   "precision": 1.0,
+   "precision_range": [
+    0.5101,
+    1.0
+   ],
+   "recall": 1.0,
+   "recall_range": [
+    0.5101,
+    1.0
+   ],
+   "no_fish_casts": 0,
+   "false_alarm_rate": null,
+   "false_alarm_rate_range": null,
+   "outcomes": {
+    "hit": 4
+   },
+   "latency_sec": {
+    "median": 0.1,
+    "p90": 0.184,
+    "max": 0.205
+   },
+   "latencies": [
+    0.049,
+    0.064,
+    0.205,
+    0.135
+   ],
+   "missed_early_bites": 0,
+   "spotted_by": {
+    "movement": 2,
+    "look": 2
+   },
+   "false_alarms_by": {},
+   "ms_per_look": 197.0,
+   "bobber_found": 4,
+   "something_else_taken_for_the_bobber": 0,
+   "bobber_found_after_sec": {
+    "median": 2.0,
+    "p90": 2.0,
+    "max": 2.0
+   },
+   "bobber_off_by_max": 0.0109,
+   "calm_strength_max": 0.348,
+   "spotted_strength_min": 3.236
+  },
+  {
+   "name": "green swamp",
+   "group": "water",
+   "method": "both",
+   "casts": 4,
+   "bites": 4,
+   "tp": 4,
+   "fp": 0,
+   "fn": 0,
+   "tn": 0,
+   "precision": 1.0,
+   "precision_range": [
+    0.5101,
+    1.0
+   ],
+   "recall": 1.0,
+   "recall_range": [
+    0.5101,
+    1.0
+   ],
+   "no_fish_casts": 0,
+   "false_alarm_rate": null,
+   "false_alarm_rate_range": null,
+   "outcomes": {
+    "hit": 4
+   },
+   "latency_sec": {
+    "median": 0.1,
+    "p90": 0.184,
+    "max": 0.205
+   },
+   "latencies": [
+    0.049,
+    0.064,
+    0.205,
+    0.135
+   ],
+   "missed_early_bites": 0,
+   "spotted_by": {
+    "movement": 2,
+    "look": 2
+   },
+   "false_alarms_by": {},
+   "ms_per_look": 197.1,
+   "bobber_found": 4,
+   "something_else_taken_for_the_bobber": 0,
+   "bobber_found_after_sec": {
+    "median": 2.0,
+    "p90": 2.0,
+    "max": 2.0
+   },
+   "bobber_off_by_max": 0.0105,
+   "calm_strength_max": 0.314,
+   "spotted_strength_min": 3.422
+  },
+  {
+   "name": "red, like lava",
+   "group": "water",
+   "method": "both",
+   "casts": 4,
+   "bites": 4,
+   "tp": 4,
+   "fp": 0,
+   "fn": 0,
+   "tn": 0,
+   "precision": 1.0,
+   "precision_range": [
+    0.5101,
+    1.0
+   ],
+   "recall": 1.0,
+   "recall_range": [
+    0.5101,
+    1.0
+   ],
+   "no_fish_casts": 0,
+   "false_alarm_rate": null,
+   "false_alarm_rate_range": null,
+   "outcomes": {
+    "hit": 4
+   },
+   "latency_sec": {
+    "median": 0.057,
+    "p90": 0.114,
+    "max": 0.135
+   },
+   "latencies": [
+    0.049,
+    0.064,
+    0.005,
+    0.135
+   ],
+   "missed_early_bites": 0,
+   "spotted_by": {
+    "movement": 2,
+    "look": 2
+   },
+   "false_alarms_by": {},
+   "ms_per_look": 199.6,
+   "bobber_found": 4,
+   "something_else_taken_for_the_bobber": 0,
+   "bobber_found_after_sec": {
+    "median": 2.0,
+    "p90": 2.0,
+    "max": 2.0
+   },
+   "bobber_off_by_max": 0.0109,
+   "calm_strength_max": 0.354,
+   "spotted_strength_min": 2.828
+  },
+  {
+   "name": "grey and murky",
+   "group": "water",
+   "method": "both",
+   "casts": 4,
+   "bites": 4,
+   "tp": 4,
+   "fp": 0,
+   "fn": 0,
+   "tn": 0,
+   "precision": 1.0,
+   "precision_range": [
+    0.5101,
+    1.0
+   ],
+   "recall": 1.0,
+   "recall_range": [
+    0.5101,
+    1.0
+   ],
+   "no_fish_casts": 0,
+   "false_alarm_rate": null,
+   "false_alarm_rate_range": null,
+   "outcomes": {
+    "hit": 4
+   },
+   "latency_sec": {
+    "median": 0.1,
+    "p90": 0.184,
+    "max": 0.205
+   },
+   "latencies": [
+    0.049,
+    0.064,
+    0.205,
+    0.135
+   ],
+   "missed_early_bites": 0,
+   "spotted_by": {
+    "movement": 2,
+    "look": 2
+   },
+   "false_alarms_by": {},
+   "ms_per_look": 198.9,
+   "bobber_found": 4,
+   "something_else_taken_for_the_bobber": 0,
+   "bobber_found_after_sec": {
+    "median": 2.0,
+    "p90": 2.0,
+    "max": 2.0
+   },
+   "bobber_off_by_max": 0.0109,
+   "calm_strength_max": 0.307,
+   "spotted_strength_min": 3.328
+  },
+  {
+   "name": "dusk",
+   "group": "lighting",
+   "method": "both",
+   "casts": 4,
+   "bites": 4,
+   "tp": 4,
+   "fp": 0,
+   "fn": 0,
+   "tn": 0,
+   "precision": 1.0,
+   "precision_range": [
+    0.5101,
+    1.0
+   ],
+   "recall": 1.0,
+   "recall_range": [
+    0.5101,
+    1.0
+   ],
+   "no_fish_casts": 0,
+   "false_alarm_rate": null,
+   "false_alarm_rate_range": null,
+   "outcomes": {
+    "hit": 4
+   },
+   "latency_sec": {
+    "median": 0.1,
+    "p90": 0.184,
+    "max": 0.205
+   },
+   "latencies": [
+    0.049,
+    0.064,
+    0.205,
+    0.135
+   ],
+   "missed_early_bites": 0,
+   "spotted_by": {
+    "movement": 2,
+    "look": 2
+   },
+   "false_alarms_by": {},
+   "ms_per_look": 200.4,
+   "bobber_found": 4,
+   "something_else_taken_for_the_bobber": 0,
+   "bobber_found_after_sec": {
+    "median": 2.0,
+    "p90": 2.0,
+    "max": 2.0
+   },
+   "bobber_off_by_max": 0.0097,
+   "calm_strength_max": 0.258,
+   "spotted_strength_min": 2.701
+  },
+  {
+   "name": "night",
+   "group": "lighting",
+   "method": "both",
+   "casts": 4,
+   "bites": 4,
+   "tp": 4,
+   "fp": 0,
+   "fn": 0,
+   "tn": 0,
+   "precision": 1.0,
+   "precision_range": [
+    0.5101,
+    1.0
+   ],
+   "recall": 1.0,
+   "recall_range": [
+    0.5101,
+    1.0
+   ],
+   "no_fish_casts": 0,
+   "false_alarm_rate": null,
+   "false_alarm_rate_range": null,
+   "outcomes": {
+    "hit": 4
+   },
+   "latency_sec": {
+    "median": 0.257,
+    "p90": 0.314,
+    "max": 0.335
+   },
+   "latencies": [
+    0.249,
+    0.264,
+    0.205,
+    0.335
+   ],
+   "missed_early_bites": 0,
+   "spotted_by": {
+    "movement": 2,
+    "look": 2
+   },
+   "false_alarms_by": {},
+   "ms_per_look": 200.3,
+   "bobber_found": 4,
+   "something_else_taken_for_the_bobber": 0,
+   "bobber_found_after_sec": {
+    "median": 2.0,
+    "p90": 2.0,
+    "max": 2.0
+   },
+   "bobber_off_by_max": 0.0109,
+   "calm_strength_max": 0.23,
+   "spotted_strength_min": 1.198
+  },
+  {
+   "name": "bright noon",
+   "group": "lighting",
+   "method": "both",
+   "casts": 4,
+   "bites": 4,
+   "tp": 4,
+   "fp": 0,
+   "fn": 0,
+   "tn": 0,
+   "precision": 1.0,
+   "precision_range": [
+    0.5101,
+    1.0
+   ],
+   "recall": 1.0,
+   "recall_range": [
+    0.5101,
+    1.0
+   ],
+   "no_fish_casts": 0,
+   "false_alarm_rate": null,
+   "false_alarm_rate_range": null,
+   "outcomes": {
+    "hit": 4
+   },
+   "latency_sec": {
+    "median": 0.057,
+    "p90": 0.114,
+    "max": 0.135
+   },
+   "latencies": [
+    0.049,
+    0.064,
+    0.005,
+    0.135
+   ],
+   "missed_early_bites": 0,
+   "spotted_by": {
+    "movement": 3,
+    "look": 1
+   },
+   "false_alarms_by": {},
+   "ms_per_look": 202.3,
+   "bobber_found": 4,
+   "something_else_taken_for_the_bobber": 0,
+   "bobber_found_after_sec": {
+    "median": 2.0,
+    "p90": 2.0,
+    "max": 2.0
+   },
+   "bobber_off_by_max": 0.0101,
+   "calm_strength_max": 0.431,
+   "spotted_strength_min": 2.522
+  },
+  {
+   "name": "fog",
+   "group": "lighting",
+   "method": "both",
+   "casts": 4,
+   "bites": 4,
+   "tp": 4,
+   "fp": 0,
+   "fn": 0,
+   "tn": 0,
+   "precision": 1.0,
+   "precision_range": [
+    0.5101,
+    1.0
+   ],
+   "recall": 1.0,
+   "recall_range": [
+    0.5101,
+    1.0
+   ],
+   "no_fish_casts": 0,
+   "false_alarm_rate": null,
+   "false_alarm_rate_range": null,
+   "outcomes": {
+    "hit": 4
+   },
+   "latency_sec": {
+    "median": 0.1,
+    "p90": 0.184,
+    "max": 0.205
+   },
+   "latencies": [
+    0.049,
+    0.064,
+    0.205,
+    0.135
+   ],
+   "missed_early_bites": 0,
+   "spotted_by": {
+    "movement": 4
+   },
+   "false_alarms_by": {},
+   "ms_per_look": 203.9,
+   "bobber_found": 4,
+   "something_else_taken_for_the_bobber": 0,
+   "bobber_found_after_sec": {
+    "median": 2.0,
+    "p90": 2.0,
+    "max": 2.0
+   },
+   "bobber_off_by_max": 0.0109,
+   "calm_strength_max": 0.254,
+   "spotted_strength_min": 1.398
+  },
+  {
+   "name": "HDR capture, washed out (simulated)",
+   "group": "SDR and HDR",
+   "method": "both",
+   "casts": 4,
+   "bites": 4,
+   "tp": 4,
+   "fp": 0,
+   "fn": 0,
+   "tn": 0,
+   "precision": 1.0,
+   "precision_range": [
+    0.5101,
+    1.0
+   ],
+   "recall": 1.0,
+   "recall_range": [
+    0.5101,
+    1.0
+   ],
+   "no_fish_casts": 0,
+   "false_alarm_rate": null,
+   "false_alarm_rate_range": null,
+   "outcomes": {
+    "hit": 4
+   },
+   "latency_sec": {
+    "median": 0.1,
+    "p90": 0.184,
+    "max": 0.205
+   },
+   "latencies": [
+    0.049,
+    0.064,
+    0.205,
+    0.135
+   ],
+   "missed_early_bites": 0,
+   "spotted_by": {
+    "movement": 2,
+    "look": 2
+   },
+   "false_alarms_by": {},
+   "ms_per_look": 210.2,
+   "bobber_found": 4,
+   "something_else_taken_for_the_bobber": 0,
+   "bobber_found_after_sec": {
+    "median": 2.0,
+    "p90": 2.0,
+    "max": 2.0
+   },
+   "bobber_off_by_max": 0.0109,
+   "calm_strength_max": 0.244,
+   "spotted_strength_min": 2.678
+  },
+  {
+   "name": "HDR capture, too bright (simulated)",
+   "group": "SDR and HDR",
+   "method": "both",
+   "casts": 4,
+   "bites": 4,
+   "tp": 4,
+   "fp": 0,
+   "fn": 0,
+   "tn": 0,
+   "precision": 1.0,
+   "precision_range": [
+    0.5101,
+    1.0
+   ],
+   "recall": 1.0,
+   "recall_range": [
+    0.5101,
+    1.0
+   ],
+   "no_fish_casts": 0,
+   "false_alarm_rate": null,
+   "false_alarm_rate_range": null,
+   "outcomes": {
+    "hit": 4
+   },
+   "latency_sec": {
+    "median": 0.1,
+    "p90": 0.184,
+    "max": 0.205
+   },
+   "latencies": [
+    0.049,
+    0.064,
+    0.205,
+    0.135
+   ],
+   "missed_early_bites": 0,
+   "spotted_by": {
+    "movement": 2,
+    "look": 2
+   },
+   "false_alarms_by": {},
+   "ms_per_look": 203.3,
+   "bobber_found": 4,
+   "something_else_taken_for_the_bobber": 0,
+   "bobber_found_after_sec": {
+    "median": 2.0,
+    "p90": 2.0,
+    "max": 2.0
+   },
+   "bobber_off_by_max": 0.0097,
+   "calm_strength_max": 0.291,
+   "spotted_strength_min": 2.75
+  },
+  {
+   "name": "HDR capture, too dark (simulated)",
+   "group": "SDR and HDR",
+   "method": "both",
+   "casts": 4,
+   "bites": 4,
+   "tp": 4,
+   "fp": 0,
+   "fn": 0,
+   "tn": 0,
+   "precision": 1.0,
+   "precision_range": [
+    0.5101,
+    1.0
+   ],
+   "recall": 1.0,
+   "recall_range": [
+    0.5101,
+    1.0
+   ],
+   "no_fish_casts": 0,
+   "false_alarm_rate": null,
+   "false_alarm_rate_range": null,
+   "outcomes": {
+    "hit": 4
+   },
+   "latency_sec": {
+    "median": 0.1,
+    "p90": 0.184,
+    "max": 0.205
+   },
+   "latencies": [
+    0.049,
+    0.064,
+    0.205,
+    0.135
+   ],
+   "missed_early_bites": 0,
+   "spotted_by": {
+    "movement": 3,
+    "look": 1
+   },
+   "false_alarms_by": {},
+   "ms_per_look": 203.8,
+   "bobber_found": 4,
+   "something_else_taken_for_the_bobber": 0,
+   "bobber_found_after_sec": {
+    "median": 2.0,
+    "p90": 2.0,
+    "max": 2.0
+   },
+   "bobber_off_by_max": 0.0109,
+   "calm_strength_max": 0.268,
+   "spotted_strength_min": 3.039
+  },
+  {
+   "name": "another angler bites first",
+   "group": "distraction",
+   "method": "both",
+   "casts": 4,
+   "bites": 4,
+   "tp": 4,
+   "fp": 0,
+   "fn": 0,
+   "tn": 0,
+   "precision": 1.0,
+   "precision_range": [
+    0.5101,
+    1.0
+   ],
+   "recall": 1.0,
+   "recall_range": [
+    0.5101,
+    1.0
+   ],
+   "no_fish_casts": 0,
+   "false_alarm_rate": null,
+   "false_alarm_rate_range": null,
+   "outcomes": {
+    "hit": 4
+   },
+   "latency_sec": {
+    "median": 0.1,
+    "p90": 0.184,
+    "max": 0.205
+   },
+   "latencies": [
+    0.049,
+    0.064,
+    0.205,
+    0.135
+   ],
+   "missed_early_bites": 0,
+   "spotted_by": {
+    "movement": 2,
+    "look": 2
+   },
+   "false_alarms_by": {},
+   "ms_per_look": 210.1,
+   "bobber_found": 4,
+   "something_else_taken_for_the_bobber": 0,
+   "bobber_found_after_sec": {
+    "median": 2.0,
+    "p90": 2.0,
+    "max": 2.0
+   },
+   "bobber_off_by_max": 0.0109,
+   "calm_strength_max": 0.328,
+   "spotted_strength_min": 3.285
+  },
+  {
+   "name": "another angler lands and bites meanwhile",
+   "group": "distraction",
+   "method": "both",
+   "casts": 4,
+   "bites": 4,
+   "tp": 4,
+   "fp": 0,
+   "fn": 0,
+   "tn": 0,
+   "precision": 1.0,
+   "precision_range": [
+    0.5101,
+    1.0
+   ],
+   "recall": 1.0,
+   "recall_range": [
+    0.5101,
+    1.0
+   ],
+   "no_fish_casts": 0,
+   "false_alarm_rate": null,
+   "false_alarm_rate_range": null,
+   "outcomes": {
+    "hit": 4
+   },
+   "latency_sec": {
+    "median": 0.1,
+    "p90": 0.184,
+    "max": 0.205
+   },
+   "latencies": [
+    0.049,
+    0.064,
+    0.205,
+    0.135
+   ],
+   "missed_early_bites": 0,
+   "spotted_by": {
+    "movement": 2,
+    "look": 2
+   },
+   "false_alarms_by": {},
+   "ms_per_look": 213.1,
+   "bobber_found": 4,
+   "something_else_taken_for_the_bobber": 0,
+   "bobber_found_after_sec": {
+    "median": 2.0,
+    "p90": 2.0,
+    "max": 2.0
+   },
+   "bobber_off_by_max": 0.0109,
+   "calm_strength_max": 0.328,
+   "spotted_strength_min": 3.285
+  },
+  {
+   "name": "someone walks along the shore",
+   "group": "distraction",
+   "method": "both",
+   "casts": 4,
+   "bites": 4,
+   "tp": 4,
+   "fp": 0,
+   "fn": 0,
+   "tn": 0,
+   "precision": 1.0,
+   "precision_range": [
+    0.5101,
+    1.0
+   ],
+   "recall": 1.0,
+   "recall_range": [
+    0.5101,
+    1.0
+   ],
+   "no_fish_casts": 0,
+   "false_alarm_rate": null,
+   "false_alarm_rate_range": null,
+   "outcomes": {
+    "hit": 4
+   },
+   "latency_sec": {
+    "median": 0.1,
+    "p90": 0.184,
+    "max": 0.205
+   },
+   "latencies": [
+    0.049,
+    0.064,
+    0.205,
+    0.135
+   ],
+   "missed_early_bites": 0,
+   "spotted_by": {
+    "movement": 2,
+    "look": 2
+   },
+   "false_alarms_by": {},
+   "ms_per_look": 232.1,
+   "bobber_found": 4,
+   "something_else_taken_for_the_bobber": 0,
+   "bobber_found_after_sec": {
+    "median": 2.0,
+    "p90": 2.0,
+    "max": 2.0
+   },
+   "bobber_off_by_max": 0.0109,
+   "calm_strength_max": 0.328,
+   "spotted_strength_min": 3.369
+  },
+  {
+   "name": "the whole picture flashes",
+   "group": "distraction",
+   "method": "both",
+   "casts": 4,
+   "bites": 4,
+   "tp": 4,
+   "fp": 0,
+   "fn": 0,
+   "tn": 0,
+   "precision": 1.0,
+   "precision_range": [
+    0.5101,
+    1.0
+   ],
+   "recall": 1.0,
+   "recall_range": [
+    0.5101,
+    1.0
+   ],
+   "no_fish_casts": 0,
+   "false_alarm_rate": null,
+   "false_alarm_rate_range": null,
+   "outcomes": {
+    "hit": 4
+   },
+   "latency_sec": {
+    "median": 0.17,
+    "p90": 0.236,
+    "max": 0.249
+   },
+   "latencies": [
+    0.249,
+    0.064,
+    0.205,
+    0.135
+   ],
+   "missed_early_bites": 0,
+   "spotted_by": {
+    "look": 3,
+    "movement": 1
+   },
+   "false_alarms_by": {},
+   "ms_per_look": 224.0,
+   "bobber_found": 4,
+   "something_else_taken_for_the_bobber": 0,
+   "bobber_found_after_sec": {
+    "median": 2.0,
+    "p90": 2.0,
+    "max": 2.0
+   },
+   "bobber_off_by_max": 0.0109,
+   "calm_strength_max": 0.99,
+   "spotted_strength_min": 3.369
+  },
+  {
+   "name": "the last bobber is still out at the cast",
+   "group": "distraction",
+   "method": "both",
+   "casts": 4,
+   "bites": 4,
+   "tp": 4,
+   "fp": 0,
+   "fn": 0,
+   "tn": 0,
+   "precision": 1.0,
+   "precision_range": [
+    0.5101,
+    1.0
+   ],
+   "recall": 1.0,
+   "recall_range": [
+    0.5101,
+    1.0
+   ],
+   "no_fish_casts": 0,
+   "false_alarm_rate": null,
+   "false_alarm_rate_range": null,
+   "outcomes": {
+    "hit": 4
+   },
+   "latency_sec": {
+    "median": 0.1,
+    "p90": 0.184,
+    "max": 0.205
+   },
+   "latencies": [
+    0.049,
+    0.064,
+    0.205,
+    0.135
+   ],
+   "missed_early_bites": 0,
+   "spotted_by": {
+    "movement": 2,
+    "look": 2
+   },
+   "false_alarms_by": {},
+   "ms_per_look": 222.7,
+   "bobber_found": 4,
+   "something_else_taken_for_the_bobber": 0,
+   "bobber_found_after_sec": {
+    "median": 2.0,
+    "p90": 2.0,
+    "max": 2.0
+   },
+   "bobber_off_by_max": 0.0109,
+   "calm_strength_max": 0.328,
+   "spotted_strength_min": 3.369
+  },
+  {
+   "name": "the last bobber is still out, right beside where the new one lands",
+   "group": "distraction",
+   "method": "both",
+   "casts": 4,
+   "bites": 4,
+   "tp": 4,
+   "fp": 0,
+   "fn": 0,
+   "tn": 0,
+   "precision": 1.0,
+   "precision_range": [
+    0.5101,
+    1.0
+   ],
+   "recall": 1.0,
+   "recall_range": [
+    0.5101,
+    1.0
+   ],
+   "no_fish_casts": 0,
+   "false_alarm_rate": null,
+   "false_alarm_rate_range": null,
+   "outcomes": {
+    "hit": 4
+   },
+   "latency_sec": {
+    "median": 0.1,
+    "p90": 0.184,
+    "max": 0.205
+   },
+   "latencies": [
+    0.049,
+    0.064,
+    0.205,
+    0.135
+   ],
+   "missed_early_bites": 0,
+   "spotted_by": {
+    "movement": 2,
+    "look": 2
+   },
+   "false_alarms_by": {},
+   "ms_per_look": 207.0,
+   "bobber_found": 4,
+   "something_else_taken_for_the_bobber": 0,
+   "bobber_found_after_sec": {
+    "median": 2.0,
+    "p90": 2.0,
+    "max": 2.0
+   },
+   "bobber_off_by_max": 0.0101,
+   "calm_strength_max": 0.328,
+   "spotted_strength_min": 3.351
+  },
+  {
+   "name": "the bobber goes right under",
+   "group": "distraction",
+   "method": "both",
+   "casts": 4,
+   "bites": 4,
+   "tp": 4,
+   "fp": 0,
+   "fn": 0,
+   "tn": 0,
+   "precision": 1.0,
+   "precision_range": [
+    0.5101,
+    1.0
+   ],
+   "recall": 1.0,
+   "recall_range": [
+    0.5101,
+    1.0
+   ],
+   "no_fish_casts": 0,
+   "false_alarm_rate": null,
+   "false_alarm_rate_range": null,
+   "outcomes": {
+    "hit": 4
+   },
+   "latency_sec": {
+    "median": 0.299,
+    "p90": 0.384,
+    "max": 0.405
+   },
+   "latencies": [
+    0.249,
+    0.264,
+    0.405,
+    0.335
+   ],
+   "missed_early_bites": 0,
+   "spotted_by": {
+    "movement": 4
+   },
+   "false_alarms_by": {},
+   "ms_per_look": 214.9,
+   "bobber_found": 4,
+   "something_else_taken_for_the_bobber": 0,
+   "bobber_found_after_sec": {
+    "median": 2.0,
+    "p90": 2.0,
+    "max": 2.0
+   },
+   "bobber_off_by_max": 0.0109,
+   "calm_strength_max": 0.328,
+   "spotted_strength_min": 1.695
+  },
+  {
+   "name": "the bobber floats and no fish comes",
+   "group": "no bite",
+   "method": "both",
+   "casts": 4,
+   "bites": 0,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "tn": 4,
+   "precision": null,
+   "precision_range": null,
+   "recall": null,
+   "recall_range": null,
+   "no_fish_casts": 4,
+   "false_alarm_rate": 0.0,
+   "false_alarm_rate_range": [
+    0.0,
+    0.4899
+   ],
+   "outcomes": {
+    "quiet": 4
+   },
+   "latency_sec": null,
+   "latencies": [],
+   "missed_early_bites": 0,
+   "spotted_by": {},
+   "false_alarms_by": {},
+   "ms_per_look": 211.8,
+   "bobber_found": 4,
+   "something_else_taken_for_the_bobber": 0,
+   "bobber_found_after_sec": {
+    "median": 2.0,
+    "p90": 2.0,
+    "max": 2.0
+   },
+   "bobber_off_by_max": 0.0109,
+   "calm_strength_max": 0.328,
+   "spotted_strength_min": null
+  },
+  {
+   "name": "no fish, and the bobber is pulled in at once",
+   "group": "no bite",
+   "method": "both",
+   "casts": 4,
+   "bites": 0,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "tn": 4,
+   "precision": null,
+   "precision_range": null,
+   "recall": null,
+   "recall_range": null,
+   "no_fish_casts": 4,
+   "false_alarm_rate": 0.0,
+   "false_alarm_rate_range": [
+    0.0,
+    0.4899
+   ],
+   "outcomes": {
+    "quiet": 4
+   },
+   "latency_sec": null,
+   "latencies": [],
+   "missed_early_bites": 0,
+   "spotted_by": {},
+   "false_alarms_by": {},
+   "ms_per_look": 211.0,
+   "bobber_found": 4,
+   "something_else_taken_for_the_bobber": 0,
+   "bobber_found_after_sec": {
+    "median": 2.0,
+    "p90": 2.0,
+    "max": 2.0
+   },
+   "bobber_off_by_max": 0.0109,
+   "calm_strength_max": 0.328,
+   "spotted_strength_min": null
+  },
+  {
+   "name": "no fish, and the bobber fades out",
+   "group": "no bite",
+   "method": "both",
+   "casts": 4,
+   "bites": 0,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "tn": 4,
+   "precision": null,
+   "precision_range": null,
+   "recall": null,
+   "recall_range": null,
+   "no_fish_casts": 4,
+   "false_alarm_rate": 0.0,
+   "false_alarm_rate_range": [
+    0.0,
+    0.4899
+   ],
+   "outcomes": {
+    "quiet": 4
+   },
+   "latency_sec": null,
+   "latencies": [],
+   "missed_early_bites": 0,
+   "spotted_by": {},
+   "false_alarms_by": {},
+   "ms_per_look": 220.8,
+   "bobber_found": 4,
+   "something_else_taken_for_the_bobber": 0,
+   "bobber_found_after_sec": {
+    "median": 2.0,
+    "p90": 2.0,
+    "max": 2.0
+   },
+   "bobber_off_by_max": 0.0109,
+   "calm_strength_max": 0.772,
+   "spotted_strength_min": null
+  },
+  {
+   "name": "no fish for us, and another angler gets a bite",
+   "group": "no bite",
+   "method": "both",
+   "casts": 4,
+   "bites": 0,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "tn": 4,
+   "precision": null,
+   "precision_range": null,
+   "recall": null,
+   "recall_range": null,
+   "no_fish_casts": 4,
+   "false_alarm_rate": 0.0,
+   "false_alarm_rate_range": [
+    0.0,
+    0.4899
+   ],
+   "outcomes": {
+    "quiet": 4
+   },
+   "latency_sec": null,
+   "latencies": [],
+   "missed_early_bites": 0,
+   "spotted_by": {},
+   "false_alarms_by": {},
+   "ms_per_look": 205.8,
+   "bobber_found": 4,
+   "something_else_taken_for_the_bobber": 0,
+   "bobber_found_after_sec": {
+    "median": 2.0,
+    "p90": 2.0,
+    "max": 2.0
+   },
+   "bobber_off_by_max": 0.0109,
+   "calm_strength_max": 0.328,
+   "spotted_strength_min": null
+  },
+  {
+   "name": "no fish, and someone walks along the shore",
+   "group": "no bite",
+   "method": "both",
+   "casts": 4,
+   "bites": 0,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "tn": 4,
+   "precision": null,
+   "precision_range": null,
+   "recall": null,
+   "recall_range": null,
+   "no_fish_casts": 4,
+   "false_alarm_rate": 0.0,
+   "false_alarm_rate_range": [
+    0.0,
+    0.4899
+   ],
+   "outcomes": {
+    "quiet": 4
+   },
+   "latency_sec": null,
+   "latencies": [],
+   "missed_early_bites": 0,
+   "spotted_by": {},
+   "false_alarms_by": {},
+   "ms_per_look": 204.2,
+   "bobber_found": 4,
+   "something_else_taken_for_the_bobber": 0,
+   "bobber_found_after_sec": {
+    "median": 2.0,
+    "p90": 2.0,
+    "max": 2.0
+   },
+   "bobber_off_by_max": 0.0109,
+   "calm_strength_max": 0.328,
+   "spotted_strength_min": null
+  },
+  {
+   "name": "no fish, and the whole picture flashes",
+   "group": "no bite",
+   "method": "both",
+   "casts": 4,
+   "bites": 0,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "tn": 4,
+   "precision": null,
+   "precision_range": null,
+   "recall": null,
+   "recall_range": null,
+   "no_fish_casts": 4,
+   "false_alarm_rate": 0.0,
+   "false_alarm_rate_range": [
+    0.0,
+    0.4899
+   ],
+   "outcomes": {
+    "quiet": 4
+   },
+   "latency_sec": null,
+   "latencies": [],
+   "missed_early_bites": 0,
+   "spotted_by": {},
+   "false_alarms_by": {},
+   "ms_per_look": 206.7,
+   "bobber_found": 4,
+   "something_else_taken_for_the_bobber": 0,
+   "bobber_found_after_sec": {
+    "median": 2.0,
+    "p90": 2.0,
+    "max": 2.0
+   },
+   "bobber_off_by_max": 0.0109,
+   "calm_strength_max": 0.99,
+   "spotted_strength_min": null
+  },
+  {
+   "name": "no fish, rough water (x3)",
+   "group": "no bite",
+   "method": "both",
+   "casts": 4,
+   "bites": 0,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "tn": 4,
+   "precision": null,
+   "precision_range": null,
+   "recall": null,
+   "recall_range": null,
+   "no_fish_casts": 4,
+   "false_alarm_rate": 0.0,
+   "false_alarm_rate_range": [
+    0.0,
+    0.4899
+   ],
+   "outcomes": {
+    "quiet": 4
+   },
+   "latency_sec": null,
+   "latencies": [],
+   "missed_early_bites": 0,
+   "spotted_by": {},
+   "false_alarms_by": {},
+   "ms_per_look": 204.6,
+   "bobber_found": 4,
+   "something_else_taken_for_the_bobber": 0,
+   "bobber_found_after_sec": {
+    "median": 2.0,
+    "p90": 2.0,
+    "max": 2.0
+   },
+   "bobber_off_by_max": 0.0101,
+   "calm_strength_max": 0.338,
+   "spotted_strength_min": null
+  },
+  {
+   "name": "the fish bites 2.0 s after the cast",
+   "group": "early bites",
+   "method": "both",
+   "casts": 4,
+   "bites": 4,
+   "tp": 4,
+   "fp": 0,
+   "fn": 0,
+   "tn": 0,
+   "precision": 1.0,
+   "precision_range": [
+    0.5101,
+    1.0
+   ],
+   "recall": 1.0,
+   "recall_range": [
+    0.5101,
+    1.0
+   ],
+   "no_fish_casts": 0,
+   "false_alarm_rate": null,
+   "false_alarm_rate_range": null,
+   "outcomes": {
+    "hit": 4
+   },
+   "latency_sec": {
+    "median": 0.3,
+    "p90": 0.4,
+    "max": 0.4
+   },
+   "latencies": [
+    0.4,
+    0.4,
+    0.2,
+    0.2
+   ],
+   "missed_early_bites": 0,
+   "spotted_by": {
+    "look": 4
+   },
+   "false_alarms_by": {},
+   "ms_per_look": 198.9,
+   "bobber_found": 4,
+   "something_else_taken_for_the_bobber": 0,
+   "bobber_found_after_sec": {
+    "median": 2.0,
+    "p90": 2.0,
+    "max": 2.0
+   },
+   "bobber_off_by_max": 0.0101,
+   "calm_strength_max": 0.0,
+   "spotted_strength_min": null
+  },
+  {
+   "name": "the fish bites 2.5 s after the cast",
+   "group": "early bites",
+   "method": "both",
+   "casts": 4,
+   "bites": 4,
+   "tp": 4,
+   "fp": 0,
+   "fn": 0,
+   "tn": 0,
+   "precision": 1.0,
+   "precision_range": [
+    0.5101,
+    1.0
+   ],
+   "recall": 1.0,
+   "recall_range": [
+    0.5101,
+    1.0
+   ],
+   "no_fish_casts": 0,
+   "false_alarm_rate": null,
+   "false_alarm_rate_range": null,
+   "outcomes": {
+    "hit": 4
+   },
+   "latency_sec": {
+    "median": 0.2,
+    "p90": 0.44,
+    "max": 0.5
+   },
+   "latencies": [
+    0.3,
+    0.5,
+    0.1,
+    0.1
+   ],
+   "missed_early_bites": 0,
+   "spotted_by": {
+    "look": 4
+   },
+   "false_alarms_by": {},
+   "ms_per_look": 203.6,
+   "bobber_found": 4,
+   "something_else_taken_for_the_bobber": 0,
+   "bobber_found_after_sec": {
+    "median": 2.0,
+    "p90": 2.0,
+    "max": 2.0
+   },
+   "bobber_off_by_max": 0.0109,
+   "calm_strength_max": 0.0,
+   "spotted_strength_min": null
+  },
+  {
+   "name": "the fish bites 3.0 s after the cast",
+   "group": "early bites",
+   "method": "both",
+   "casts": 4,
+   "bites": 4,
+   "tp": 4,
+   "fp": 0,
+   "fn": 0,
+   "tn": 0,
+   "precision": 1.0,
+   "precision_range": [
+    0.5101,
+    1.0
+   ],
+   "recall": 1.0,
+   "recall_range": [
+    0.5101,
+    1.0
+   ],
+   "no_fish_casts": 0,
+   "false_alarm_rate": null,
+   "false_alarm_rate_range": null,
+   "outcomes": {
+    "hit": 4
+   },
+   "latency_sec": {
+    "median": 0.0,
+    "p90": 0.0,
+    "max": 0.0
+   },
+   "latencies": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "missed_early_bites": 0,
+   "spotted_by": {
+    "movement": 4
+   },
+   "false_alarms_by": {},
+   "ms_per_look": 200.3,
+   "bobber_found": 4,
+   "something_else_taken_for_the_bobber": 0,
+   "bobber_found_after_sec": {
+    "median": 2.0,
+    "p90": 2.0,
+    "max": 2.0
+   },
+   "bobber_off_by_max": 0.0109,
+   "calm_strength_max": 0.001,
+   "spotted_strength_min": 2.74
+  },
+  {
+   "name": "the fish bites 3.5 s after the cast",
+   "group": "early bites",
+   "method": "both",
+   "casts": 4,
+   "bites": 4,
+   "tp": 4,
+   "fp": 0,
+   "fn": 0,
+   "tn": 0,
+   "precision": 1.0,
+   "precision_range": [
+    0.5101,
+    1.0
+   ],
+   "recall": 1.0,
+   "recall_range": [
+    0.5101,
+    1.0
+   ],
+   "no_fish_casts": 0,
+   "false_alarm_rate": null,
+   "false_alarm_rate_range": null,
+   "outcomes": {
+    "hit": 4
+   },
+   "latency_sec": {
+    "median": 0.1,
+    "p90": 0.24,
+    "max": 0.3
+   },
+   "latencies": [
+    0.3,
+    0.1,
+    0.1,
+    0.1
+   ],
+   "missed_early_bites": 0,
+   "spotted_by": {
+    "look": 3,
+    "movement": 1
+   },
+   "false_alarms_by": {},
+   "ms_per_look": 197.9,
+   "bobber_found": 4,
+   "something_else_taken_for_the_bobber": 0,
+   "bobber_found_after_sec": {
+    "median": 2.0,
+    "p90": 2.0,
+    "max": 2.0
+   },
+   "bobber_off_by_max": 0.0109,
+   "calm_strength_max": 0.326,
+   "spotted_strength_min": 3.036
+  },
+  {
+   "name": "the fish bites 4.0 s after the cast",
+   "group": "early bites",
+   "method": "both",
+   "casts": 4,
+   "bites": 4,
+   "tp": 4,
+   "fp": 0,
+   "fn": 0,
+   "tn": 0,
+   "precision": 1.0,
+   "precision_range": [
+    0.5101,
+    1.0
+   ],
+   "recall": 1.0,
+   "recall_range": [
+    0.5101,
+    1.0
+   ],
+   "no_fish_casts": 0,
+   "false_alarm_rate": null,
+   "false_alarm_rate_range": null,
+   "outcomes": {
+    "hit": 4
+   },
+   "latency_sec": {
+    "median": 0.2,
+    "p90": 0.2,
+    "max": 0.2
+   },
+   "latencies": [
+    0.2,
+    0.2,
+    0.2,
+    0.2
+   ],
+   "missed_early_bites": 0,
+   "spotted_by": {
+    "movement": 2,
+    "look": 2
+   },
+   "false_alarms_by": {},
+   "ms_per_look": 200.8,
+   "bobber_found": 4,
+   "something_else_taken_for_the_bobber": 0,
+   "bobber_found_after_sec": {
+    "median": 2.0,
+    "p90": 2.0,
+    "max": 2.0
+   },
+   "bobber_off_by_max": 0.0109,
+   "calm_strength_max": 0.327,
+   "spotted_strength_min": 1.253
+  },
+  {
+   "name": "pretend game, a fish bites",
+   "group": "pretend game",
+   "method": "both",
+   "casts": 4,
+   "bites": 4,
+   "tp": 4,
+   "fp": 0,
+   "fn": 0,
+   "tn": 0,
+   "precision": 1.0,
+   "precision_range": [
+    0.5101,
+    1.0
+   ],
+   "recall": 1.0,
+   "recall_range": [
+    0.5101,
+    1.0
+   ],
+   "no_fish_casts": 0,
+   "false_alarm_rate": null,
+   "false_alarm_rate_range": null,
+   "outcomes": {
+    "hit": 4
+   },
+   "latency_sec": {
+    "median": 0.103,
+    "p90": 0.17,
+    "max": 0.176
+   },
+   "latencies": [
+    0.003,
+    0.156,
+    0.176,
+    0.049
+   ],
+   "missed_early_bites": 0,
+   "spotted_by": {
+    "look": 4
+   },
+   "false_alarms_by": {},
+   "ms_per_look": 195.7,
+   "bobber_found": 4,
+   "something_else_taken_for_the_bobber": 0,
+   "bobber_found_after_sec": {
+    "median": 1.9,
+    "p90": 2.0,
+    "max": 2.0
+   },
+   "bobber_off_by_max": 0.0144,
+   "calm_strength_max": 0.0,
+   "spotted_strength_min": null
+  },
+  {
+   "name": "pretend game, no fish comes",
+   "group": "pretend game",
+   "method": "both",
+   "casts": 4,
+   "bites": 0,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "tn": 4,
+   "precision": null,
+   "precision_range": null,
+   "recall": null,
+   "recall_range": null,
+   "no_fish_casts": 4,
+   "false_alarm_rate": 0.0,
+   "false_alarm_rate_range": [
+    0.0,
+    0.4899
+   ],
+   "outcomes": {
+    "quiet": 4
+   },
+   "latency_sec": null,
+   "latencies": [],
+   "missed_early_bites": 0,
+   "spotted_by": {},
+   "false_alarms_by": {},
+   "ms_per_look": 190.8,
+   "bobber_found": 4,
+   "something_else_taken_for_the_bobber": 0,
+   "bobber_found_after_sec": {
+    "median": 1.9,
+    "p90": 2.0,
+    "max": 2.0
+   },
+   "bobber_off_by_max": 0.0144,
+   "calm_strength_max": 0.0,
+   "spotted_strength_min": null
+  },
+  {
+   "name": "all scenarios where a fish bites",
+   "group": "total",
+   "method": "both",
+   "casts": 132,
+   "bites": 132,
+   "tp": 132,
+   "fp": 0,
+   "fn": 0,
+   "tn": 0,
+   "precision": 1.0,
+   "precision_range": [
+    0.9717,
+    1.0
+   ],
+   "recall": 1.0,
+   "recall_range": [
+    0.9717,
+    1.0
+   ],
+   "no_fish_casts": 0,
+   "false_alarm_rate": null,
+   "false_alarm_rate_range": null,
+   "outcomes": {
+    "hit": 132
+   },
+   "latency_sec": {
+    "median": 0.135,
+    "p90": 0.246,
+    "max": 0.5
+   },
+   "latencies": [
+    0.049,
+    0.064,
+    0.205,
+    0.135,
+    0.049,
+    0.064,
+    0.205,
+    0.135,
+    0.049,
+    0.064,
+    0.205,
+    0.135,
+    0.049,
+    0.064,
+    0.205,
+    0.135,
+    0.049,
+    0.064,
+    0.205,
+    0.135,
+    0.049,
+    0.064,
+    0.205,
+    0.135,
+    0.22,
+    0.379,
+    0.176,
+    0.221,
+    0.049,
+    0.064,
+    0.005,
+    0.035,
+    0.049,
+    0.064,
+    0.205,
+    0.135,
+    0.049,
+    0.064,
+    0.205,
+    0.135,
+    0.049,
+    0.064,
+    0.205,
+    0.135,
+    0.049,
+    0.064,
+    0.005,
+    0.135,
+    0.049,
+    0.064,
+    0.205,
+    0.135,
+    0.049,
+    0.064,
+    0.205,
+    0.135,
+    0.249,
+    0.264,
+    0.205,
+    0.335,
+    0.049,
+    0.064,
+    0.005,
+    0.135,
+    0.049,
+    0.064,
+    0.205,
+    0.135,
+    0.049,
+    0.064,
+    0.205,
+    0.135,
+    0.049,
+    0.064,
+    0.205,
+    0.135,
+    0.049,
+    0.064,
+    0.205,
+    0.135,
+    0.049,
+    0.064,
+    0.205,
+    0.135,
+    0.049,
+    0.064,
+    0.205,
+    0.135,
+    0.049,
+    0.064,
+    0.205,
+    0.135,
+    0.249,
+    0.064,
+    0.205,
+    0.135,
+    0.049,
+    0.064,
+    0.205,
+    0.135,
+    0.049,
+    0.064,
+    0.205,
+    0.135,
+    0.249,
+    0.264,
+    0.405,
+    0.335,
+    0.4,
+    0.4,
+    0.2,
+    0.2,
+    0.3,
+    0.5,
+    0.1,
+    0.1,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.3,
+    0.1,
+    0.1,
+    0.1,
+    0.2,
+    0.2,
+    0.2,
+    0.2,
+    0.003,
+    0.156,
+    0.176,
+    0.049
+   ],
+   "missed_early_bites": 0
+  },
+  {
+   "name": "all scenarios where no fish bites",
+   "group": "total",
+   "method": "both",
+   "casts": 32,
+   "bites": 0,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "tn": 32,
+   "precision": null,
+   "precision_range": null,
+   "recall": null,
+   "recall_range": null,
+   "no_fish_casts": 32,
+   "false_alarm_rate": 0.0,
+   "false_alarm_rate_range": [
+    0.0,
+    0.1072
+   ],
+   "outcomes": {
+    "quiet": 32
+   },
+   "latency_sec": null,
+   "latencies": [],
+   "missed_early_bites": 0
+  },
+  {
+   "name": "everything",
+   "group": "total",
+   "method": "both",
+   "casts": 164,
+   "bites": 132,
+   "tp": 132,
+   "fp": 0,
+   "fn": 0,
+   "tn": 32,
+   "precision": 1.0,
+   "precision_range": [
+    0.9717,
+    1.0
+   ],
+   "recall": 1.0,
+   "recall_range": [
+    0.9717,
+    1.0
+   ],
+   "no_fish_casts": 32,
+   "false_alarm_rate": 0.0,
+   "false_alarm_rate_range": [
+    0.0,
+    0.1072
+   ],
+   "outcomes": {
+    "hit": 132,
+    "quiet": 32
+   },
+   "latency_sec": {
+    "median": 0.135,
+    "p90": 0.246,
+    "max": 0.5
+   },
+   "latencies": [
+    0.049,
+    0.064,
+    0.205,
+    0.135,
+    0.049,
+    0.064,
+    0.205,
+    0.135,
+    0.049,
+    0.064,
+    0.205,
+    0.135,
+    0.049,
+    0.064,
+    0.205,
+    0.135,
+    0.049,
+    0.064,
+    0.205,
+    0.135,
+    0.049,
+    0.064,
+    0.205,
+    0.135,
+    0.22,
+    0.379,
+    0.176,
+    0.221,
+    0.049,
+    0.064,
+    0.005,
+    0.035,
+    0.049,
+    0.064,
+    0.205,
+    0.135,
+    0.049,
+    0.064,
+    0.205,
+    0.135,
+    0.049,
+    0.064,
+    0.205,
+    0.135,
+    0.049,
+    0.064,
+    0.005,
+    0.135,
+    0.049,
+    0.064,
+    0.205,
+    0.135,
+    0.049,
+    0.064,
+    0.205,
+    0.135,
+    0.249,
+    0.264,
+    0.205,
+    0.335,
+    0.049,
+    0.064,
+    0.005,
+    0.135,
+    0.049,
+    0.064,
+    0.205,
+    0.135,
+    0.049,
+    0.064,
+    0.205,
+    0.135,
+    0.049,
+    0.064,
+    0.205,
+    0.135,
+    0.049,
+    0.064,
+    0.205,
+    0.135,
+    0.049,
+    0.064,
+    0.205,
+    0.135,
+    0.049,
+    0.064,
+    0.205,
+    0.135,
+    0.049,
+    0.064,
+    0.205,
+    0.135,
+    0.249,
+    0.064,
+    0.205,
+    0.135,
+    0.049,
+    0.064,
+    0.205,
+    0.135,
+    0.049,
+    0.064,
+    0.205,
+    0.135,
+    0.249,
+    0.264,
+    0.405,
+    0.335,
+    0.4,
+    0.4,
+    0.2,
+    0.2,
+    0.3,
+    0.5,
+    0.1,
+    0.1,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.3,
+    0.1,
+    0.1,
+    0.1,
+    0.2,
+    0.2,
+    0.2,
+    0.2,
+    0.003,
+    0.156,
+    0.176,
+    0.049
+   ],
+   "missed_early_bites": 0
+  }
+ ]
+}

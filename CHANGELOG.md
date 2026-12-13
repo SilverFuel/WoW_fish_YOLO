@@ -56,6 +56,20 @@ See [Details](docs/details.md#what-has-and-has-not-been-tested).
   a chance of being right.
 - **Practice did not say that it goes by look only.** It does now, on the page and in the documents.
 
+### Fixed: spotting a bite by movement
+
+Both were found by measuring on made-up scenes with the new `tools/evaluate.py`. Neither has been tried in
+the real game.
+
+- **On a screen wider than 16:9 the bobber was lost.** In a 32:9 picture no bite was spotted in 15 casts, and
+  in a 21:9 picture 13 of 15. All 15 are spotted now, at both shapes.
+- **At night no bite was spotted** (0 of 15). All 15 are spotted now. At dusk, in fog and with a washed-out
+  capture every bite was spotted before as well, but later: a median of 0.37 to 0.69 s after the bite, against
+  0.17 to 0.20 s now.
+- Over the whole list of scenes: 446 of 510 bites spotted before, 493 after, and no false alarm in 660 casts
+  either time. The other scenes give exactly the same results as before. The numbers and how to repeat them
+  are in [Measuring how well it spots bites](docs/evaluation.md#what-version-210-changed-in-the-watcher-measured).
+
 ### Faster and lighter
 
 - **The vision model is only loaded when it is needed**, and let go when a session ends. Spotting bites by

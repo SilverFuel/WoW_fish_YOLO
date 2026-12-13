@@ -458,3 +458,91 @@ def test_both_ways_the_look_still_counts_and_the_reason_names_both(splash_detect
     assert watcher.last.movement is not None and watcher.last.movement.bobber is not None
     assert watcher.why_no_bite(0.64) == ('It watched your bobber, and it never moved like a bite. '
                                          'By its look, the closest thing it saw scored 64%, and it needs 99%.')
+
+
+# ----- whose bite it is -----
+#
+# Found by measuring (tools/evaluate.py scenarios --methods both): going both ways, another angler's
+# bite was clicked in every cast where it came before ours, because the model's splash counted
+# wherever it was.
+
+def cast_beside_another_angler(spot_bites_by, splash_detector, their_bite=3.6, our_bite=6.0, until=9.0):
+    """Our cast with somebody else's bobber 420 to the side, which bites first. Returns what each look said."""
+    from tests.lake import Lake
+
+    lake, clock = Lake(seed=21), SceneClock()
+    window = {'left': 0, 'top': 0, 'width': 1918, 'height': 1080}
+    watcher = vision.Vision(splash_detector, LakeGrabber(lake, clock), confidence=0.8, scan_area='full',
+                            spot_bites_by=spot_bites_by, clock=clock)
+    ours = lake.random_spot()
+    theirs = (ours[0] - 420 if ours[0] > 1100 else ours[0] + 420, ours[1] + 40)
+    cast_at = clock.now + 3 * 0.15
+    lake.other_angler = (*theirs, cast_at - 8.0, cast_at + their_bite)     # their bobber is out before we cast
+    for _ in range(3):
+        watcher.before_cast(window)
+        clock.now += 0.15
+    lake.cast(cast_at, spot=ours, bite_after=our_bite)
+    watcher.cast_started()
+    clock.now += 1.0
+    looks = []
+    while clock.now - cast_at < until:
+        position = watcher.find_splash(window)
+        looks.append((round(clock.now - cast_at, 2), position, watcher.last.by, watcher.last.note, watcher.last.detection.score))
+        if position is not None:
+            break
+        clock.now += 0.2
+    return ours, theirs, looks
+
+
+def test_both_ways_another_anglers_bite_is_left_alone_and_ours_is_still_clicked(splash_detector):
+    ours, theirs, looks = cast_beside_another_angler('both', splash_detector)
+
+    seconds, position, by, note, score = looks[-1]
+    assert position == pytest.approx(ours, abs=40) and 6.0 <= seconds <= 6.8      # the click is on our bobber, at our bite
+    assert by in ('look', 'movement') and note == ''
+    # Their splash was seen, and was sure enough to click, and was held back for being somewhere else.
+    held_back = [look for look in looks[:-1] if look[3] == vision.NOT_OURS]
+    assert held_back and all(3.6 <= look[0] <= 5.0 and look[4] >= 0.8 and look[1] is None for look in held_back)
+
+
+def test_by_look_alone_it_cannot_tell_whose_bite_it_is(splash_detector):
+    # Not a wish, a limit: with no bobber watcher there is nothing to say which bobber is ours.
+    ours, theirs, looks = cast_beside_another_angler('look', splash_detector)
+
+    seconds, position, by, note, score = looks[-1]
+    assert position == pytest.approx(theirs, abs=40) and 3.6 <= seconds <= 4.4 and by == 'look'
+
+
+def test_both_ways_a_bite_too_early_for_the_watcher_is_still_clicked_by_its_look(splash_detector):
+    # Two seconds after the cast the watcher has not yet learnt how the bobber floats, so it cannot call a bite.
+    from tests.lake import Lake
+
+    lake, clock = Lake(seed=22), SceneClock()
+    window = {'left': 0, 'top': 0, 'width': 1918, 'height': 1080}
+    watcher = vision.Vision(splash_detector, LakeGrabber(lake, clock), confidence=0.8, scan_area='full',
+                            spot_bites_by='both', clock=clock)
+    spot = lake.random_spot()
+
+    seconds, position = watch_a_cast(watcher, lake, clock, window, spot, bite_after=2.0)
+
+    assert 2.0 <= seconds <= 2.8 and position == pytest.approx(spot, abs=40)
+    assert watcher.last.by == 'look'
+
+
+def test_the_square_around_our_bobber_decides_between_two_sure_splashes():
+    class Candidate:
+        def __init__(self, score, x, y):
+            self.score, self.center = score, (x, y)
+            self.x1, self.y1, self.x2, self.y2 = x - 30, y - 30, x + 30, y + 30
+
+    watcher = vision.Vision(object(), None, confidence=0.8, scan_area='full')
+    region = {'left': 100, 'top': 50, 'width': 1920, 'height': 1080}
+    theirs, ours = Candidate(0.95, 400, 600), Candidate(0.85, 1000, 620)
+    square = (900, 520, 1100, 720)
+
+    # Without a watched bobber the surest one is taken, as always.
+    assert watcher._choose([theirs, ours], (100, 50), (1.0, 1.0), region)[:3] == (theirs, (500, 650), True)
+    # With one, the surest splash inside its square is taken, although another is surer.
+    assert watcher._choose([theirs, ours], (100, 50), (1.0, 1.0), region, square) == (ours, (1100, 670), True, '')
+    # With nothing inside the square, nothing is clicked, and the reason is given.
+    assert watcher._choose([theirs], (100, 50), (1.0, 1.0), region, square) == (theirs, (500, 650), False, vision.NOT_OURS)

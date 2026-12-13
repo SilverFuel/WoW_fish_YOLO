@@ -87,6 +87,7 @@ class NoCandidate:
 
 NO_CANDIDATE = NoCandidate()
 BOBBER_SIZE = 0.05  # a bobber's rough width and height as shares of the window, for the size rule
+NOT_OURS = "away from your bobber, so probably someone else's"   # why a sure splash is not clicked
 
 
 class Vision:
@@ -184,9 +185,14 @@ class Vision:
             return self._size
         return int(math.ceil(self._size * width / widest / STRIDE)) * STRIDE
 
-    def _choose(self, candidates, origin, to_screen, region):
+    def _choose(self, candidates, origin, to_screen, region, ours=None):
         """Pick what to act on: the surest candidate that is sure enough and passes the position and size
         rules. A surer one that fails them does not hide it.
+
+        ``ours`` is the square around our own bobber (x1, y1, x2, y2, in the picture's pixels) while the
+        movement watcher is watching it. A splash outside it is somebody else's bite, however sure the
+        model is. (Measured with tools/evaluate.py: without this, another angler's bite was clicked
+        in every cast where one came first.)
 
         Returns (candidate, its screen position, whether to act on it, why the surest one was held back).
         """
@@ -200,6 +206,9 @@ class Vision:
                 break
             box = ((candidate.x2 - candidate.x1) * to_screen[0], (candidate.y2 - candidate.y1) * to_screen[1])
             note = implausible(on_screen(candidate), box, region)
+            if not note and ours is not None and not (ours[0] <= candidate.center[0] <= ours[2]
+                                                      and ours[1] <= candidate.center[1] <= ours[3]):
+                note = NOT_OURS
             if not note:
                 return candidate, on_screen(candidate), True, ''
             held_back = held_back or note
@@ -216,20 +225,23 @@ class Vision:
         to_screen = scan['width'] / frame.shape[1], scan['height'] / frame.shape[0]
         origin = (scan['left'], scan['top'])
 
+        movement = None
+        if self._watcher is not None and self._cast_at is not None:
+            # Fed every look, also when the model then speaks, so it never loses its place.
+            movement = self._watcher.look(frame, self._clock() - self._cast_at)
+
         detection, position, confident, note, by = NO_CANDIDATE, None, False, '', ''
         if self._by_look:
             candidates = self._detector.detect_all(frame, self._input_size(frame.shape[1], frame.shape[0]), self._confidence)
-            detection, position, confident, note = self._choose(candidates, origin, to_screen, region)
+            # While our own bobber is being watched, only a splash at it is ours.
+            ours = movement.box if movement is not None and movement.phase == 'watching' else None
+            detection, position, confident, note = self._choose(candidates, origin, to_screen, region, ours)
             by = 'look' if confident else ''
 
-        movement = None
-        if self._watcher is not None and self._cast_at is not None:
-            # Fed every look, also when the model has already spoken, so it never loses its place.
-            movement = self._watcher.look(frame, self._clock() - self._cast_at)
-            if movement.bite and not confident:
-                position = (int(origin[0] + movement.bobber[0] * to_screen[0]), int(origin[1] + movement.bobber[1] * to_screen[1]))
-                note = implausible(position, (BOBBER_SIZE * region['width'], BOBBER_SIZE * region['height']), region)
-                confident, by = not note, '' if note else 'movement'
+        if movement is not None and movement.bite and not confident:
+            position = (int(origin[0] + movement.bobber[0] * to_screen[0]), int(origin[1] + movement.bobber[1] * to_screen[1]))
+            note = implausible(position, (BOBBER_SIZE * region['width'], BOBBER_SIZE * region['height']), region)
+            confident, by = not note, '' if note else 'movement'
 
         self.last = Sighting(frame, detection, confident, note=note, movement=movement, by=by)
         return position if confident else None

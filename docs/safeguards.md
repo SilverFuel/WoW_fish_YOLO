@@ -44,9 +44,10 @@ The page says why and shows what to do:
   soon, or that keep landing on the very same spot. Something that looks like a bite, shows up more than two
   seconds after each cast and moves around would keep being clicked and counted as a click on the bobber.
   **What it clicked** is how you would notice, so look at it after your first runs.
-- By its look, it cannot tell your bobber from someone else's: where other people fish in view, it can click
-  their bite instead of yours. By movement it watches only the bobber it found after your cast, which keeps
-  theirs out unless one lands in the same moment as yours.
+- By its look alone, it cannot tell your bobber from someone else's: where other people fish in view, it can
+  click their bite instead of yours. By movement, and with both ways together, it goes by the bobber it found
+  after your cast, and a bite anywhere else is left alone. That keeps theirs out unless one lands in the same
+  moment as yours, or bites in the second or two before yours has been found.
 - Spotting a bite by movement has only been tried against a simulation, not the game. Until it has proved
   itself for you, look at **What it clicked** after your first casts.
 - It cannot see your bags, or whether a fish reached them. That is why the page counts **clicks on the

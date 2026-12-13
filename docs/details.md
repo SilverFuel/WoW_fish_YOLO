@@ -7,7 +7,8 @@ For the curious. You do not need any of this to use it.
 It looks at a picture of the game window a few times a second. When it spots a bite it right-clicks the
 bobber, and the game's Auto Loot does the rest. Then it casts again with your fishing key.
 
-It spots a bite in two ways, and acts on whichever comes first:
+It spots a bite in two ways, and acts on whichever comes first. Once the bobber has been found by its
+movement, a splash that the vision model sees anywhere else is not clicked: it is somebody else's.
 
 - **By its look.** A small vision model recognises the spray. The original author trained it on 2800
   screenshots from the Cataclysm version of the game, in first-person view with the interface hidden, which is
@@ -121,6 +122,11 @@ Checked once, by hand: the ONNX model gives the same answers as the original PyT
   the one real screenshot (`fishbot/lake.py`): rippling water, a bobber that lands, bobs, dips and sprays, other
   anglers, a bobber pulled in with no fish. That movement is made up. Nobody has measured the real game's.
   `tools/evaluate.py` can measure it on your own recordings: see [Measuring how well it spots bites](evaluation.md).
+- **The two changes to the movement watcher in 2.1.0**, for screens wider than 16:9 and for dark scenes. They
+  were measured on the made-up scenes only (446 of 510 bites spotted before, 493 after, no false alarm either
+  time). A real 21:9 or 32:9 screen and a real night in the game have not been tried.
+- **Two cases the made-up scenes show it still misses**: a bite within about two seconds of the cast, and a
+  new bobber that lands right beside the last one while that is still floating.
 - **The game itself.** It cannot run on a build machine, so every check uses a test window or the pretend game.
   Do the three set-up steps on the page first, then a short run while you watch.
 - **How accurate it is.** No labelled recordings of the real game come with this project, so there is no

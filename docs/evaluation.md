@@ -283,14 +283,15 @@ with HDR on: give both the same `--name`, keep each result with `--json`, and co
 ## What was measured here
 
 Everything in this part was run on a 4-processor Linux machine (Python 3.13.18, OpenCV 5.1.0, ONNX Runtime
-1.32.0), on 2026-12-13, with the detector as it is in version 2.0.0. Other work was running on the same machine at the time, so the times per look are rough. All
-counts repeat exactly.
+1.32.0), on 2026-12-13. Other work was running on the same machine at the time, so the times per
+look are rough. All counts repeat exactly.
 
 **All of it is simulated.** None of these numbers is a measurement of the real game.
 
 ### The made-up scenes, spotting by movement
 
-`python tools/evaluate.py scenarios --full` (5 lakes, 3 casts each; 15 casts per scenario; it took 18 min 6 s):
+`python tools/evaluate.py scenarios --full` (5 lakes, 3 casts each; 15 casts per scenario; it took 14 min 48 s),
+with the bobber watcher as it is in version 2.1.0:
 
 | Scenario | Casts | Bites | Hit | False | Missed | Recall (range) | False alarms, no fish (range) | Late: median / p90 / max (s) | Bobber found | Calm max | Bite min |
 |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -298,9 +299,9 @@ counts repeat exactly.
 | 1280 x 720 | 15 | 15 | 15 | 0 | 0 | 100% (80-100) | - | 0.14 / 0.21 / 0.22 | 15/15 | 0.34 | 1.6 |
 | 2560 x 1440 | 15 | 15 | 15 | 0 | 0 | 100% (80-100) | - | 0.14 / 0.21 / 0.22 | 15/15 | 0.33 | 1.6 |
 | 3840 x 2160 | 15 | 15 | 15 | 0 | 0 | 100% (80-100) | - | 0.14 / 0.21 / 0.22 | 15/15 | 0.33 | 1.6 |
-| 3440 x 1440 (21:9, wider than the scene) | 15 | 15 | 13 | 0 | 2 | 87% (62-96) | - | 0.68 / 0.79 / 0.81 | 13/15 (2 wrong) | 0.16 | 1.0 |
-| 5120 x 1440 (32:9, twice as wide as the scene) | 15 | 15 | 0 | 0 | 15 | 0% (0-20) | - | - | 0/15 (15 wrong) | 0.07 | - |
-| 7680 x 2160 (32:9, two 4K screens wide) | 15 | 15 | 0 | 0 | 15 | 0% (0-20) | - | - | 0/15 (15 wrong) | 0.06 | - |
+| 3440 x 1440 (21:9, wider than the scene) | 15 | 15 | 15 | 0 | 0 | 100% (80-100) | - | 0.14 / 0.21 / 0.22 | 15/15 | 0.33 | 1.6 |
+| 5120 x 1440 (32:9, twice as wide as the scene) | 15 | 15 | 15 | 0 | 0 | 100% (80-100) | - | 0.14 / 0.21 / 0.22 | 15/15 | 0.33 | 1.6 |
+| 7680 x 2160 (32:9, two 4K screens wide) | 15 | 15 | 15 | 0 | 0 | 100% (80-100) | - | 0.14 / 0.21 / 0.22 | 15/15 | 0.34 | 1.6 |
 | 3.5 looks a second | 15 | 15 | 15 | 0 | 0 | 100% (80-100) | - | 0.27 / 0.47 / 0.91 | 15/15 | 0.33 | 1.1 |
 | 10 looks a second | 15 | 15 | 15 | 0 | 0 | 100% (80-100) | - | 0.07 / 0.09 / 0.10 | 15/15 | 0.26 | 2.6 |
 | water three times as rough | 15 | 15 | 15 | 0 | 0 | 100% (80-100) | - | 0.14 / 0.21 / 0.22 | 15/15 | 0.34 | 1.6 |
@@ -308,11 +309,11 @@ counts repeat exactly.
 | green swamp | 15 | 15 | 15 | 0 | 0 | 100% (80-100) | - | 0.14 / 0.21 / 0.22 | 15/15 | 0.33 | 1.5 |
 | red, like lava | 15 | 15 | 15 | 0 | 0 | 100% (80-100) | - | 0.08 / 0.18 / 0.20 | 15/15 | 0.35 | 2.6 |
 | grey and murky | 15 | 15 | 15 | 0 | 0 | 100% (80-100) | - | 0.14 / 0.21 / 0.22 | 15/15 | 0.31 | 1.5 |
-| dusk | 15 | 15 | 15 | 0 | 0 | 100% (80-100) | - | 0.69 / 0.80 / 0.81 | 15/15 | 0.18 | 1.1 |
-| night | 15 | 15 | 0 | 0 | 15 | 0% (0-20) | - | - | 15/15 | 0.09 | - |
+| dusk | 15 | 15 | 15 | 0 | 0 | 100% (80-100) | - | 0.19 / 0.27 / 0.37 | 15/15 | 0.26 | 1.0 |
+| night | 15 | 15 | 15 | 0 | 0 | 100% (80-100) | - | 0.25 / 0.34 / 0.37 | 15/15 | 0.23 | 1.1 |
 | bright noon | 15 | 15 | 15 | 0 | 0 | 100% (80-100) | - | 0.09 / 0.20 / 0.21 | 15/15 | 0.44 | 1.8 |
-| fog | 15 | 15 | 15 | 0 | 0 | 100% (80-100) | - | 0.68 / 0.79 / 0.81 | 15/15 | 0.17 | 1.0 |
-| HDR capture, washed out (simulated) | 15 | 15 | 15 | 0 | 0 | 100% (80-100) | - | 0.37 / 0.68 / 0.80 | 15/15 | 0.17 | 1.0 |
+| fog | 15 | 15 | 15 | 0 | 0 | 100% (80-100) | - | 0.20 / 0.28 / 0.37 | 15/15 | 0.26 | 1.2 |
+| HDR capture, washed out (simulated) | 15 | 15 | 15 | 0 | 0 | 100% (80-100) | - | 0.17 / 0.25 / 0.28 | 15/15 | 0.25 | 1.3 |
 | HDR capture, too bright (simulated) | 15 | 15 | 15 | 0 | 0 | 100% (80-100) | - | 0.17 / 0.21 / 0.28 | 15/15 | 0.29 | 1.2 |
 | HDR capture, too dark (simulated) | 15 | 15 | 15 | 0 | 0 | 100% (80-100) | - | 0.14 / 0.21 / 0.22 | 15/15 | 0.29 | 1.5 |
 | another angler bites first | 15 | 15 | 15 | 0 | 0 | 100% (80-100) | - | 0.14 / 0.21 / 0.22 | 15/15 | 0.34 | 1.5 |
@@ -329,8 +330,8 @@ counts repeat exactly.
 | no fish, and someone walks along the shore | 15 | 0 | 0 | 0 | 0 | - | 0% (0-20) | - | 15/15 | 0.34 | - |
 | no fish, and the whole picture flashes | 15 | 0 | 0 | 0 | 0 | - | 0% (0-20) | - | 15/15 | 0.99 | - |
 | no fish, rough water (x3) | 15 | 0 | 0 | 0 | 0 | - | 0% (0-20) | - | 15/15 | 0.34 | - |
-| no fish, night | 15 | 0 | 0 | 0 | 0 | - | 0% (0-20) | - | 15/15 | 0.10 | - |
-| no fish, HDR capture washed out (simulated) | 15 | 0 | 0 | 0 | 0 | - | 0% (0-20) | - | 15/15 | 0.17 | - |
+| no fish, night | 15 | 0 | 0 | 0 | 0 | - | 0% (0-20) | - | 15/15 | 0.25 | - |
+| no fish, HDR capture washed out (simulated) | 15 | 0 | 0 | 0 | 0 | - | 0% (0-20) | - | 15/15 | 0.25 | - |
 | the fish bites 2.0 s after the cast | 15 | 15 | 0 | 0 | 15 | 0% (0-20) | - | - | 15/15 | 0.00 | - |
 | the fish bites 2.5 s after the cast | 15 | 15 | 15 | 0 | 0 | 100% (80-100) | - | 0.70 / 0.90 / 0.90 | 15/15 | 0.00 | 1.2 |
 | the fish bites 3.0 s after the cast | 15 | 15 | 15 | 0 | 0 | 100% (80-100) | - | 0.00 / 0.00 / 0.00 | 15/15 | 0.01 | 2.7 |
@@ -338,23 +339,18 @@ counts repeat exactly.
 | the fish bites 4.0 s after the cast | 15 | 15 | 15 | 0 | 0 | 100% (80-100) | - | 0.20 / 0.20 / 0.20 | 15/15 | 0.33 | 1.1 |
 | pretend game, a fish bites | 15 | 15 | 15 | 0 | 0 | 100% (80-100) | - | 0.11 / 0.17 / 0.18 | 15/15 | 0.00 | 17.6 |
 | pretend game, no fish comes | 15 | 0 | 0 | 0 | 0 | - | 0% (0-20) | - | 15/15 | 0.00 | - |
-| all scenarios where a fish bites | 510 | 510 | 446 | 0 | 64 | 87% (84-90) | - | 0.17 / 0.67 / 0.91 | - | - | - |
+| all scenarios where a fish bites | 510 | 510 | 493 | 0 | 17 | 97% (95-98) | - | 0.17 / 0.30 / 0.91 | - | - | - |
 | all scenarios where no fish bites | 150 | 0 | 0 | 0 | 0 | - | 0% (0-2) | - | - | - | - |
-| everything | 660 | 510 | 446 | 0 | 64 | 87% (84-90) | 0% (0-2) | 0.17 / 0.67 / 0.91 | - | - | - |
+| everything | 660 | 510 | 493 | 0 | 17 | 97% (95-98) | 0% (0-2) | 0.17 / 0.30 / 0.91 | - | - | - |
 
 What this run says about the simulated scene:
 
-- **Size alone made no difference.** From 1280 x 720 to 3840 x 2160 the results are the same. The watcher
-  shrinks every picture to the same width before it looks.
-- **Shape did.** In a picture wider than 16:9 the watcher lost the bobber. At 21:9 it took something else for
-  the bobber in 2 casts of 15, and in the others it spotted the bite late (0.68 s) and with nothing to spare.
-  At 32:9 it took something else for the bobber in every cast and spotted no bite at all. The likely reason:
-  its sizes are shares of the picture's width, so in a wider picture the bobber is smaller than it expects
-  and the area it searches reaches far above and below.
-- **Darkness did.** At "night" no bite was spotted in 15 casts, although the bobber was found every time. At
-  dusk, in fog and with the washed-out capture every bite was spotted, but late (a median of 0.37 to 0.69 s,
-  against 0.14 s in the baseline) and with nothing to spare (bite min 1.0 to 1.1). The watcher asks for a
-  change of a fixed size, and in a dark or flat picture a bite changes less.
+- **Size and shape made no difference.** From 1280 x 720 to 7680 x 2160, and from 16:9 to 32:9, the results
+  are the same.
+- **Every bite was spotted in every kind of light that was tried**, night included. In the dim scenes (dusk,
+  night, fog, the washed-out capture) there is less to spare than in daylight: the weakest bite that was
+  spotted measured 1.0 to 1.3 times what a bite takes, against 1.6 in the baseline, and it was spotted a
+  little later (a median of 0.17 to 0.25 s, against 0.14 s).
 - **A bite 2.0 s after the cast was missed every time.** The watcher is still finding the bobber and learning
   how it floats. From 2.5 s on every bite was spotted; at 2.5 s that took 0.7 s.
 - **A bobber left floating next to the new one hid it.** With the previous bobber still out within about a
@@ -367,22 +363,156 @@ What this run says about the simulated scene:
 The totals at the bottom add up a list of cases that were chosen to be hard. They are for comparing two
 versions of the detector on the same list. They are not "how often it works".
 
-### The made-up scenes, with the app's own setting: not measured
+### What version 2.1.0 changed in the watcher, measured
 
-When it is first installed the app spots bites by movement and by look together (`--methods both`). That
-run over the scenarios was started but not finished in the time there was, so **there are no numbers for it
-here**, and none for the model alone (`--methods look`) either. It takes much longer than by movement
-alone, because the model then studies every look. To make it:
+The same run was first made with the watcher of version 2.0.0. It showed two things that reading the code
+had not:
+
+- **In a picture wider than 16:9 the watcher lost the bobber.** At 32:9 it took something else for the
+  bobber in every cast and spotted no bite at all. The reason: it worked out its sizes from the picture's
+  width, but a wider screen shows more water to the sides, not a bigger bobber.
+- **At night no bite was spotted**, although the bobber was found every time. The reason: a bite had to
+  change the picture by a fixed amount, and in a dark picture a bite changes less. One bite measured 5.9
+  against the 6.0 it needed.
+
+Both were then changed in `fishbot/motion.py`: sizes go by the picture's height when it is wider than 16:9,
+and the least change that counts as a bite follows how much the bobber itself stands out from the water
+(in ordinary light it is the same as before). The run was made again. These are the rows that differ; the
+other 38 of 47 are exactly the same, down to how late every bite was spotted:
+
+| Scenario | Bites spotted, 2.0.0 | Bites spotted, 2.1.0 | False alarms, 2.0.0 | 2.1.0 | Late, median (s), 2.0.0 | 2.1.0 | Bobber found, 2.0.0 | 2.1.0 |
+|---|---|---|---|---|---|---|---|---|
+| 3440 x 1440 (21:9, wider than the scene) | 13 of 15 | 15 of 15 | 0 | 0 | 0.68 | 0.14 | 13/15 | 15/15 |
+| 5120 x 1440 (32:9, twice as wide as the scene) | 0 of 15 | 15 of 15 | 0 | 0 | - | 0.14 | 0/15 | 15/15 |
+| 7680 x 2160 (32:9, two 4K screens wide) | 0 of 15 | 15 of 15 | 0 | 0 | - | 0.14 | 0/15 | 15/15 |
+| dusk | 15 of 15 | 15 of 15 | 0 | 0 | 0.69 | 0.19 | 15/15 | 15/15 |
+| night | 0 of 15 | 15 of 15 | 0 | 0 | - | 0.25 | 15/15 | 15/15 |
+| fog | 15 of 15 | 15 of 15 | 0 | 0 | 0.68 | 0.20 | 15/15 | 15/15 |
+| HDR capture, washed out (simulated) | 15 of 15 | 15 of 15 | 0 | 0 | 0.37 | 0.17 | 15/15 | 15/15 |
+| all scenarios where a fish bites | 446 of 510 | 493 of 510 | 0 | 0 | 0.17 | 0.17 | - | - |
+| everything | 446 of 510 | 493 of 510 | 0 | 0 | 0.17 | 0.17 | - | - |
+
+In words: 446 of 510 bites were spotted before and 493 after
+(87% (84-90) and 97% (95-98)), with no false alarm in 660 casts either time. The 17 bites
+still missed are the 15 that come 2.0 s after the cast and the 2 hidden by an old bobber.
+
+Two things to keep in mind:
+
+- **This is the scene the changes were made on.** A fix that is tried on the very cases that showed the
+  fault will look good on them. What the numbers do show is that nothing else in the list got worse, and
+  that a floating bobber in the dim scenes is still as far from being taken for a bite as in daylight
+  (calm max 0.23 at night and 0.25 with no fish at night, against 0.34 in the baseline; a bite is 1.0).
+- **The wide pictures are made up too.** They are the 16:9 scene with more water added on each side, which
+  is how the game is understood to fill a wider screen. That was not checked in the game, and nobody has yet
+  tried this version on a real 21:9 or 32:9 screen.
+
+Both results files are kept in `docs/results/`, so the comparison can be made again:
 
 ```
-python tools/evaluate.py scenarios --methods both --json both.json
-python tools/evaluate.py scenarios --methods look --only "no bite,pretend game"
+python tools/evaluate.py compare docs/results/scenarios-2.0.0.json docs/results/scenarios-2.1.0.json
 ```
 
-Keep in mind what the first of these can show. The model has never seen the simulated lake's invented
-splash, so on those scenes "both" says little about bites in the real game. The useful part is the false
-alarms: whether the model ever calls a splash where there is none. The two ways together were measured only
-on the made-up video and the saved report below.
+### The made-up scenes, with the app's own setting
+
+When it is first installed the app spots bites by movement and by look together. This run takes much longer
+than by movement alone, because the model then studies every look, so it was made on the shorter list:
+
+`python tools/evaluate.py scenarios --methods both` (2 lakes, 2 casts each; 4 casts per scenario; 41 scenarios;
+it took 20 min 51 s). With version 2.1.0 as it is now:
+
+| Scenario | Casts | Bites | Hit | False | Missed | Recall (range) | False alarms, no fish (range) | Late: median / p90 / max (s) | Bobber found | Calm max | Bite min |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 1918 x 1080, calm water, 5 looks a second (the baseline) | 4 | 4 | 4 | 0 | 0 | 100% (51-100) | - | 0.10 / 0.18 / 0.20 | 4/4 | 0.33 | 3.4 |
+| 1280 x 720 | 4 | 4 | 4 | 0 | 0 | 100% (51-100) | - | 0.10 / 0.18 / 0.20 | 4/4 | 0.33 | 3.3 |
+| 2560 x 1440 | 4 | 4 | 4 | 0 | 0 | 100% (51-100) | - | 0.10 / 0.18 / 0.20 | 4/4 | 0.33 | 3.4 |
+| 3840 x 2160 | 4 | 4 | 4 | 0 | 0 | 100% (51-100) | - | 0.10 / 0.18 / 0.20 | 4/4 | 0.33 | 3.4 |
+| 3440 x 1440 (21:9, wider than the scene) | 4 | 4 | 4 | 0 | 0 | 100% (51-100) | - | 0.10 / 0.18 / 0.20 | 4/4 | 0.33 | 3.4 |
+| 5120 x 1440 (32:9, twice as wide as the scene) | 4 | 4 | 4 | 0 | 0 | 100% (51-100) | - | 0.10 / 0.18 / 0.20 | 4/4 | 0.33 | 3.4 |
+| 3.5 looks a second | 4 | 4 | 4 | 0 | 0 | 100% (51-100) | - | 0.22 / 0.33 / 0.38 | 4/4 | 0.33 | 1.2 |
+| 10 looks a second | 4 | 4 | 4 | 0 | 0 | 100% (51-100) | - | 0.04 / 0.06 / 0.06 | 4/4 | 0.25 | 2.8 |
+| water three times as rough | 4 | 4 | 4 | 0 | 0 | 100% (51-100) | - | 0.10 / 0.18 / 0.20 | 4/4 | 0.34 | 3.3 |
+| water six times as rough | 4 | 4 | 4 | 0 | 0 | 100% (51-100) | - | 0.10 / 0.18 / 0.20 | 4/4 | 0.35 | 3.2 |
+| green swamp | 4 | 4 | 4 | 0 | 0 | 100% (51-100) | - | 0.10 / 0.18 / 0.20 | 4/4 | 0.31 | 3.4 |
+| red, like lava | 4 | 4 | 4 | 0 | 0 | 100% (51-100) | - | 0.06 / 0.11 / 0.14 | 4/4 | 0.35 | 2.8 |
+| grey and murky | 4 | 4 | 4 | 0 | 0 | 100% (51-100) | - | 0.10 / 0.18 / 0.20 | 4/4 | 0.31 | 3.3 |
+| dusk | 4 | 4 | 4 | 0 | 0 | 100% (51-100) | - | 0.10 / 0.18 / 0.20 | 4/4 | 0.26 | 2.7 |
+| night | 4 | 4 | 4 | 0 | 0 | 100% (51-100) | - | 0.26 / 0.31 / 0.34 | 4/4 | 0.23 | 1.2 |
+| bright noon | 4 | 4 | 4 | 0 | 0 | 100% (51-100) | - | 0.06 / 0.11 / 0.14 | 4/4 | 0.43 | 2.5 |
+| fog | 4 | 4 | 4 | 0 | 0 | 100% (51-100) | - | 0.10 / 0.18 / 0.20 | 4/4 | 0.25 | 1.4 |
+| HDR capture, washed out (simulated) | 4 | 4 | 4 | 0 | 0 | 100% (51-100) | - | 0.10 / 0.18 / 0.20 | 4/4 | 0.24 | 2.7 |
+| HDR capture, too bright (simulated) | 4 | 4 | 4 | 0 | 0 | 100% (51-100) | - | 0.10 / 0.18 / 0.20 | 4/4 | 0.29 | 2.8 |
+| HDR capture, too dark (simulated) | 4 | 4 | 4 | 0 | 0 | 100% (51-100) | - | 0.10 / 0.18 / 0.20 | 4/4 | 0.27 | 3.0 |
+| another angler bites first | 4 | 4 | 4 | 0 | 0 | 100% (51-100) | - | 0.10 / 0.18 / 0.20 | 4/4 | 0.33 | 3.3 |
+| another angler lands and bites meanwhile | 4 | 4 | 4 | 0 | 0 | 100% (51-100) | - | 0.10 / 0.18 / 0.20 | 4/4 | 0.33 | 3.3 |
+| someone walks along the shore | 4 | 4 | 4 | 0 | 0 | 100% (51-100) | - | 0.10 / 0.18 / 0.20 | 4/4 | 0.33 | 3.4 |
+| the whole picture flashes | 4 | 4 | 4 | 0 | 0 | 100% (51-100) | - | 0.17 / 0.24 / 0.25 | 4/4 | 0.99 | 3.4 |
+| the last bobber is still out at the cast | 4 | 4 | 4 | 0 | 0 | 100% (51-100) | - | 0.10 / 0.18 / 0.20 | 4/4 | 0.33 | 3.4 |
+| the last bobber is still out, right beside where the new one lands | 4 | 4 | 4 | 0 | 0 | 100% (51-100) | - | 0.10 / 0.18 / 0.20 | 4/4 | 0.33 | 3.4 |
+| the bobber goes right under | 4 | 4 | 4 | 0 | 0 | 100% (51-100) | - | 0.30 / 0.38 / 0.41 | 4/4 | 0.33 | 1.7 |
+| the bobber floats and no fish comes | 4 | 0 | 0 | 0 | 0 | - | 0% (0-49) | - | 4/4 | 0.33 | - |
+| no fish, and the bobber is pulled in at once | 4 | 0 | 0 | 0 | 0 | - | 0% (0-49) | - | 4/4 | 0.33 | - |
+| no fish, and the bobber fades out | 4 | 0 | 0 | 0 | 0 | - | 0% (0-49) | - | 4/4 | 0.77 | - |
+| no fish for us, and another angler gets a bite | 4 | 0 | 0 | 0 | 0 | - | 0% (0-49) | - | 4/4 | 0.33 | - |
+| no fish, and someone walks along the shore | 4 | 0 | 0 | 0 | 0 | - | 0% (0-49) | - | 4/4 | 0.33 | - |
+| no fish, and the whole picture flashes | 4 | 0 | 0 | 0 | 0 | - | 0% (0-49) | - | 4/4 | 0.99 | - |
+| no fish, rough water (x3) | 4 | 0 | 0 | 0 | 0 | - | 0% (0-49) | - | 4/4 | 0.34 | - |
+| the fish bites 2.0 s after the cast | 4 | 4 | 4 | 0 | 0 | 100% (51-100) | - | 0.30 / 0.40 / 0.40 | 4/4 | 0.00 | - |
+| the fish bites 2.5 s after the cast | 4 | 4 | 4 | 0 | 0 | 100% (51-100) | - | 0.20 / 0.44 / 0.50 | 4/4 | 0.00 | - |
+| the fish bites 3.0 s after the cast | 4 | 4 | 4 | 0 | 0 | 100% (51-100) | - | 0.00 / 0.00 / 0.00 | 4/4 | 0.00 | 2.7 |
+| the fish bites 3.5 s after the cast | 4 | 4 | 4 | 0 | 0 | 100% (51-100) | - | 0.10 / 0.24 / 0.30 | 4/4 | 0.33 | 3.0 |
+| the fish bites 4.0 s after the cast | 4 | 4 | 4 | 0 | 0 | 100% (51-100) | - | 0.20 / 0.20 / 0.20 | 4/4 | 0.33 | 1.3 |
+| pretend game, a fish bites | 4 | 4 | 4 | 0 | 0 | 100% (51-100) | - | 0.10 / 0.17 / 0.18 | 4/4 | 0.00 | - |
+| pretend game, no fish comes | 4 | 0 | 0 | 0 | 0 | - | 0% (0-49) | - | 4/4 | 0.00 | - |
+| all scenarios where a fish bites | 132 | 132 | 132 | 0 | 0 | 100% (97-100) | - | 0.14 / 0.25 / 0.50 | - | - | - |
+| all scenarios where no fish bites | 32 | 0 | 0 | 0 | 0 | - | 0% (0-11) | - | - | - | - |
+| everything | 164 | 132 | 132 | 0 | 0 | 100% (97-100) | 0% (0-11) | 0.14 / 0.25 / 0.50 | - | - | - |
+
+**Four casts per scenario is very few.** Read the ranges: "100% (51-100)" means that all four were right, and
+that the true share could still be anywhere from about half upwards.
+
+What this run says about the simulated scene:
+
+- **Every bite was spotted, and nothing set off a false alarm**, in 164 casts.
+- **A bite 2.0 s after the cast was spotted here**, by its look. By movement alone it is missed (see above).
+  The two ways cover for each other in that case, as far as the model answers to the splash it is shown.
+- Of the 132 bites spotted, 65 were spotted by their look first and 67 by movement first.
+
+**Keep in mind what this can show.** The model has never seen the real game through this scene: the lake's
+splash is invented, and the model happens to answer to it. So the hits by look say little about bites in the
+real game. The useful part is the false alarms.
+
+### What version 2.1.0 changed in "both ways", measured
+
+The first run with both ways together showed something that the runs by movement could not: **another
+angler's bite was clicked as if it were ours**, in every cast where theirs came first. The model's splash
+counted wherever it was in the picture, even while the watcher knew exactly where our own bobber floated.
+The same three scenes run against the code of version 2.0.0 gave the same 12 false alarms in 12 casts.
+
+It was changed in `fishbot/vision.py`: while the watcher is watching our bobber, a splash the model sees
+outside the watched square is held back, and the activity list says why. These are the rows that differ
+between the run before that change and the run after it; the other 38 of 44 are exactly the same:
+
+| Scenario | Bites spotted, before | after | False alarms, before | after |
+|---|---|---|---|---|
+| another angler bites first | 0 of 4 | 4 of 4 | 4 | 0 |
+| another angler lands and bites meanwhile | 0 of 4 | 4 of 4 | 4 | 0 |
+| no fish for us, and another angler gets a bite | 0 of 0 | 0 of 0 | 4 | 0 |
+| all scenarios where a fish bites | 124 of 132 | 132 of 132 | 8 | 0 |
+| all scenarios where no fish bites | 0 of 0 | 0 of 0 | 4 | 0 |
+| everything | 124 of 132 | 132 of 132 | 12 | 0 |
+
+In words: 12 false alarms in 164 casts before, 0 after; 124 of 132 bites spotted before, 132 after.
+
+What it does not cover:
+
+- **Spotting by look alone** has no watched bobber to go by, and still takes a bite anywhere in the picture.
+- **The second or two before the bobber has been found.** A splash anywhere still counts then.
+- **A wrong bobber.** If the watcher takes another angler's bobber for ours, which can happen when theirs
+  lands in the same moment, our own bite is now the one that is held back. Before the change the model would
+  still have clicked it. This was seen once, by accident, while a test for this change was being written,
+  and is not in the list of scenes.
+
+The results files are `docs/results/scenarios-both-before.json` and `scenarios-both-after.json`.
 
 ### A made-up video
 
@@ -441,8 +571,9 @@ They show:
 
 - That the measuring itself works: scenes with a known truth are scored as expected, the same run gives the
   same counts every time, and the video, screenshot and report formats all go through.
-- Where the bobber watcher has room to spare in the simulated scene, and where it breaks: pictures wider than 16:9, dark or flat pictures, a bite in the first two seconds after the cast,
-  and an old bobber floating right beside the new one.
+- Where the bobber watcher has room to spare in the simulated scene, and where it breaks. In version 2.0.0
+  that was pictures wider than 16:9 and dark pictures, both changed in 2.1.0 and measured again. Still
+  open: a bite in the first two seconds after the cast, and an old bobber floating right beside the new one.
 - That nothing in the simulated scene set off a false alarm. The range beside that zero says how much, or
   how little, that proves.
 

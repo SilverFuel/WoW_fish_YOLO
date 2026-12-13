@@ -109,11 +109,14 @@ back to your browser yourself; the result is waiting there.
 game, zoomed all the way in, with no buttons or bars. If that looks right and it still misses bites, stop it,
 open **Settings**, **Detection**, and lower **Score needed to count as a bite** a little.
 
-**It gets confused when other people are fishing nearby.** By its look, it takes a bite anywhere in the part
-of the game it watches, and cannot tell your bobber from someone else's. By movement it only watches your own
-bobber, so open **Settings**, **Detection**, and choose **By movement** under **How it spots a bite**. If another bobber
-lands in the very moment yours does, it can still pick the wrong one. Turning so that no other bobbers are in
-view helps too.
+**It gets confused when other people are fishing nearby.** With **Both ways** or **By movement** it finds
+your own bobber after the cast, shown as a white box under **What it sees**, and from then on a bite
+anywhere else is left alone. The activity list then says "Ignored something that looked like a bite (away
+from your bobber, so probably someone else's)". Three things can still go wrong. In the second or two before
+it has found your bobber, **Both ways** takes a bite anywhere. If another bobber lands in the very moment
+yours does, it can pick the wrong one, and the white box shows that. And with **By its look** alone it has
+no bobber to go by, so it takes a bite anywhere in the part of the game it watches. Turning so that no other
+bobbers are in view helps in every case.
 
 **It paused and I did not touch the mouse.** It lets go when the mouse pointer moves clearly, or when the
 pointer does not end up where it put it. If something on your computer moves or holds the pointer, open
@@ -128,8 +131,11 @@ bags, so full bags or Auto Loot being off never cause this stop.
 full it keeps casting and clicking, but nothing more is kept, and the count of clicks keeps going up. Make
 room before you start, and set a limit on time or on clicks under **Settings**, **Session limits**.
 
-**I have a very wide screen.** That is handled: on a screen wider than 16:9 it looks at a wider picture, so
-the bobber keeps the size it knows. It uses a little more of your computer for that.
+**I have a very wide screen.** On a screen wider than 16:9 it looks at a wider picture, so the bobber keeps
+the size it knows. It uses a little more of your computer for that. Version 2.0 lost the bobber on such
+screens when it went by movement; that was found by measuring and is changed in 2.1. The change has only
+been tried on made-up wide pictures, not on a real wide screen, so start with **Practice** or a **Test cast**
+and watch the white box under **What it sees**. It should sit on your bobber. If it is somewhere else, save a report.
 
 **It makes my computer slow.** Open **Settings**, **Performance**. **Measure speed** shows what one look
 costs on your computer, without the game. Choosing **The middle** makes each look lighter; the bobber then

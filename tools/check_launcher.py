@@ -291,6 +291,9 @@ def the_first_start(copy):
     ok = say(one_copy, 'started twice at the same moment, one copy runs and the other only points at its page: '
                        f'{everything_said[:700]!r}')
     if not one_copy:
+        for number, window in enumerate(both, 1):
+            print(f'--- window {number} ({"ended with code " + str(window.process.returncode) if window.ended() else "still running"}) said:')
+            print(window.said(), flush=True)
         return False
     copy.window = kept_running[0]
     ok &= say(everything_said.count('1 of 3') == 1 and everything_said.count('Done.') == 1 and 'Traceback' not in everything_said

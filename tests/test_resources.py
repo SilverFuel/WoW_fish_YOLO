@@ -79,7 +79,7 @@ def test_bytes_are_said_in_megabytes_and_unknown_is_said_as_unknown():
 
 def test_on_a_system_without_its_own_counters_the_systems_tool_is_asked(monkeypatch):
     monkeypatch.setattr(resources, '_with_psutil', lambda: None)
-    monkeypatch.setattr(sys, 'platform', 'darwin')
+    monkeypatch.setattr(sys, 'platform', 'freebsd14')  # not Linux, Windows or macOS, which are asked directly
     asked = []
 
     def ps(command, **options):
@@ -98,6 +98,7 @@ def test_nothing_fails_when_the_system_will_not_answer(monkeypatch):
 
     monkeypatch.setattr(resources, '_with_psutil', lambda: None)
     monkeypatch.setattr(sys, 'platform', 'darwin')
+    monkeypatch.setattr(resources, '_mac_task', broken)   # macOS will not say, and neither will its tool
     monkeypatch.setattr(subprocess, 'run', broken)
     monkeypatch.setattr(time, 'process_time', broken)
     monkeypatch.setattr(threading, 'active_count', broken)
@@ -106,6 +107,44 @@ def test_nothing_fails_when_the_system_will_not_answer(monkeypatch):
     assert resources.cpu_seconds() is None
     assert resources.thread_count() is None
     assert resources.megabytes(resources.memory_bytes()) == 'unknown'
+
+
+def test_on_a_mac_the_system_is_asked_directly_and_no_other_program_is_started(monkeypatch):
+    # Starting "ps" for every reading took long enough on a Mac to make the speed check miss looks.
+    def another_program(*arguments, **options):
+        raise AssertionError('another program was started')
+
+    monkeypatch.setattr(resources, '_with_psutil', lambda: None)
+    monkeypatch.setattr(sys, 'platform', 'darwin')
+    monkeypatch.setattr(resources, '_mac_task', lambda: (123456789, 9))
+    monkeypatch.setattr(subprocess, 'run', another_program)
+
+    assert resources.memory_bytes() == 123456789
+    assert resources.thread_count() == 9
+
+
+def test_what_macos_fills_in_has_the_size_macos_expects():
+    import ctypes
+
+    layout = resources._mac_task_layout()
+
+    assert ctypes.sizeof(layout) == 96   # struct proc_taskinfo: six 64-bit numbers, then twelve 32-bit ones
+    assert layout.resident_size.offset == 8 and layout.threads.offset == 48 + 9 * 4
+
+
+@pytest.mark.skipif(sys.platform != 'darwin', reason='needs macOS')
+def test_on_a_real_mac_the_numbers_come_from_the_system_itself(monkeypatch):
+    def another_program(*arguments, **options):
+        raise AssertionError('another program was started')
+
+    monkeypatch.setattr(resources, '_with_psutil', lambda: None)
+    monkeypatch.setattr(subprocess, 'run', another_program)
+
+    memory, threads = resources._mac_task()
+    assert 5 * resources.MEBIBYTE < memory < 16 * 1024 * resources.MEBIBYTE
+    assert threads >= threading.active_count() >= 1
+    assert resources.memory_bytes() is not None and abs(resources.memory_bytes() - memory) < 64 * resources.MEBIBYTE
+    assert resources.thread_count() == resources._mac_task()[1]
 
 
 def test_psutil_is_used_when_it_is_there(monkeypatch):

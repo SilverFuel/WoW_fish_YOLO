@@ -46,6 +46,40 @@ def _windows_memory():
     return int(counters.WorkingSetSize), int(counters.PeakWorkingSetSize)
 
 
+def _mac_task_layout():
+    """What macOS fills in about a running program: "struct proc_taskinfo" in its <sys/proc_info.h>."""
+    import ctypes
+
+    class TaskInfo(ctypes.Structure):
+        _fields_ = ([(name, ctypes.c_uint64) for name in ('virtual_size', 'resident_size', 'total_user', 'total_system',
+                                                          'threads_user', 'threads_system')]
+                    + [(name, ctypes.c_int32) for name in ('policy', 'faults', 'pageins', 'cow_faults', 'messages_sent',
+                                                           'messages_received', 'syscalls_mach', 'syscalls_unix',
+                                                           'context_switches', 'threads', 'running', 'priority')])
+
+    return TaskInfo
+
+
+def _mac_task():
+    """(memory in use now in bytes, number of threads), asked of macOS directly.
+
+    No other program is started for it. Starting "ps" once a second, as this used to, takes long
+    enough on a Mac to make the speed check miss the very looks it is counting.
+    """
+    import ctypes
+
+    layout = _mac_task_layout()
+    library = ctypes.CDLL('/usr/lib/libproc.dylib', use_errno=True)
+    library.proc_pidinfo.argtypes = [ctypes.c_int, ctypes.c_int, ctypes.c_uint64, ctypes.c_void_p, ctypes.c_int]
+    library.proc_pidinfo.restype = ctypes.c_int
+    task = layout()
+    task_information = 4  # PROC_PIDTASKINFO
+    filled = library.proc_pidinfo(os.getpid(), task_information, 0, ctypes.byref(task), ctypes.sizeof(task))
+    if filled != ctypes.sizeof(task):
+        raise OSError(ctypes.get_errno(), 'macOS did not say')
+    return int(task.resident_size), int(task.threads)
+
+
 def memory_bytes():
     """The memory this program holds right now, in bytes, or None if the system will not say."""
     try:
@@ -57,7 +91,12 @@ def memory_bytes():
                 return int(status.read().split()[1]) * os.sysconf('SC_PAGE_SIZE')
         if sys.platform == 'win32':
             return _windows_memory()[0]
-        # macOS and the rest: the standard library only knows the peak, so ask the system's own tool.
+        if sys.platform == 'darwin':
+            try:
+                return _mac_task()[0]
+            except Exception:
+                pass  # then the slow way below
+        # Anything else: the standard library only knows the peak, so ask the system's own tool.
         answer = subprocess.run(['ps', '-o', 'rss=', '-p', str(os.getpid())], capture_output=True, text=True, timeout=5)
         return int(answer.stdout.strip()) * 1024
     except Exception:
@@ -88,14 +127,16 @@ def cpu_seconds():
 
 
 def thread_count():
-    """How many threads this program runs. With psutil that includes the ones other libraries
-    started for themselves; without it, only the ones Python knows about."""
+    """How many threads this program runs. Asked of the system, that includes the ones other libraries
+    started for themselves; where the system cannot be asked, only the ones Python knows about."""
     try:
         process = _with_psutil()
         if process is not None:
             return int(process.num_threads())
         if sys.platform.startswith('linux'):
             return len(os.listdir('/proc/self/task'))
+        if sys.platform == 'darwin':
+            return _mac_task()[1]
     except Exception:
         pass
     try:

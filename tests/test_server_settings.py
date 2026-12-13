@@ -288,11 +288,16 @@ def test_the_new_requests_are_refused_without_the_token(app, method, path):
 
 # ----- the browser goes away -----
 
-def hang_up_mid_request(app, request):
-    """Send a request and close the connection without reading the answer, as a closed tab does."""
+def hang_up_mid_request(app, request, reset=True):
+    """Send a request and close the connection without reading the answer, as a closed tab does.
+
+    With ``reset`` the connection is torn down, not closed tidily. Windows then throws away what was
+    sent and not yet read, so a request that has to arrive is sent with ``reset=False``.
+    """
     connection = socket.create_connection(('127.0.0.1', app.port), timeout=5)
     connection.sendall(request)
-    connection.setsockopt(socket.SOL_SOCKET, socket.SO_LINGER, b'\x01\x00\x00\x00\x00\x00\x00\x00')   # reset, not a tidy close
+    if reset:
+        connection.setsockopt(socket.SOL_SOCKET, socket.SO_LINGER, b'\x01\x00\x00\x00\x00\x00\x00\x00')
     connection.close()
 
 
@@ -330,8 +335,10 @@ def test_the_session_carries_on_without_the_page_and_the_stop_key_still_stops_it
 
 
 def test_quit_closes_the_app_even_if_the_page_has_gone_before_the_answer(app):
+    # The page asks to quit and is gone before the answer. The request itself has to arrive, which a torn-down
+    # connection does not promise on Windows, so the page closes its end tidily here, as a browser does.
     hang_up_mid_request(app, (f'POST /api/quit HTTP/1.1\r\nHost: 127.0.0.1:{app.port}\r\nX-Fishbot-Token: {app.token}\r\n'
-                              'Content-Type: application/json\r\nContent-Length: 2\r\n\r\n{}').encode())
+                              'Content-Type: application/json\r\nContent-Length: 2\r\n\r\n{}').encode(), reset=False)
 
     app.thread.join(10)
 

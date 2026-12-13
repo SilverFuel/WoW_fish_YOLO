@@ -6,6 +6,7 @@ import re
 import signal
 import socket
 import subprocess
+import threading
 import sys
 import time
 import urllib.request
@@ -26,6 +27,7 @@ def profile(tmp_path, monkeypatch):
     monkeypatch.setenv('WOW_FISH_YOLO_SETTINGS', str(tmp_path / 'profile' / 'settings.json'))
     monkeypatch.setattr(bot, 'already_running', lambda port, demo: None)
     monkeypatch.setattr(bot, 'WAIT_FOR_OTHER_COPY_SEC', 0.2)
+    monkeypatch.setattr(bot, 'ASK_ITS_PAGE_EVERY_SEC', 0.05)
     return tmp_path / 'profile'
 
 
@@ -92,15 +94,80 @@ def test_a_second_start_in_the_text_window_is_turned_down(profile, browser, caps
     assert browser == []
 
 
-def test_a_copy_running_without_a_page_is_named_too(profile, browser, capsys):
-    running = instance.claim(profile, instance.REAL)  # as --console does: no address
+def test_a_copy_running_without_a_page_is_named_too(profile, browser, capsys, monkeypatch):
+    monkeypatch.setattr(bot, 'WAIT_FOR_OTHER_COPY_SEC', 60)   # it must say so at once, not after waiting for a page
+    console = bot.parse_arguments(['--console'])
+    running, code = bot.claim_the_only_copy(console, 8765, profile / 'settings.json')   # as --console does
+    assert running is not None and code is None
     try:
+        assert instance.where(profile, instance.REAL) == instance.NO_PAGE
+        began = time.monotonic()
         assert bot.main(['--port', '8960']) == 1
+        assert time.monotonic() - began < 10
     finally:
         running.release()
 
     assert 'in a text window without a page' in capsys.readouterr().out
     assert browser == []
+
+
+def test_a_second_start_waits_for_a_copy_that_is_still_starting(profile, browser, capsys, monkeypatch):
+    # On a slow computer, or on the very first start, the first copy holds the lock for a good while before
+    # its page is up. The second start used to give up after 15 seconds and call it "a text window".
+    monkeypatch.setattr(bot, 'WAIT_FOR_OTHER_COPY_SEC', 30)
+    running = instance.claim(profile, instance.REAL)   # the first copy: it has the lock and no page yet
+    threading.Timer(1.0, running.say_where, ['http://127.0.0.1:8950/']).start()
+    try:
+        assert bot.main(['--port', '8960']) == 0
+    finally:
+        running.release()
+
+    said = capsys.readouterr().out
+    assert 'already starting in another window. Waiting for its page' in said and 'already running' in said
+    assert browser == ['http://127.0.0.1:8950/']
+
+
+def test_a_second_start_finds_the_page_even_when_its_address_was_never_written_down(profile, browser, capsys, monkeypatch):
+    monkeypatch.setattr(bot, 'WAIT_FOR_OTHER_COPY_SEC', 30)
+    asked = []
+
+    def its_page_answers(port, demo):
+        asked.append(port)
+        return 'http://127.0.0.1:8960/' if len(asked) >= 3 else None   # not at first: it is still starting
+
+    monkeypatch.setattr(bot, 'already_running', its_page_answers)
+    running = instance.claim(profile, instance.REAL)   # the lock, and no address at all
+    try:
+        assert bot.main(['--port', '8960']) == 0
+    finally:
+        running.release()
+
+    assert browser == ['http://127.0.0.1:8960/']
+
+
+def test_a_second_start_does_not_wait_for_ever(profile, browser, capsys):
+    running = instance.claim(profile, instance.REAL)   # the lock, and never a page
+    try:
+        assert bot.main(['--port', '8960']) == 1       # the profile here waits 0.2 seconds at most
+    finally:
+        running.release()
+
+    said = capsys.readouterr().out
+    assert 'already starting in another window, and its page is not up yet' in said and 'start it again' in said
+    assert browser == []
+
+
+def test_a_second_start_takes_over_when_the_first_copy_ends_before_its_page_is_up(profile, monkeypatch):
+    monkeypatch.setattr(bot, 'WAIT_FOR_OTHER_COPY_SEC', 30)
+    first = instance.claim(profile, instance.REAL)
+    threading.Timer(1.0, first.release).start()        # it gives up while starting
+
+    second, code = bot.claim_the_only_copy(bot.parse_arguments(['--port', '8960']), 8960, profile / 'settings.json')
+    try:
+        assert second is not None and code is None and not second.problem
+        assert instance.is_running(profile, instance.REAL)
+    finally:
+        second.release()
 
 
 def test_the_lock_is_let_go_of_when_the_app_cannot_start_after_all(profile, monkeypatch, capsys):
@@ -341,6 +408,7 @@ def finish(process):
 
 def test_two_starts_at_the_same_moment_give_one_running_copy(tmp_path):
     port = free_port()
+    began = time.monotonic()
     both = [start(port, tmp_path), start(port, tmp_path)]
     try:
         assert hello(port) == {'app': 'wow-fish-yolo', 'demo': True}
@@ -353,8 +421,9 @@ def test_two_starts_at_the_same_moment_give_one_running_copy(tmp_path):
         assert len(ended) == 1 and len(still_running) == 1, 'one of the two should have stepped aside'
 
         said = finish(ended[0])
-        assert ended[0].returncode == 0
-        assert 'already running' in said and f'http://127.0.0.1:{port}/' in said
+        after = f'after {time.monotonic() - began:.1f} s it said: {said}'
+        assert ended[0].returncode == 0, after
+        assert 'already running' in said and f'http://127.0.0.1:{port}/' in said, after
         assert hello(port + 1, seconds=1) is None  # and it did not open a page of its own next door
 
         press_quit(port)
@@ -368,6 +437,32 @@ def test_two_starts_at_the_same_moment_give_one_running_copy(tmp_path):
 
     assert not instance.any_running(tmp_path)
     assert instance.where(tmp_path, instance.demo_name(port)) == ''
+
+
+def test_what_it_says_shows_at_once_even_when_it_is_not_said_to_a_window(tmp_path):
+    # Sent to a file or to another program, Python keeps lines back until there are many of them.
+    # "WoW Fish YOLO is running" then only showed when the app ended.
+    port = free_port()
+    environment = dict(os.environ, WOW_FISH_YOLO_SETTINGS=str(tmp_path / 'settings.json'))
+    environment.pop('PYTHONUNBUFFERED', None)
+    with open(tmp_path / 'said.txt', 'w', encoding='utf-8') as output:
+        process = subprocess.Popen([sys.executable, str(ROOT / 'bot.py'), '--demo', '--no-browser', '--port', str(port)],
+                                   cwd=ROOT, env=environment, stdin=subprocess.DEVNULL, stdout=output, stderr=subprocess.STDOUT)
+    try:
+        assert hello(port) is not None
+        deadline = time.monotonic() + 10
+        while 'Keep this window open' not in (tmp_path / 'said.txt').read_text(encoding='utf-8') and time.monotonic() < deadline:
+            time.sleep(0.1)
+        said_while_running = (tmp_path / 'said.txt').read_text(encoding='utf-8')
+        assert process.poll() is None
+        assert 'WoW Fish YOLO is running.' in said_while_running and f'http://127.0.0.1:{port}/' in said_while_running
+
+        press_quit(port)
+        assert process.wait(timeout=60) == 0
+    finally:
+        if process.poll() is None:
+            process.kill()
+            process.wait()
 
 
 @pytest.mark.skipif(sys.platform == 'win32', reason='Windows has no way to ask another process to end politely from here')

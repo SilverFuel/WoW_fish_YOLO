@@ -14,6 +14,7 @@ import time
 from pathlib import Path
 
 REAL = 'running'  # the one copy that may press keys, whatever settings file or port it uses
+NO_PAGE = 'no page'  # what a copy in the text window writes down where the address of a page would be
 
 
 def demo_name(port):
@@ -61,7 +62,7 @@ class Claim:
         self.problem = problem
 
     def say_where(self, address):
-        """Write down the address of this copy's page for a second start to find."""
+        """Write down the address of this copy's page for a second start to find, or NO_PAGE if it has none."""
         try:
             self._address_file.write_text(address, encoding='utf-8')
         except OSError:
@@ -146,7 +147,7 @@ def any_running(folder):
 
 
 def where(folder, name, wait_seconds=0.0):
-    """The page address the running copy wrote down, or '' if it has none (yet).
+    """The page address the running copy wrote down, NO_PAGE if it said it has none, or '' if it said nothing (yet).
 
     A copy that has only just started has not opened its page yet, so this can wait a little.
     """

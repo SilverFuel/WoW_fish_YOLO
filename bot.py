@@ -11,12 +11,16 @@ import argparse
 import json
 import signal
 import sys
+import time
 import urllib.request
 import webbrowser
 from pathlib import Path
 
 OLDEST_PYTHON = (3, 11)
-WAIT_FOR_OTHER_COPY_SEC = 15.0  # a copy that has only just started needs a moment before its page is up
+# A copy that has only just started needs a while before its page is up: a moment on most computers, a
+# good deal longer on a first start or a busy one. A second start waits this long for it, at most.
+WAIT_FOR_OTHER_COPY_SEC = 120.0
+ASK_ITS_PAGE_EVERY_SEC = 5.0
 STARTERS = 'Start on Windows.bat or Start on Mac.command'
 
 
@@ -258,23 +262,59 @@ def claim_the_only_copy(args, port, settings_path):
     else:
         folder, name = default_path().parent, instance.REAL
 
-    claim = instance.claim(folder, name)
-    if claim is not None:
-        if claim.problem:
-            print(f'It could not make sure this is the only copy running ({claim.problem}). Do not start a second one.')
-        return claim, None
+    waiting_since = asked_its_page = time.monotonic()
+    said_it_waits = False
+    while True:
+        claim = instance.claim(folder, name)
+        if claim is not None:
+            if claim.problem:
+                print(f'It could not make sure this is the only copy running ({claim.problem}). Do not start a second one.')
+            if args.console:
+                claim.say_where(instance.NO_PAGE)  # so a second start can say so at once, without waiting for a page
+            return claim, None
 
-    if args.console:
-        print('WoW Fish YOLO is already running. Close that copy first: two copies would both press keys.')
-        return None, 1
-    address = instance.where(folder, name, wait_seconds=WAIT_FOR_OTHER_COPY_SEC)
-    if not address:
-        print('WoW Fish YOLO is already running, in a text window without a page. Close that copy first.')
-        return None, 1
-    return None, show_running_copy(address, not args.no_browser)
+        if args.console:
+            print('WoW Fish YOLO is already running. Close that copy first: two copies would both press keys.')
+            return None, 1
+        address = instance.where(folder, name)
+        if address == instance.NO_PAGE:
+            print('WoW Fish YOLO is already running, in a text window without a page. Close that copy first.')
+            return None, 1
+        # The other copy writes its address down once its page is up. Now and then its page is asked as
+        # well, in case the address could not be written; not more often, so as not to be in its way.
+        if not address and port and time.monotonic() - asked_its_page >= ASK_ITS_PAGE_EVERY_SEC:
+            address = already_running(port, args.demo)
+            asked_its_page = time.monotonic()
+        if address:
+            return None, show_running_copy(address, not args.no_browser)
+
+        # No page yet. The other copy is still starting, which takes longer on some computers than on
+        # others, so this waits for as long as that copy is there. If it ends, the next turn takes its place.
+        if time.monotonic() - waiting_since >= WAIT_FOR_OTHER_COPY_SEC:
+            print('WoW Fish YOLO is already starting in another window, and its page is not up yet. '
+                  'Give it a moment, then start it again.')
+            return None, 1
+        if not said_it_waits:
+            print('WoW Fish YOLO is already starting in another window. Waiting for its page...')
+            said_it_waits = True
+        time.sleep(0.25)
+
+
+def say_each_line_at_once():
+    """Show every line as soon as it is said, also when the text goes to a file or to another program.
+
+    In a window Python does that by itself. Sent anywhere else, it would keep the lines back until
+    there are many of them, and "WoW Fish YOLO is running" would only show when the app ends.
+    """
+    for stream in (sys.stdout, sys.stderr):
+        try:
+            stream.reconfigure(line_buffering=True)
+        except (AttributeError, ValueError, OSError):
+            pass  # a stand-in for the screen has nothing to set
 
 
 def main(argv=None):
+    say_each_line_at_once()
     problem = python_problem()
     if problem:
         print(problem)

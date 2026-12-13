@@ -224,6 +224,19 @@ def test_a_look_that_arrives_after_its_session_was_replaced_is_dropped(monkeypat
     assert recorder.casts() == []
 
 
+def test_the_home_folder_is_hidden_with_either_kind_of_slash(monkeypatch):
+    # On Windows the same folder is written C:\\Users\\jordan by one program and C:/Users/jordan by the next.
+    from pathlib import PureWindowsPath
+    monkeypatch.setattr(report.getpass, 'getuser', lambda: 'jordan')
+    monkeypatch.setattr(report.host, 'node', lambda: 'DEN-PC')
+    monkeypatch.setattr(report.Path, 'home', classmethod(lambda cls: PureWindowsPath('C:/Users/jordan')))
+
+    hidden = report.redact('Read C:\\Users\\jordan\\AppData\\x.json, then c:/users/jordan/Games/y.json.')
+
+    assert hidden == 'Read ~\\AppData\\x.json, then ~/Games/y.json.'
+    assert 'jordan' not in hidden.lower()
+
+
 def test_a_computer_named_after_its_person_is_hidden_whole(monkeypatch):
     # "JORDAN-PC" holds the user name. Hiding the user name first would leave "<user>-PC" behind.
     monkeypatch.setattr(report.getpass, 'getuser', lambda: 'jordan')

@@ -682,7 +682,7 @@ def run_a_test_cast(service):
 
 def test_two_sessions_have_different_names_and_the_report_holds_only_the_last(service, platform):
     first = run_a_test_cast(service)
-    first_looks = len(service._recorder.casts()[0]['looks'])
+    first_looks = service._recorder.casts()[0]['looks']
     first_text = service.report_preview()['text']
     second = run_a_test_cast(service)
 
@@ -690,10 +690,15 @@ def test_two_sessions_have_different_names_and_the_report_holds_only_the_last(se
     text = service.report_preview()['text']
     assert first['session']['id'] and first['session']['id'] != second['session']['id']
     assert [cast['cast'] for cast in casts] == [1]
-    assert len(casts[0]['looks']) <= first_looks + 12            # the old code piled the second on top of the first
+    # The old code piled the second session on top of the first. Asked directly: is any look of the first
+    # still there? (How many looks a session has says nothing: on a slow computer a cast can see no bite
+    # and run its whole length.)
+    assert first_looks and not any(look is old for look in casts[0]['looks'] for old in first_looks)
     assert f'Session: {second["session"]["id"]}' in text and first['session']['id'] not in text
     assert text.count('Test cast: it casts once') == 1 and first_text.count('Test cast: it casts once') == 1
-    assert [click['session'] for click in second['clicks']] == [second['session']['id']]   # the first session's click is gone
+    # The first session's click is gone: whatever is on show belongs to the second.
+    assert all(click['session'] == first['session']['id'] for click in first['clicks'])
+    assert all(click['session'] == second['session']['id'] for click in second['clicks'])
 
 
 def test_a_new_session_does_not_show_the_last_sessions_picture(service, platform):

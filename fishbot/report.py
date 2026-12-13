@@ -135,7 +135,10 @@ def _names_to_hide():
     except (OSError, RuntimeError):
         home = ''
     if len(home) > 3:
-        pairs.append((re.compile(re.escape(home), re.IGNORECASE), '~'))
+        # On Windows the same folder is written with either kind of slash (C:\Users\you and C:/Users/you),
+        # depending on which program wrote the line. Both are taken out.
+        for spelling in dict.fromkeys((home, home.replace('\\', '/'))):
+            pairs.append((re.compile(re.escape(spelling), re.IGNORECASE), '~'))
 
     names = {}
     computer = host.node()

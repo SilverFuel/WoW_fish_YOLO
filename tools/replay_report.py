@@ -33,9 +33,16 @@ def main():
     if out is not None:
         out.mkdir(parents=True, exist_ok=True)
 
-    print(archive.read('report.txt').decode('utf-8', 'replace').split('== What it has been doing ==')[0])
-    detector = SplashDetector(threads=2)
+    words = archive.read('report.txt').decode('utf-8', 'replace')
+    for heading in ('== Activity ==', '== What it has been doing =='):  # the second is from 2.0 and earlier
+        words = words.split(heading)[0]
+    print(words)
     casts = sorted({name.split('/')[1] for name in archive.namelist() if name.startswith('casts/') and name.count('/') == 2})
+    if not casts:
+        print('This report holds no pictures, so there is nothing to look at again. A report is text only unless\n'
+              '"Also include pictures of my game" was ticked when it was saved.')
+        return 0
+    detector = SplashDetector(threads=2)
 
     for cast in casts:
         looks = json.loads(archive.read(f'casts/{cast}/looks.json'))

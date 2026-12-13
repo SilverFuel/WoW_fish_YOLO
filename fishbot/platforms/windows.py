@@ -171,10 +171,11 @@ def bring_to_front(hwnd):
         pass
 
 
-def _describe(hwnd):
+def _describe(hwnd, with_title=True):
     if not hwnd:
         return 'none'
-    return f'"{win32gui.GetWindowText(hwnd)}" (kind {win32gui.GetClassName(hwnd)}, program {_process_name(hwnd)})'
+    title = f'"{win32gui.GetWindowText(hwnd)}" ' if with_title else ''
+    return f'{title}(kind {win32gui.GetClassName(hwnd)}, program {_process_name(hwnd)})'
 
 
 def _scaling_mode():
@@ -217,7 +218,9 @@ def facts():
     add('How this app measures the screen', _scaling_mode)
     add('Screens', _screens)
     add('Mouse pointer at', win32api.GetCursorPos)
-    add('Window in front', lambda: _describe(win32gui.GetForegroundWindow()))
+    # Which program is in front, not what its window is called: a title can be a document, a web page
+    # or a chat of the person's, and none of that belongs in a report.
+    add('Window in front', lambda: _describe(win32gui.GetForegroundWindow(), with_title=False))
     try:
         window = find_game_window()
     except GameWindowNotFound as error:

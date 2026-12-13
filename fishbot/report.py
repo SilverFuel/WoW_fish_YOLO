@@ -189,7 +189,7 @@ def text(version, system_facts, settings, state, log, casts, session=''):
              '', '== Settings ==', *(f'{name}: {value}' for name, value in _shared_settings(settings).items()),
              '', '== Right now ==', *(f'{name}: {value}' for name, value in state.items()),
              '', '== The last casts of this session ==', *([_summary(cast) for cast in casts] or ['No cast has been recorded.']),
-             '', '== What it has been doing ==',
+             '', '== Activity ==',
              *(f'{time.strftime("%H:%M:%S", time.localtime(entry["time"]))} {entry["message"]}' for entry in log)]
     return redact('\n'.join(lines) + '\n')
 

@@ -1,67 +1,117 @@
 # WoW Fish YOLO
 
 A fishing helper for World of Warcraft. It watches your bobber for a bite and clicks it for you.
-You run it from one simple page in your browser, on Windows or Mac.
+You run it from one page in your browser, on Windows or Mac. Everything stays on your own computer.
 
 > Using a bot is against Blizzard's rules and can get an account closed. Use it at your own risk.
 
 ![The page](docs/control-page.png)
 
-## Start in three steps
+## Install
 
 1. **Get Python 3.13** (it is free) from [python.org](https://www.python.org/downloads/). Choose version
    **3.13**, not the very newest one, which is too new for this. On Windows, tick **Add python.exe to PATH**
    in the installer.
-2. **Get this folder.** Press the green **Code** button on this page, choose **Download ZIP**, and unzip it.
+2. **Get this folder** and unzip it somewhere you can find it again.
 3. **Double-click the starter** inside the folder:
    - Windows: `Start on Windows.bat`
    - Mac: `Start on Mac.command`
 
-The first time, it sets itself up. That takes a few minutes. Then the page opens in your browser.
-Leave the small text window open while you fish. Double-clicking the starter again just brings the page back.
+The first time, it sets itself up. That takes a few minutes and needs the internet once. Then the page opens
+in your browser. Leave the small text window open while you fish. Double-clicking the starter again brings
+the same page back instead of starting a second copy.
 
-If your computer will not open the starter, see [Help](docs/help.md). If it runs but does not do what it should,
-press **Save a report** at the bottom of the page: that one file shows what it saw.
+More on installing, updating and going back to the set-up that worked: [Installing](docs/install.md).
 
-## On the page
+## First use
 
-The page walks you through three steps. Each one is a single button:
+The **Set-up** card on the page walks you through three steps. Each one is a single button:
 
 1. **Pick your fishing key.** Press the key you cast with in the game.
 2. **Check your game.** Get the game ready the way the page shows, then press **Check my game**. It shows you
    what it sees, and you say whether that looks right.
-3. **Try one cast.** Press **Do one test cast**. It casts once, clicks the bobber, and shows you what it clicked.
+3. **Try one cast.** Press **Do one test cast**. It casts exactly once. If a bite is spotted it clicks the
+   bobber and shows you what it clicked. If the cast is interrupted, or no bite is seen, it says so and does
+   not try again by itself.
 
-Then press **Start fishing**.
+Then press **Start**.
 
-You do not have to switch windows yourself: after a check or a test cast, the page comes back to the front on
-its own. Using a lure? Switch it on under **More options**. Would you rather it only watched at first?
-**Practice first** never presses or clicks.
+## The bar at the top
 
-## The controls
+The bar stays in view however far you scroll. Its buttons are always there; the ones that do nothing right
+now are greyed out.
 
-| To do this | Do this |
+| Button or key | What it does |
 |---|---|
-| Pause | Press `F8` in the game, or just move the mouse |
-| Stop | Press `F9` in the game |
-| Pause or stop from the page | Use the **Pause** and **Stop** buttons |
-| Close it | Press **Quit** on the page |
+| **Start** | Fishes: casts, watches for a bite, clicks the bobber, casts again |
+| **Practice** | Only watches. You cast yourself, and it shows where it would have clicked. It presses and clicks nothing |
+| **Pause** / `F8` in the game | Lets go until you resume. Moving the mouse clearly does the same |
+| **Stop** / `F9` in the game | Stops for good. Nothing is pressed or clicked after a stop |
+| **Quit** | Closes the app |
 
-It only presses keys while the game is the window in front. Switch to something else and it waits for you.
+`F9` works from the moment you press **Start**, including while it is still loading. The bar shows the stop key
+and whether it is being listened for. It only presses keys and clicks while the game is the window in front.
+
+## What the numbers mean
+
+| On the page | Meaning |
+|---|---|
+| **Casts** | Times it pressed your fishing key |
+| **Clicks on the bobber** | Times it saw a bite and right-clicked the bobber |
+| **No bite seen** | Casts that ended without a bite being spotted |
+| **Interrupted** | Casts cut short: you paused, moved the mouse, or the game stopped being the window in front |
+
+**A click is not a catch.** The app cannot see your bags, so it never says how many fish you caught.
+Under **What it clicked**, each click says how the bite was spotted: by its look, with the score the vision
+model gave it, or by movement, as "so many times what a bite takes". Neither is a chance of being right.
+
+**Practice** always goes by the look of a bite, whatever you chose under Detection, because spotting by
+movement needs the app's own cast to find the bobber.
+
+## Settings
+
+Everything else is under **Settings**, in six sections that open when you click them: General, Detection,
+Performance, Session limits, Diagnostics and AI assistant.
+
+- Changes are collected first. Nothing changes until you press **Save changes**; **Discard** drops them.
+  The bar at the bottom lists what is not saved yet.
+- A value that is out of range is marked where you typed it, and nothing is saved until it is put right.
+- While a session runs, saved changes apply from the next start. The page says so.
+- **Profiles** keep whole sets of settings under a name. **Export** and **Import** copy them to and from a
+  file. **Restore defaults** and **Undo the last save** do what they say.
+- **A time limit counts from the moment you press Start**, through loading, waiting and pauses. Paused time
+  counts. When the time is up, nothing more is pressed or clicked.
+
+## Your privacy
+
+- **A report is text only** unless you tick **Also include pictures of my game** in the report window. The
+  window shows the text before anything is saved, and the text leaves out your user name, computer name
+  and home folder.
+- Pictures of the game are only kept while the game is checked to be the window in front, before and after
+  each picture is taken. If that cannot be checked, no picture is kept.
+- Each report covers one session. **Erase diagnostic history** removes the kept pictures and activity lines.
+- **The assistant is optional and off** until you switch it on. It never gets a picture. If you point it at
+  another computer, nothing is sent there until you allow it, and **See what is shared** shows the exact
+  text first. It can only suggest settings; it cannot change the stop key, the pause key, the mouse
+  safeguard or its own permissions, and it cannot switch a limit off.
 
 ## If it stops by itself
 
-It stops when things no longer look like fishing: nothing bites, the screen goes black, or it keeps clicking
-the same spot. The page says why. Then:
+It stops when things no longer look like fishing: no bite is seen for several casts, the screen goes black, or
+it keeps clicking the same spot. The page says why. Then:
 
 1. Look at the game. If a window popped up, close it with `Esc`.
 2. If it clicked anything, open **What it clicked** on the page to see what it took for a bite.
-3. Press **Practice first** before you fish again.
+3. Press **Practice** before you fish again.
 
 ## More
 
+- [Installing](docs/install.md): set-up, updating, backing up, starting over
 - [Help](docs/help.md): when something is not working, Mac permissions, the optional assistant
 - [How it keeps you safe](docs/safeguards.md): what it checks before it clicks, and what it cannot do
-- [Details](docs/details.md): how it works, what has been tested, and what changed from the original
+- [Measuring how well it spots bites](docs/evaluation.md): with recordings and screenshots, away from the game
+- [Measuring its speed](docs/performance.md): what one look costs on your computer
+- [Details](docs/details.md): how it works, what has been tested, and what has not
+- [What changed](CHANGELOG.md)
 
 This is a fork of [Hester60/WoW_fish_YOLO](https://github.com/Hester60/WoW_fish_YOLO).

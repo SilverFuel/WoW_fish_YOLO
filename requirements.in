@@ -1,0 +1,24 @@
+# What WoW Fish YOLO needs directly, each at one exact version.
+#
+# These are the versions the last full test run used on Windows, on a Mac with an Apple chip and
+# on an Intel Mac (23 November 2026). requirements.txt is made from this file and also pins
+# everything these parts need in turn. To change a version: edit it here, then run
+#
+#     python tools/lock_requirements.py
+#
+# and run the tests and tools/check_launcher.py before anything is released.
+
+# The vision model runs on ONNX Runtime; no torch is needed. The last build for Intel Macs is 1.23.2.
+onnxruntime==1.32.0; sys_platform != "darwin" or platform_machine != "x86_64"
+onnxruntime==1.23.2; sys_platform == "darwin" and platform_machine == "x86_64"
+# numpy 2.5 needs Python 3.12 or newer.
+numpy==2.5.5; python_version >= "3.12"
+numpy==2.4.6; python_version < "3.12"
+opencv-python-headless==5.1.0.95
+mss==10.2.0
+PyAutoGUI==0.9.54
+psutil==7.2.2; sys_platform == "win32"
+pywin32==312; sys_platform == "win32"
+pyobjc-framework-Quartz==13.0; sys_platform == "darwin"
+pyobjc-framework-Cocoa==13.0; sys_platform == "darwin"
+pyobjc-framework-ApplicationServices==13.0; sys_platform == "darwin"

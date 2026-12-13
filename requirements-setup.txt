@@ -1,0 +1,7 @@
+# The tools that do the setting up, pinned as well: pip itself, and the tools that build the few
+# parts that only come as source (PyAutoGUI and its helpers). These are the versions that were
+# current for the last full test run (23 November 2026).
+pip==26.3
+setuptools==84.2.1
+wheel==0.48.0
+packaging==26.3

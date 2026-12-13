@@ -306,7 +306,7 @@ def test_cut_off_just_before_the_checked_new_one_was_put_in_place(root, pretend)
 
     code, said = set_up(root)
 
-    assert code == 0 and 'Finishing the update that was ready' in said
+    assert code == 0 and 'Finishing the set-up that was ready' in said
     assert pretend.built == 2  # the one that was waiting, not another
     assert build_number(root) == 2 and build_number(root, '.venv-previous') == 1
 
@@ -331,9 +331,28 @@ def test_a_new_one_that_cannot_be_switched_in_leaves_the_old_one_in_place(root, 
     monkeypatch.setattr(install, 'move', really_move)
     code, said = set_up(root)
 
-    assert code == 0 and 'Finishing the update that was ready' in said
+    assert code == 0 and 'Finishing the set-up that was ready' in said
     assert pretend.built == 2
     assert build_number(root) == 2 and build_number(root, '.venv-previous') == 1
+
+
+def test_a_first_set_up_that_cannot_be_moved_into_place_is_finished_at_the_next_start(root, pretend, monkeypatch):
+    really_move = install.move
+
+    def held(source, target):
+        raise PermissionError(13, 'Access is denied')
+
+    monkeypatch.setattr(install, 'move', held)
+    code, said = set_up(root)
+
+    assert code == 1 and 'could not be moved into place' in said and 'Access is denied' in said
+    assert folders(root) == ['.venv-new']
+
+    monkeypatch.setattr(install, 'move', really_move)
+    code, said = set_up(root)
+
+    assert code == 0 and 'Finishing the set-up that was ready' in said
+    assert pretend.built == 1 and folders(root) == ['.venv']
 
 
 def test_two_starters_do_not_set_up_in_the_same_folder_at_once(root, pretend, monkeypatch):
@@ -414,7 +433,8 @@ def test_a_tested_python_gets_no_such_hint(root, pretend, monkeypatch):
 
 
 @pytest.mark.parametrize('macos, problem', [
-    ('13.6.9', True), ('14.7', True), ('15.0', False), ('15.6.1', False), ('26.1', False), ('', False), ('odd', False),
+    ('10.15.7', True), ('13.6.9', True), ('14.7', True), ('15.0', False), ('15.6.1', False), ('26.1', False),
+    ('', False), ('odd', False), ('10.16', False),
 ])
 def test_a_mac_too_old_for_the_pinned_parts_is_told_so(monkeypatch, macos, problem):
     monkeypatch.setattr(install, 'macos_version', lambda: macos)
@@ -450,7 +470,8 @@ def test_files_missing_from_the_app_folder_are_named(root, pretend):
 @pytest.mark.parametrize('pip_printed, expected', [
     ("WARNING: Retrying (Retry(total=4, connect=None)) after connection broken by 'NewConnectionError'", 'internet connection'),
     ('ERROR: Could not install packages due to an OSError: HTTPSConnectionPool: Read timed out.', 'internet connection'),
-    ("Could not fetch URL https://pypi.org/simple/pip/: There was a problem confirming the ssl certificate: SSLError", 'internet connection'),
+    ('Could not fetch URL https://pypi.org/simple/pip/: There was a problem confirming the ssl certificate: SSLError',
+     'internet connection'),
     ('ERROR: Could not install packages due to an OSError: [Errno 28] No space left on device', 'not enough room on the disk'),
     ("ERROR: Could not install packages due to an OSError: [Errno 13] Permission denied: 'x'", 'not allowed to write'),
     ("ERROR: Could not install packages due to an OSError: [WinError 5] Access is denied: 'x'", 'not allowed to write'),

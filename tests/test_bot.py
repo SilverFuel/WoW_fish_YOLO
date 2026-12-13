@@ -137,7 +137,8 @@ def test_the_pretend_game_is_one_copy_for_each_port(profile):
         assert instance.is_running(profile, instance.demo_name(8950))
         assert not instance.is_running(profile, instance.REAL)  # the real game may still be started
 
-        other_port, code = bot.claim_the_only_copy(bot.parse_arguments(['--demo', '--port', '8951']), 8951, profile / 'settings.json')
+        next_door = bot.parse_arguments(['--demo', '--port', '8951'])
+        other_port, code = bot.claim_the_only_copy(next_door, 8951, profile / 'settings.json')
         assert other_port is not None and code is None
         other_port.release()
     finally:

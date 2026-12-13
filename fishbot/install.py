@@ -37,7 +37,8 @@ STAMP = 'requirements.installed'  # a copy of the list an environment was built 
 STARTED = 'started-ok'            # written by the app itself once it is up and running from an environment
 LOG = 'setup-log.txt'
 SETTING_UP = '.venv-setup'        # the name of the lock that keeps two starters from setting up at the same time
-MOVE_ATTEMPTS = 6
+MOVE_ATTEMPTS = 10
+MOVE_PAUSE_SEC = 0.5
 WAIT_FOR_OTHER_SET_UP_SEC = 1.0
 GET_PYTHON = 'Get Python 3.13 from https://www.python.org/downloads/'
 MORE_HELP = 'More help: docs/install.md'
@@ -95,6 +96,8 @@ def system_problem():
         major = int(version.split('.')[0])
     except ValueError:
         return ''  # if the Mac will not say, let the download decide
+    if version.startswith('10.16'):
+        return ''  # what a Python built for old Macs calls every newer macOS: it cannot tell, so neither can this
     if major < OLDEST_MACOS:
         return (f'On a Mac it needs macOS {OLDEST_MACOS} or newer, and this Mac has macOS {version}: '
                 'the parts it uses are no longer made for older ones.')
@@ -166,7 +169,7 @@ def move(source, target):
         except PermissionError:
             if attempt == MOVE_ATTEMPTS - 1:
                 raise
-            time.sleep(0.2 * (attempt + 1))
+            time.sleep(MOVE_PAUSE_SEC)
 
 
 # ----- building a new environment -----
@@ -382,7 +385,7 @@ def set_up(root, say):
 
     waiting = ready(root / NEW, root)  # one that was built and checked earlier only has to be put in place
     if waiting:
-        say('Finishing the update that was ready...')
+        say('Finishing the set-up that was ready...')
     elif current.exists():
         say('Updating what WoW Fish YOLO needs. This takes a few minutes. The set-up you have is kept until the new one works.')
     else:
@@ -395,12 +398,16 @@ def set_up(root, say):
             if problem:
                 raise SetupFailed(problem)
             build(root, log, say)
+        had_one = current.exists()
         try:
             swap(root)
         except OSError as error:
             log.append(f'{type(error).__name__}: {error}')
-            raise SetupFailed('The new set-up is ready, but the old one is still in use, so it could not be switched over. '
-                              'Close every WoW Fish YOLO window, then double-click the starter again.') from None
+            if had_one:
+                raise SetupFailed('The new set-up is ready, but the old one is still in use, so it could not be switched over. '
+                                  'Close every WoW Fish YOLO window, then double-click the starter again.') from None
+            raise SetupFailed(f'The new set-up is ready, but it could not be moved into place ({error.strerror or error}). '
+                              'Double-click the starter again.') from None
     except SetupFailed as error:
         say('')
         say(f'Setting up did not finish. {error}')

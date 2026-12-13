@@ -180,7 +180,8 @@ def _pictures_and_model(findings):
         findings.append(Finding(PROBLEM, f'onnxruntime does not load ({type(error).__name__}: {error}).'))
         return
     if 'CPUExecutionProvider' not in offered:
-        findings.append(Finding(PROBLEM, f'onnxruntime cannot run on the processor here (it offers: {", ".join(offered) or "nothing"}).'))
+        findings.append(Finding(PROBLEM, 'onnxruntime cannot run on the processor here '
+                                         f'(it offers: {", ".join(offered) or "nothing"}).'))
         return
 
     try:
@@ -208,7 +209,8 @@ def _pictures_and_model(findings):
 
 def _this_system(findings, system):
     if system not in ('win32', 'darwin'):
-        findings.append(Finding(NOTE, 'It runs on Windows and macOS. On this system only the pretend game works: python bot.py --demo'))
+        findings.append(Finding(NOTE, 'It runs on Windows and macOS. On this system only the pretend game works: '
+                                      'python bot.py --demo'))
         return
     try:
         from fishbot import platforms

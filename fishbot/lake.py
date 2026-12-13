@@ -40,7 +40,11 @@ class Lake:
         """``recolour`` changes the scene's colours before the bobber is put on it (other water, other
         light on the land): a function from a BGR picture to a BGR picture. The bobber keeps its own colours."""
         self.random = np.random.default_rng(seed)
-        picture = cv2.imread(str(PICTURE))
+        try:
+            # Read this way, and not with cv2.imread, so that a folder name with non-English letters works on Windows.
+            picture = cv2.imdecode(np.fromfile(str(PICTURE), dtype=np.uint8), cv2.IMREAD_COLOR)
+        except OSError:
+            picture = None
         if picture is None:
             raise FileNotFoundError(f'The simulated lake is made from {PICTURE}, which is missing or cannot be read.')
         left, top, right, bottom = BOBBER_BOX

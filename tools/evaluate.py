@@ -61,6 +61,8 @@ def parse_arguments(argv=None):
     command.add_argument('--crop', metavar='LEFT,TOP,WIDTH,HEIGHT', help='the game window inside the video, if it is not all of it')
     command.add_argument('--bite-window', type=float, default=evaluation.BITE_WINDOW_SEC,
                          help='how long after a bite began spotting it still counts, in seconds')
+    command.add_argument('--name', help='what to call this recording in the results (default: its file name); give two '
+                                        'recordings the same name to line them up with "compare"')
 
     command = commands.add_parser('images', help='labelled screenshots, for the model that spots a bite by its look')
     common(command, methods=None)
@@ -99,6 +101,16 @@ def chosen_methods(text):
     if wrong or not methods:
         raise EvaluationError(f'--methods takes movement, look and both, separated by commas; not "{text}".')
     return methods
+
+
+def check(args):
+    """Numbers that make no sense are said so, before anything is run."""
+    limits = {'seeds': (1, 1000), 'casts': (1, 1000), 'count': (1, 100000), 'threads': (1, 64),
+              'looks_per_second': (0.5, 60), 'bite_window': (0.1, 30), 'confidence': (0.01, 0.99)}
+    for name, (least, most) in limits.items():
+        value = getattr(args, name, None)
+        if value is not None and not least <= value <= most:
+            raise EvaluationError(f'--{name.replace("_", "-")} has to be between {least} and {most}, not {value}.')
 
 
 def detector_for(methods, threads):
@@ -209,8 +221,8 @@ def run_video(args):
     for method in methods:
         print(f'  looking by {method}...', file=sys.stderr, flush=True)
         rows.append(evaluation.evaluate_recording(
-            frames, truths, method, frames.path.name, detector, args.looks_per_second, args.confidence, args.scan_area,
-            args.bite_window, length=frames.length))
+            frames, truths, method, args.name or frames.path.name, detector, args.looks_per_second, args.confidence,
+            args.scan_area, args.bite_window, length=frames.length))
     print(cast_table(rows))
     for row in rows:
         print(f'\nCast by cast, by {row["method"]}:')
@@ -269,7 +281,8 @@ def run_images(args):
     print(table(['score', 'pictures', 'mean score', 'share that was a splash'],
                 [[f'{step["from"] * 100:.0f}-{step["to"] * 100:.0f}%', step['pictures'], f'{step["mean_score"] * 100:.1f}%',
                   f'{step["share_right"] * 100:.0f}%'] for step in calibration['steps']]))
-    print(f'On average the score is off by {calibration["gap"] * 100:.0f} points (0 would mean a score of 80% is right 80% of the time).')
+    print(f'On average the score is off by {calibration["gap"] * 100:.0f} points '
+          '(0 would mean a score of 80% is right 80% of the time).')
     if not calibration['enough_to_mean_something']:
         note = (f'Only {calibration["right"]} of these pictures have a splash that the model\'s surest box is on. That is too few '
                 f'to say anything about the score: with fewer than {evaluation.MIN_POSITIVES_FOR_CALIBRATION}, the table above '
@@ -353,29 +366,39 @@ def run_compare(args):
             return '-'
         return f'{form(old)} -> {form(new)}'
 
-    lines = []
+    lines, unchanged = [], 0
     for pair in result['pairs']:
         old, new = pair['before'], pair['after']
         if 'tp' not in old or 'tp' not in new:
             continue
         old_late, new_late = (old.get('latency_sec') or {}).get('median'), (new.get('latency_sec') or {}).get('median')
-        lines.append([pair['name'], pair['method'], change(old.get('casts', old.get('pictures')), new.get('casts', new.get('pictures')), str),
+        counted = [row.get('casts', row.get('pictures')) for row in (old, new)]     # casts, or pictures for screenshots
+        same = (old['tp'], old['fp'], old['fn']) == (new['tp'], new['fp'], new['fn'])
+        # "Exactly the same" also wants every cast to end the same way and every bite spotted just as late.
+        exact = same and all(old.get(part) == new.get(part) for part in ('outcomes', 'latencies', 'bobber_found'))
+        unchanged += exact
+        lines.append([pair['name'], pair['method'], change(*counted, str),
                       change(old['fp'], new['fp'], str), change(old['fn'], new['fn'], str),
                       change(old['precision'], new['precision'], percent), change(old['recall'], new['recall'], percent),
                       change(old_late, new_late, lambda value: '-' if value is None else f'{value:.2f}'),
-                      ', '.join(pair['beyond_chance']) or ('same' if (old['tp'], old['fp'], old['fn']) == (new['tp'], new['fp'], new['fn'])
-                                                           else 'within chance')])
+                      ', '.join(pair['beyond_chance'])
+                      or ('same' if exact else 'same counts, not as late' if same else 'within chance')])
     print(table(['what', 'by', 'casts', 'false', 'missed', 'precision', 'recall', 'late: median s', 'more than chance?'], lines))
     for title, names in (('Only in the first file', result['only_before']), ('Only in the second file', result['only_after'])):
         if names:
             print(f'\n{title}: ' + '; '.join(f'{name} ({method})' for name, method in names))
-    print('\n"within chance" means the two ranges overlap: with this few casts, the difference could be luck.')
+    print(f'\n{unchanged} of {len(lines)} rows are exactly the same: the same hits, false alarms and misses, '
+          'and every bite spotted just as late.')
+    if unchanged == len(lines) and lines and not result['only_before'] and not result['only_after']:
+        print('Nothing changed between the two runs.')
+    print('"within chance" means the two ranges overlap: with this few casts, the difference could be luck.')
     return 0
 
 
 def main(argv=None):
     args = parse_arguments(argv)
     try:
+        check(args)
         if args.command == 'scenarios':
             return run_scenarios(args)
         if args.command == 'video':

@@ -23,7 +23,6 @@ from __future__ import annotations
 
 import collections
 import functools
-import io
 import json
 import math
 import platform as host
@@ -31,7 +30,7 @@ import random
 import sys
 import time
 import zipfile
-from dataclasses import asdict, dataclass, field
+from dataclasses import dataclass
 from pathlib import Path
 
 import cv2
@@ -118,6 +117,8 @@ def whole(frame_size):
 def schedule(cast_at, until, looks_per_second):
     """When the fishing loop looks: a few pictures just before the cast, a pause while the bobber
     flies, then steadily until ``until``. Returns (times before the cast, times after it)."""
+    if not looks_per_second > 0:
+        raise EvaluationError('The looks per second have to be more than none.')
     before = [cast_at - (PICTURES_BEFORE_CAST - number) * BEFORE_CAST_GAP_SEC for number in range(PICTURES_BEFORE_CAST)]
     looks, number = [], 0
     while cast_at + SETTLE_AFTER_CAST_SEC + number / looks_per_second <= until:
@@ -151,7 +152,11 @@ def watch_cast(vision, clock, region, truth, before_times, look_times):
         movement = sighting.movement
         if movement is not None:
             if movement.bobber is not None and seen.found_at is None:
-                seen.found_at, seen.bobber = since_cast, movement.bobber
+                # The watcher speaks of the part of the picture it was shown: the middle, if not all of it is scanned.
+                height, width = sighting.frame.shape[:2]
+                seen.found_at = since_cast
+                seen.bobber = (movement.bobber[0] + (region['width'] - width) // 2,
+                               movement.bobber[1] + (region['height'] - height) // 2)
             # As with the figure the app shows, a look counts once the next one finds the bobber still
             # there. The jolt of a bobber being pulled in is not the movement of a floating one.
             if movement.phase == 'watching' and movement.still_out:
@@ -206,7 +211,7 @@ def cast_record(seen, truth, frame_height, bite_window=BITE_WINDOW_SEC, place_to
         'bobber_off_by': (round(place_error(seen.bobber, truth.bobber, frame_height), 4)
                           if found and truth.bobber is not None else None),
         # Whether what it took for the bobber is the bobber. None: it found nothing, or nobody said where it was.
-        'bobber_right': (place_error(seen.bobber, truth.bobber, frame_height) <= place_tolerance
+        'bobber_right': (bool(place_error(seen.bobber, truth.bobber, frame_height) <= place_tolerance)
                          if found and truth.bobber is not None else None),
         'calm_strength': round(seen.calm_strength, 3),
         'spotted_strength': round(seen.spotted_strength, 3),
@@ -723,7 +728,8 @@ def read_cast_labels(path, length=None, offset=(0, 0)):
         place = f'Cast {position} in {Path(path).name}'
         if not isinstance(cast, dict):
             raise EvaluationError(f'{place} must be written as {{"cast_at": ..., "bite_at": ...}}.')
-        cast_at, bite_at, until = number(cast, 'cast_at', place, needed=True), number(cast, 'bite_at', place), number(cast, 'until', place)
+        cast_at = number(cast, 'cast_at', place, needed=True)
+        bite_at, until = number(cast, 'bite_at', place), number(cast, 'until', place)
         if bite_at is not None and bite_at <= cast_at:
             raise EvaluationError(f'{place}: the bite ({bite_at} s) has to come after the cast ({cast_at} s).')
         if truths and cast_at <= truths[-1].cast_at:
@@ -838,6 +844,10 @@ def evaluate_report(casts, method, detector=None, confidence=Settings().confiden
     """Look at a report's casts again. ``bites`` says what really happened where the person knows:
     {cast name or number: seconds after the cast the fish bit, or None for no fish}."""
     bites = {_cast_number(name): value for name, value in (bites or {}).items()}
+    held = sorted(_cast_number(cast.name) for cast in casts)
+    for number in bites:
+        if number not in held:
+            raise EvaluationError(f'The report has no cast {number}. It holds: {", ".join(str(cast) for cast in held)}.')
     lines, records = [], []
     for cast in casts:
         clock = SceneClock()
@@ -957,6 +967,15 @@ def find_labelled(folder, labels_file=None, no_bites=False):
     return items, ([f'{without} picture(s) have no label file and were taken to show no bite.'] if without else [])
 
 
+def read_picture(path):
+    """A picture file as BGR pixels, or None if it cannot be read. Unlike OpenCV's own reader, this
+    also opens files whose folder has accents or other non-English letters in its name on Windows."""
+    try:
+        return cv2.imdecode(np.fromfile(str(path), dtype=np.uint8), cv2.IMREAD_COLOR)
+    except (OSError, cv2.error):
+        return None
+
+
 class _PictureScreen:
     """Stands in for the screen with one still picture at a time."""
 
@@ -1043,7 +1062,7 @@ def evaluate_images(items, detector, thresholds=DEFAULT_THRESHOLDS, scan_area='f
     scores, right, details, unreadable = [], [], [], []
 
     for item in items:
-        picture = cv2.imread(str(item.path))
+        picture = read_picture(item.path)
         if picture is None:
             unreadable.append(str(item.path))
             continue
@@ -1129,7 +1148,7 @@ def make_synthetic_set(folder, count=40, seed=1):
             else:
                 lake.cast(number * 100.0, spot=lake.random_spot(), bite_after=None)
                 picture = lake.frame(number * 100.0 + 3.0)
-            cv2.imwrite(str(folder / 'images' / f'{name}.png'), picture)
+            (folder / 'images' / f'{name}.png').write_bytes(cv2.imencode('.png', picture)[1].tobytes())
             (folder / 'labels' / f'{name}.txt').write_text(
                 ''.join(f'0 {x:.6f} {y:.6f} {w:.6f} {h:.6f}\n' for x, y, w, h in boxes), encoding='utf-8')
     finally:

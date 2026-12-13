@@ -10,7 +10,6 @@ import re
 import subprocess
 import sys
 import zipfile
-from types import SimpleNamespace
 
 import cv2
 import numpy as np
@@ -199,7 +198,9 @@ class ScriptedVision:
     def find_splash(self, region):
         self.calls.append('look')
         position, score, movement, by, note = next(self._script)
-        self.last = vision.Sighting(None, Detection(score, 0, 0, 10, 10), position is not None, note=note, movement=movement, by=by)
+        # It was shown the middle 80 x 60 of a 100 x 100 window, as when only part of the game is scanned.
+        self.last = vision.Sighting(np.zeros((60, 80, 3), dtype=np.uint8), Detection(score, 0, 0, 10, 10), position is not None,
+                                    note=note, movement=movement, by=by)
         return position
 
     @property
@@ -224,7 +225,8 @@ def test_a_cast_is_shown_the_way_the_fishing_loop_does_it_and_stops_at_the_first
     assert seen_by.calls == ['before'] * 3 + ['cast'] + ['look'] * 5       # nothing after the sighting
     assert seen.spotted_at == pytest.approx(1.8) and seen.position == (52, 61) and seen.by == 'movement'
     assert seen.ended == 'spotted' and seen.looks == 5
-    assert seen.found_at == pytest.approx(1.2) and seen.bobber == (50.0, 60.0)
+    assert seen.found_at == pytest.approx(1.2)
+    assert seen.bobber == (60.0, 80.0)       # (50, 60) in the part it was shown is (60, 80) in the window
     assert seen.best_score == pytest.approx(0.61) and seen.held_back == ('the wrong size',)
     assert seen.calm_strength == pytest.approx(0.4) and seen.spotted_strength == pytest.approx(1.9)
     assert clock.now == pytest.approx(11.8)
@@ -376,17 +378,21 @@ def test_the_pretend_game_repeats_without_disturbing_other_dice():
 # ----- a recorded video -----
 
 def numbered_video(path, frames=50, frames_per_second=10, size=(64, 48)):
-    """A video whose every frame says which one it is: its brightness is four times its number."""
+    """A video whose every frame says which one it is: its number in binary, as six black or white stripes."""
     writer = cv2.VideoWriter(str(path), cv2.VideoWriter_fourcc(*'MJPG'), frames_per_second, size)
     assert writer.isOpened()
     for number in range(frames):
-        writer.write(np.full((size[1], size[0], 3), number * 4, dtype=np.uint8))
+        frame = np.zeros((size[1], size[0], 3), dtype=np.uint8)
+        for bit in range(6):
+            if number >> bit & 1:
+                frame[:, 2 + bit * 10:10 + bit * 10] = 255
+        writer.write(frame)
     writer.release()
     return path
 
 
 def number_of(frame):
-    return round(float(frame.mean()) / 4)
+    return sum(1 << bit for bit in range(6) if frame[:, 4 + bit * 10:8 + bit * 10].mean() > 127)
 
 
 def test_a_video_gives_the_frame_that_was_showing_at_a_time(tmp_path):
@@ -586,7 +592,8 @@ def pretend_report(path, with_pictures=True, bite_after=4.0):
         archive.writestr('casts/cast-0007/looks.json', json.dumps(entries))
         if with_pictures:
             for number, (entry, picture) in enumerate(zip(entries, pictures)):
-                archive.writestr(f'casts/cast-0007/{number:03d}-at-{entry["seconds"]:05.2f}s-{round(entry["score"] * 100):02d}pct.jpg', picture)
+                name = f'{number:03d}-at-{entry["seconds"]:05.2f}s-{round(entry["score"] * 100):02d}pct.jpg'
+                archive.writestr(f'casts/cast-0007/{name}', picture)
     return bite_after
 
 
@@ -616,6 +623,8 @@ def test_a_report_is_looked_at_again_and_counted_where_the_truth_is_given(tmp_pa
 
     with pytest.raises(EvaluationError, match='not a cast number'):
         evaluation.evaluate_report(casts, 'movement', bites={'the last one': 3.0})
+    with pytest.raises(EvaluationError, match='The report has no cast 3. It holds: 7.'):
+        evaluation.evaluate_report(casts, 'movement', bites={'3': 3.0})
 
 
 def test_a_report_without_pictures_says_so(tmp_path):
@@ -668,7 +677,7 @@ def test_a_mistake_in_a_yolo_label_names_the_file_and_line(tmp_path, line, messa
 
 def picture_file(path, value=90):
     path.parent.mkdir(parents=True, exist_ok=True)
-    cv2.imwrite(str(path), np.full((36, 64, 3), value, dtype=np.uint8))
+    path.write_bytes(cv2.imencode(path.suffix, np.full((36, 64, 3), value, dtype=np.uint8))[1].tobytes())
     return path
 
 
@@ -791,7 +800,7 @@ def test_a_labelled_set_is_counted_at_every_threshold(tmp_path, splash_detector)
 
 def test_a_click_beside_the_labelled_splash_is_a_false_alarm_and_a_miss(tmp_path, splash_detector):
     splash = tmp_path / 'splash.png'
-    cv2.imwrite(str(splash), cv2.imread(str(demo.ASSETS / 'demo_splash.png')))
+    splash.write_bytes((demo.ASSETS / 'demo_splash.png').read_bytes())
     elsewhere = evaluation.Labelled(splash, ((20.0, 20.0, 80.0, 80.0),))       # the label is nowhere near the splash
     unlabelled = evaluation.Labelled(splash)
 
@@ -882,7 +891,19 @@ def test_a_run_prints_a_table_says_it_is_simulated_and_keeps_the_numbers(tool, c
     assert len(data['rows'][0]['cast_details']) == 1
 
     assert tool.main(['compare', str(results), str(results)]) == 0
-    assert 'same' in capsys.readouterr().out
+    said = capsys.readouterr().out
+    rows = len(data['rows'])
+    assert f'{rows} of {rows} rows are exactly the same' in said and 'Nothing changed between the two runs.' in said
+
+    # The same counts but a bite spotted later is not "nothing changed": a check that a change alters
+    # nothing has to notice it.
+    later = dict(data, rows=[dict(data['rows'][0], latencies=[value + 0.2 for value in data['rows'][0]['latencies']])])
+    slower = tmp_path / 'slower.json'
+    slower.write_text(json.dumps(later), encoding='utf-8')
+    assert tool.main(['compare', str(results), str(slower)]) == 0
+    said = capsys.readouterr().out
+    assert '0 of 1 rows are exactly the same' in said and 'same counts, not as late' in said
+    assert 'Nothing changed' not in said
 
 
 @pytest.mark.parametrize('arguments, message', [
@@ -895,6 +916,11 @@ def test_a_run_prints_a_table_says_it_is_simulated_and_keeps_the_numbers(tool, c
     (['report', 'nowhere.zip', '--bite', '3'], '--bite takes CAST=SECONDS'),
     (['compare', 'nowhere.json', 'nowhere.json'], 'could not be read'),
     (['synthetic-video', 'tryout.mp4'], 'ends in .avi'),
+    (['scenarios', '--seeds', '0'], '--seeds has to be between 1 and 1000, not 0'),
+    (['scenarios', '--confidence', '80'], '--confidence has to be between 0.01 and 0.99'),
+    (['video', 'nowhere.mp4', '--labels', 'nowhere.json', '--looks-per-second', '0'], '--looks-per-second has to be between'),
+    (['video', 'nowhere.mp4', '--labels', 'nowhere.json', '--bite-window', '-1'], '--bite-window has to be between'),
+    (['synthetic-set', 'tryout', '--count', '0'], '--count has to be between'),
 ])
 def test_a_mistake_on_the_command_line_is_said_in_words_not_as_a_crash(tool, capsys, arguments, message):
     assert tool.main(arguments) == 2
@@ -906,13 +932,14 @@ def test_a_video_is_measured_from_the_command_line(tool, capsys, tmp_path):
                                     casts=((1.0, 5.2),), length=8.5)
     results = tmp_path / 'video.json'
     assert tool.main(['video', str(tmp_path / 'lake.avi'), '--labels', str(tmp_path / 'lake.json'), '--methods', 'movement',
-                      '--crop', '0,0,640,360', '--json', str(results)]) == 0
+                      '--crop', '0,0,640,360', '--name', 'my lake, HDR off', '--json', str(results)]) == 0
     printed = capsys.readouterr().out
 
     assert 'lake.avi: 640 x 360, 8.5 s at 10.0 frames a second. 1 casts written down, 1 with a bite.' in printed
     assert 'Cast by cast, by movement:' in printed and 'hit' in printed
     data = evaluation.read_results(results)
     assert data['command'] == 'video' and data['rows'][0]['tp'] == 1 and data['settings']['crop'] == [0, 0, 640, 360]
+    assert data['rows'][0]['name'] == 'my lake, HDR off' and data['settings']['video'] == 'lake.avi'
 
     assert tool.main(['video', str(tmp_path / 'lake.avi'), '--labels', str(tmp_path / 'lake.json'), '--crop', '1,2,3']) == 2
     assert '--crop takes four whole numbers' in capsys.readouterr().err
@@ -960,6 +987,16 @@ def test_the_lake_moved_and_the_old_name_still_works():
     from tests import lake as old_place
     assert old_place.Lake is lake.Lake and old_place.BOBBER_BOX == lake.BOBBER_BOX
     assert lake.PICTURE == ROOT / 'example.png' and lake.PICTURE.is_file()
+
+
+def test_a_picture_in_a_folder_with_other_letters_in_its_name_is_read(tmp_path):
+    folder = tmp_path / 'Angeln für Jürgen 釣り'
+    path = picture_file(folder / 'calm.png', value=90)
+    assert path.is_file() and evaluation.read_picture(path).shape == (36, 64, 3)
+    assert evaluation.read_picture(folder / 'nothing.png') is None
+
+    items, _ = evaluation.find_labelled(folder, no_bites=True)
+    assert len(items) == 1
 
 
 def test_the_water_can_be_recoloured_and_the_bobber_keeps_its_colours():

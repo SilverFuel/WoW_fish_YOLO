@@ -122,7 +122,7 @@ def test_review_keeps_valid_new_values_and_explains_the_rest():
 
     assert changes == {'cast_seconds': 30, 'scan_area': 'center50'}
     assert set(rejected) == {'confidence', 'assistant_url', 'assistant_enabled', 'made_up'}
-    assert rejected['assistant_url'] == 'the assistant may not change this'
+    assert rejected['assistant_url'] == 'the assistant may not change this; change it yourself in the settings'
 
 
 def test_every_suggestable_setting_exists_and_excludes_the_connection():
@@ -132,12 +132,40 @@ def test_every_suggestable_setting_exists_and_excludes_the_connection():
     assert not {name for name in assistant_module.SUGGESTABLE if name.startswith('assistant_')}
 
 
+def test_the_emergency_controls_and_the_permission_are_not_the_assistants_to_change():
+    current = Settings(fishing_key='f')
+
+    changes, rejected = review_changes(current, {
+        'stop_hotkey': 'f1', 'pause_hotkey': 'f2',      # the keys that stop and pause it
+        'pause_on_mouse_move': False,                    # the safeguard that hands the mouse back
+        'assistant_remote_consent': 'far.example:1234',  # permission to send to another computer
+        'assistant_enabled': True, 'assistant_model': 'other', 'assistant_url': 'http://far.example:1234/v1',
+    }, 'windows')
+
+    assert changes == {}
+    assert set(rejected) == {'stop_hotkey', 'pause_hotkey', 'pause_on_mouse_move', 'assistant_remote_consent',
+                             'assistant_enabled', 'assistant_model', 'assistant_url'}
+    assert not {'stop_hotkey', 'pause_hotkey', 'pause_on_mouse_move'} & set(assistant_module.SUGGESTABLE)
+
+
+def test_the_assistant_can_move_a_limit_but_not_switch_it_off():
+    current = Settings(fishing_key='f', stop_after_misses=5, stop_after_minutes=60, stop_after_clicks=0)
+
+    changes, rejected = review_changes(current, {'stop_after_misses': 0, 'stop_after_minutes': 0, 'stop_after_clicks': 0}, 'windows')
+    assert changes == {}
+    assert rejected == {'stop_after_misses': assistant_module.NOT_OFF, 'stop_after_minutes': assistant_module.NOT_OFF}
+
+    changes, rejected = review_changes(current, {'stop_after_misses': 8, 'stop_after_minutes': 30, 'stop_after_clicks': 200}, 'windows')
+    assert changes == {'stop_after_misses': 8, 'stop_after_minutes': 30, 'stop_after_clicks': 200} and rejected == {}
+
+
 # ----- talking to the server -----
 
 def test_test_reports_an_installed_model(helper, model_server):
     result = helper.test()
 
-    assert result == {'ok': True, 'message': 'Connected. qwen3:8b is ready.', 'models': ['llama3.2:3b', 'qwen3:8b']}
+    assert result == {'ok': True, 'message': 'Connected. qwen3:8b is ready.', 'models': ['llama3.2:3b', 'qwen3:8b'],
+                      'this_computer': True}
     assert model_server.requests == [('GET', '/v1/models', None)]
 
 
@@ -322,3 +350,210 @@ def test_chat_is_refused_while_the_assistant_is_off(helper, model_server):
         ask(helper)
 
     assert model_server.requests == []
+
+
+# ----- another computer: nothing is sent without permission -----
+
+@pytest.fixture
+def far_url(model_server, monkeypatch):
+    """The stand-in server, reachable under the name of another computer."""
+    import urllib.request
+    port = model_server.httpd.server_address[1]
+    real = urllib.request.build_opener
+
+    def build(*handlers):
+        opener = real(urllib.request.ProxyHandler({}))
+        really_open = opener.open
+
+        def open_there(request, timeout=None):
+            request.full_url = request.full_url.replace('model.example', '127.0.0.1')
+            return really_open(request, timeout=timeout)
+
+        opener.open = open_there
+        return opener
+
+    monkeypatch.setattr(assistant_module.urllib.request, 'build_opener', build)
+    return f'http://model.example:{port}/v1'
+
+
+def posts(model_server):
+    return [request for request in model_server.requests if request[0] == 'POST']
+
+
+def test_nothing_is_sent_to_another_computer_without_permission(helper, model_server, far_url):
+    helper._service.store.update({'assistant_url': far_url})
+
+    with pytest.raises(AssistantError) as refused:
+        ask(helper, 'my secret question')
+
+    assert refused.value.status == 403
+    assert str(refused.value) == (f'The assistant is set to another computer ({far_url[7:-3]}). Nothing is sent to it '
+                                  'until you allow that under AI assistant in the settings.')
+    assert model_server.requests == []                     # not a single request went out
+    snapshot = helper._service.snapshot()['assistant']
+    assert snapshot == {'this_computer': False, 'other_computer': far_url[7:-3], 'allowed': False}
+
+
+def test_with_permission_for_that_address_the_question_is_sent(helper, model_server, far_url):
+    helper._service.store.update({'assistant_url': far_url})
+    _, errors = helper._service.store.update({'assistant_remote_consent': far_url[7:-3]})
+
+    assert errors == {} and ask(helper)['reply'] == 'Hello.'
+    assert len(posts(model_server)) == 1
+    assert helper._service.snapshot()['assistant']['allowed'] is True
+
+
+def test_permission_belongs_to_one_address_and_does_not_follow_a_new_one(helper, model_server, far_url):
+    store = helper._service.store
+    store.update({'assistant_url': far_url})
+    store.update({'assistant_remote_consent': far_url[7:-3]})
+
+    store.update({'assistant_url': far_url.replace('model.example', 'other.example')})
+
+    assert store.settings.assistant_remote_consent == ''   # given for the old address, so it is gone
+    with pytest.raises(AssistantError, match='Nothing is sent to it'):
+        ask(helper)
+    assert model_server.requests == []
+
+
+def test_permission_cannot_be_given_for_an_address_other_than_the_one_in_use(helper, model_server, far_url):
+    store = helper._service.store
+    store.update({'assistant_url': far_url})
+
+    _, errors = store.update({'assistant_remote_consent': 'somewhere-else.example:9'})
+
+    assert errors == {'assistant_remote_consent': 'does not match the address the assistant is set to'}
+    assert store.settings.assistant_remote_consent == ''
+
+
+def test_a_server_on_this_computer_needs_no_permission(helper, model_server):
+    assert helper._service.snapshot()['assistant'] == {'this_computer': True, 'other_computer': '', 'allowed': False}
+    assert ask(helper)['reply'] == 'Hello.'                # 127.0.0.1, from the fixture
+
+
+def test_testing_the_connection_to_another_computer_sends_nothing_of_yours(helper, model_server, far_url):
+    helper._service.store.update({'assistant_url': far_url})
+
+    result = helper.test()
+
+    assert result['ok'] is True and result['this_computer'] is False
+    assert result['message'] == (f'Connected. qwen3:8b is ready. This server is another computer ({far_url[7:-3]}). '
+                                 'Nothing of yours has been sent to it, and nothing will be until you allow it.')
+    assert model_server.requests == [('GET', '/v1/models', None)]   # it only asked which models there are
+
+
+# ----- what is shared, and what never is -----
+
+def test_the_preview_shows_exactly_what_goes_with_the_next_question(helper, model_server):
+    helper._service.log('Cast 1.')
+    preview = helper.preview()
+
+    ask(helper, 'Why does it miss?')
+    system = model_server.requests[-1][2]['messages'][0]['content']
+
+    assert preview['context'] in system                    # word for word
+    assert '"fishing_key": "f"' in preview['context'] and '- Cast 1.' in preview['context']
+    assert 'Whether a click caught a fish is not known.' in preview['context']
+    assert preview['this_computer'] is True and preview['allowed'] is True and preview['encrypted'] is False
+    assert preview['address'] == model_server.url and preview['model'] == 'qwen3:8b'
+    assert any('never sent a picture' in line for line in preview['never_sent'])
+    # Everything in the system message is either the fixed instructions or the previewed lines.
+    fixed = system.replace(preview['context'], '')
+    assert 'Cast 1.' not in fixed and '"fishing_key"' not in fixed
+
+
+def test_a_picture_is_never_sent_even_when_there_are_pictures(helper, model_server):
+    from tests.test_service import wait_for
+    service = helper._service
+    try:
+        assert service.start(test=True) == []
+        assert wait_for(lambda: not service.running, timeout=40)
+        assert service.preview_jpeg() is not None and service.snapshot()['clicks']   # there are pictures to be had
+
+        ask(helper, 'What did you see?')
+    finally:
+        service.shutdown()
+
+    body = model_server.requests[-1][2]
+    sent = json.dumps(body)
+    assert all(isinstance(message['content'], str) for message in body['messages'])   # words only, no picture parts
+    assert set(body) == {'model', 'messages', 'temperature', 'max_tokens', 'stream'}
+    assert 'image' not in sent and '/9j/' not in sent and 'base64' not in sent
+
+
+def test_your_name_and_folder_are_taken_out_of_the_lines_that_are_shared(helper, model_server, monkeypatch):
+    from pathlib import Path
+    monkeypatch.setattr('fishbot.report.getpass.getuser', lambda: 'jordan')
+    monkeypatch.setattr('fishbot.report.host.node', lambda: 'JORDAN-PC')
+    monkeypatch.setattr(Path, 'home', classmethod(lambda cls: Path('/Users/jordan')))
+    helper._service.log('Could not read /Users/jordan/Games/settings on JORDAN-PC for jordan.')
+
+    context = helper.preview()['context']
+    ask(helper)
+
+    assert '- Could not read ~/Games/settings on <computer> for <user>.' in context
+    assert 'jordan' not in json.dumps(model_server.requests[-1][2]).lower()
+
+
+def test_the_connection_settings_are_not_part_of_what_is_shared(helper, model_server):
+    ask(helper)
+
+    system = model_server.requests[-1][2]['messages'][0]['content']
+    assert 'assistant_url' not in system and 'assistant_remote_consent' not in system and model_server.url not in system
+
+
+# ----- applying a suggestion -----
+
+def test_confirmed_suggestions_are_applied_together(helper, model_server):
+    result = helper.apply({'cast_seconds': 30, 'scan_area': 'center50'})
+
+    assert result['applied'] is True and result['rejected'] == {}
+    assert (result['settings']['cast_seconds'], result['settings']['scan_area']) == (30, 'center50')
+    assert helper._service.store.settings.cast_seconds == 30
+
+
+def test_one_refused_change_means_none_of_them_is_applied(helper, model_server):
+    before = helper._service.store.settings
+
+    result = helper.apply({'cast_seconds': 30, 'stop_hotkey': 'f1', 'pause_on_mouse_move': False, 'stop_after_misses': 0})
+
+    assert result['applied'] is False
+    assert result['rejected'] == {'stop_hotkey': assistant_module.NOT_THE_ASSISTANTS,
+                                  'pause_on_mouse_move': assistant_module.NOT_THE_ASSISTANTS,
+                                  'stop_after_misses': assistant_module.NOT_OFF}
+    assert helper._service.store.settings == before          # the page cannot push through what the assistant may not change
+
+
+def test_applying_nothing_is_refused(helper):
+    for nothing in ({}, None, 'cast_seconds'):
+        with pytest.raises(AssistantError, match='nothing to apply'):
+            helper.apply(nothing)
+
+
+# ----- the app does not depend on it -----
+
+def test_fishing_works_the_same_while_the_model_server_is_down(helper, model_server):
+    from tests.test_service import wait_for
+    service = helper._service
+    model_server.close()
+    model_server.close = lambda: None
+
+    assert helper.test()['ok'] is False                      # said plainly, not raised
+    with pytest.raises(AssistantError, match='Is the model server running'):
+        ask(helper)
+    try:
+        assert service.start(test=True) == []                # and fishing is untouched by it
+        assert wait_for(lambda: not service.running, timeout=40)
+        assert service.snapshot()['test_result'] == 'clicked'
+    finally:
+        service.shutdown()
+
+
+def test_a_model_that_is_not_installed_is_explained_and_nothing_breaks(helper, model_server):
+    helper._service.store.update({'assistant_model': 'not-installed:1b'})
+    model_server.status, model_server.error_body = 404, json.dumps({'error': {'message': 'model "not-installed:1b" not found'}})
+
+    assert helper.test() == {'ok': False, 'models': ['llama3.2:3b', 'qwen3:8b'], 'this_computer': True,
+                             'message': 'Connected, but not-installed:1b is not installed. With Ollama, run: ollama pull not-installed:1b'}
+    with pytest.raises(AssistantError, match='does not have the model "not-installed:1b"'):
+        ask(helper)

@@ -21,8 +21,9 @@ from pathlib import Path
 from urllib.parse import parse_qs, urlparse
 
 from fishbot.assistant import Assistant, AssistantError
+from fishbot.settings import LABELS
 
-WEB =Path(__file__).resolve().parent / 'web'
+WEB = Path(__file__).resolve().parent / 'web'
 ASSETS = Path(__file__).resolve().parent / 'assets'
 STATIC = {'/app.js': ('app.js', 'text/javascript; charset=utf-8'),
           '/styles.css': ('styles.css', 'text/css; charset=utf-8'),
@@ -31,6 +32,7 @@ APP_NAME = 'wow-fish-yolo'
 MAX_BODY_BYTES = 64 * 1024
 MAX_DISCARD_BYTES = 1024 * 1024  # how much of a refused request is read and dropped so the reply still arrives
 MAX_JSON_DEPTH = 32
+GONE_AWAY = (BrokenPipeError, ConnectionResetError, ConnectionAbortedError)  # the browser closed mid-request
 DEFAULT_PORT = 8765
 PORT_ATTEMPTS = 20
 SECURITY_HEADERS = {
@@ -87,6 +89,13 @@ class PageServer(ThreadingHTTPServer):
             self.socket.setsockopt(socket.SOL_SOCKET, socket.SO_EXCLUSIVEADDRUSE, 1)
         super().server_bind()
 
+    def handle_error(self, request, client_address):
+        # A page that is closed or reloaded drops its connections. That is not an error worth a
+        # traceback in the console, and it changes nothing for the session, which carries on.
+        if isinstance(sys.exc_info()[1], (ConnectionError, TimeoutError)):
+            return
+        super().handle_error(request, client_address)
+
 
 class AppServer:
     def __init__(self, service, port=DEFAULT_PORT):
@@ -128,19 +137,64 @@ class AppServer:
             except ValueError:
                 raise BadRequest(400, 'since must be a number') from None
             return self.service.snapshot(since)
+        if path == '/api/report/preview':
+            return self.service.report_preview()
+        if path == '/api/settings/export':
+            return self.service.store.exported()
+        if path == '/api/assistant/preview':
+            return self.assistant.preview()
         raise BadRequest(404, 'Not found')
 
-    def api_post(self, path, body):
-        service = self.service
+    def _saved(self, action):
+        """Run something that writes the settings file, turning a failed write into a readable problem."""
+        try:
+            return action()
+        except OSError as error:
+            raise BadRequest(500, f'The settings file could not be saved ({error.strerror or error}).') from None
 
+    def _settings_reply(self, settings, errors=None, problem='', **more):
+        store = self.service.store
+        return {'settings': settings.to_dict(), 'errors': errors or {}, 'problem': problem,
+                'profiles': store.profiles(), 'has_backup': store.has_backup(), **more}
+
+    def api_post(self, path, body):
+        service, store = self.service, self.service.store
+
+        # ----- settings -----
         if path == '/api/settings':
+            # One field at a time, as it is picked: each valid one is kept.
             try:
-                settings, errors = service.store.update(body)
+                settings, errors = store.update(body)
             except OSError as error:
                 reason = error.strerror or str(error)
-                settings = service.store.settings
+                settings = store.settings
                 errors = {name: f'is in use now, but the settings file could not be saved ({reason})' for name in body}
             return {'settings': settings.to_dict(), 'errors': errors}
+        if path == '/api/settings/save':
+            # The Save button: every change is valid and all are kept, or none is.
+            changes = body.get('changes')
+            if not isinstance(changes, dict):
+                raise BadRequest(400, 'changes must be an object')
+            settings, errors = self._saved(lambda: store.update(changes, all_or_nothing=True))
+            return self._settings_reply(settings, errors, saved=not errors,
+                                        labels={name: LABELS.get(name, name) for name in errors})
+        if path == '/api/settings/import':
+            # Only read and checked here. The page shows what would change, and Save applies it.
+            changes, errors, problem = store.check_import(body.get('document'))
+            return {'changes': changes, 'errors': errors, 'problem': problem,
+                    'labels': {name: LABELS.get(name, name) for name in {**changes, **errors}}}
+        if path == '/api/settings/restore':
+            settings, problem = self._saved(store.restore_backup)
+            return self._settings_reply(settings, problem=problem)
+        if path == '/api/profiles/save':
+            return self._settings_reply(store.settings, problem=self._saved(lambda: store.save_profile(body.get('name'))))
+        if path == '/api/profiles/load':
+            settings, errors, problem = self._saved(lambda: store.load_profile(body.get('name')))
+            return self._settings_reply(settings, errors, problem)
+        if path == '/api/profiles/delete':
+            return self._settings_reply(store.settings, problem=self._saved(lambda: store.delete_profile(body.get('name'))))
+
+        # ----- running it -----
         if path == '/api/start':
             return {'problems': service.start(practice=body.get('practice') is True, test=body.get('test') is True)}
         if path == '/api/stop':
@@ -153,14 +207,20 @@ class AppServer:
             return {}
         if path == '/api/check':
             return service.check_setup()
+        if path == '/api/diagnostics/erase':
+            return service.erase_history()
         if path == '/api/quit':
             service.stop('Stopped: the app is closing.')
             return {}  # the request handler closes the app once this reply has been sent
+
+        # ----- the assistant -----
         if path == '/api/assistant/test':
             return self.assistant.test()
-        if path == '/api/assistant/chat':
+        if path in ('/api/assistant/chat', '/api/assistant/apply'):
             try:
-                return self.assistant.chat(body.get('messages'))
+                if path == '/api/assistant/chat':
+                    return self.assistant.chat(body.get('messages'))
+                return self.assistant.apply(body.get('changes'))
             except AssistantError as error:
                 raise BadRequest(error.status, str(error)) from None
         raise BadRequest(404, 'Not found')
@@ -195,7 +255,10 @@ class Handler(BaseHTTPRequestHandler):
 
     def _fail(self, status, message):
         self.close_connection = True
-        self._send_json({'error': message}, status)
+        try:
+            self._send_json({'error': message}, status)
+        except GONE_AWAY:
+            pass
 
     def _crashed(self):
         """Answer a request that hit a bug, so the page gets a message instead of a dropped connection."""
@@ -276,7 +339,9 @@ class Handler(BaseHTTPRequestHandler):
                     raise BadRequest(404, 'No picture yet.')
                 return self._send(200, picture, 'image/jpeg')
             if url.path == '/api/report.zip':
-                return self._send(200, self.app.service.report_zip(), 'application/zip')
+                # Words and numbers only, unless the person chose to put pictures of the game in.
+                pictures = parse_qs(url.query).get('pictures', [''])[0] == '1'
+                return self._send(200, self.app.service.report_zip(include_pictures=pictures), 'application/zip')
             if url.path == '/api/click.jpg':
                 number = parse_qs(url.query).get('id', [''])[0]
                 picture = self.app.service.click_jpeg(int(number)) if number.isdigit() else None
@@ -286,19 +351,27 @@ class Handler(BaseHTTPRequestHandler):
             return self._send_json(self.app.api_get(url.path, parse_qs(url.query)))
         except BadRequest as error:
             self._fail(error.status, error.message)
+        except GONE_AWAY:
+            self.close_connection = True
         except Exception:
             self._crashed()
 
     def do_POST(self):
+        quitting = False
         try:
             self._check_host()
             self._check_token()
             body = self._read_json()
             path = urlparse(self.path).path
-            self._send_json(self.app.api_post(path, body))
-            if path == '/api/quit':
-                self.app.close()  # only now: closing first can end the app before the reply is out
+            reply = self.app.api_post(path, body)
+            quitting = path == '/api/quit'   # asked for and accepted: it closes even if the page has gone by now
+            self._send_json(reply)
         except BadRequest as error:
             self._fail(error.status, error.message)
+        except GONE_AWAY:
+            self.close_connection = True
         except Exception:
             self._crashed()
+        finally:
+            if quitting:
+                self.app.close()  # only now: closing first can end the app before the reply is out

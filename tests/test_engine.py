@@ -145,7 +145,7 @@ def test_keeps_fishing_far_past_the_old_recursion_limit():
 
     game.bot.run()
 
-    assert game.bot.stats.looted == 2000
+    assert game.bot.stats.clicks == 2000
     assert game.bot.stats.casts == 2000
     assert game.controls.count('click') == 2000
     assert len(game.controls.presses('f')) == 2000
@@ -220,7 +220,7 @@ def test_focus_lost_when_the_splash_appears_means_no_mouse_input():
 
     assert game.controls.count('move') == 0
     assert game.controls.count('click') == 0
-    assert game.bot.stats.looted == 0
+    assert game.bot.stats.clicks == 0
 
 
 def test_focus_lost_after_the_mouse_moved_means_no_click():
@@ -495,7 +495,7 @@ def test_a_catch_resets_the_run_of_misses():
     game.bot.run()
 
     assert game.bot.stats.casts == 6
-    assert game.bot.stats.looted == 1
+    assert game.bot.stats.clicks == 1
     assert game.bot.stats.missed == 5
 
 
@@ -515,8 +515,8 @@ class SeesSomethingUnsure(FakeVision):
 
 
 @pytest.mark.parametrize('scores, expected', [
-    ([0.02, 0.64, 0.31], 'No bite on that cast. The closest thing it saw was 64% sure, and it needs 80%.'),
-    ([0.01, 0.03, 0.0], 'No bite on that cast. It saw nothing that looked like one.'),
+    ([0.02, 0.64, 0.31], 'No bite seen on that cast. The closest thing it saw scored 64%, and it needs 80%.'),
+    ([0.01, 0.03, 0.0], 'No bite seen on that cast. It saw nothing that looked like one.'),
 ])
 def test_a_cast_with_no_click_says_how_sure_the_closest_look_was(scores, expected):
     game = Game(settings=replace(BASE, stop_after_misses=1))
@@ -556,30 +556,30 @@ def test_stops_when_the_time_limit_is_reached():
 
 
 def test_stops_when_the_catch_limit_is_reached_without_casting_again():
-    game = Game(settings=replace(BASE, stop_after_catches=3))
+    game = Game(settings=replace(BASE, stop_after_clicks=3))
 
     game.bot.run()
 
-    assert game.bot.stats.looted == 3
+    assert game.bot.stats.clicks == 3
     assert len(game.controls.presses('f')) == 3
-    assert game.bot.stop_reason == 'Stopped: you reached your limit of 3 catches.'
+    assert game.bot.stop_reason == 'Stopped: you reached your limit of 3 clicks on the bobber.'
     assert not game.bot.stopped_by_safeguard
 
 
 def test_a_catch_limit_of_one_reads_naturally():
-    game = Game(settings=replace(BASE, stop_after_catches=1))
+    game = Game(settings=replace(BASE, stop_after_clicks=1))
 
     game.bot.run()
 
-    assert game.bot.stop_reason == 'Stopped: you reached your limit of 1 catch.'
+    assert game.bot.stop_reason == 'Stopped: you reached your limit of 1 click on the bobber.'
 
 
 def test_practice_clicks_do_not_count_towards_the_catch_limit():
-    game = Game(settings=replace(BASE, stop_after_catches=1, stop_after_minutes=2), on_frame=lambda frame: SPLASH, practice=True)
+    game = Game(settings=replace(BASE, stop_after_clicks=1, stop_after_minutes=2), on_frame=lambda frame: SPLASH, practice=True)
 
     game.bot.run()
 
-    assert game.bot.stats.practice_clicks > 1
+    assert game.bot.stats.practice_detections > 1
     assert '2 minute limit' in game.bot.stop_reason
 
 
@@ -878,7 +878,7 @@ def test_practice_reports_what_it_would_click_and_sends_nothing():
 
     assert game.controls.events == []
     assert game.recorded == [(*SPLASH, True), (700, 400, True)]
-    assert game.bot.stats.practice_clicks == 2 and game.bot.stats.looted == 0 and game.bot.stats.casts == 0
+    assert game.bot.stats.practice_detections == 2 and game.bot.stats.clicks == 0 and game.bot.stats.casts == 0
     assert states == {engine.PRACTICE}
     assert game.window.focus_calls == 0  # not even the request to bring the game forward
     assert game.messages[0] == 'Practice: watching only. Cast in the game yourself. Nothing is pressed or clicked.'
@@ -1275,8 +1275,8 @@ def test_stopping_after_misses_says_how_close_it_came_and_what_to_change():
 
     game.bot.run()
 
-    assert game.bot.stop_reason == ('Stopped: no bite in 2 casts in a row. The closest thing it saw was 71% sure, and it needs 80%. '
-                                    'If it keeps coming that close, lower "How sure it must be" under More options.')
+    assert game.bot.stop_reason == ('Stopped: no bite in 2 casts in a row. The closest thing it saw scored 71%, and it needs 80%. '
+                                    'If it keeps coming that close, lower "How sure it must be" under Detection in the settings.')
 
 
 # ----- spotting a bite by movement: what the fishing loop does for it -----
@@ -1323,7 +1323,7 @@ def test_the_water_is_looked_at_before_each_cast_and_the_vision_is_told_when_it_
     first_key = game.controls.presses('f')[0]
     assert first_key >= engine.PICTURES_BEFORE_CAST * engine.BEFORE_CAST_GAP_SEC      # the pictures came first
     assert recorded[:3] == [(1, -0.45), (1, -0.3), (1, -0.15)]                        # kept with the cast they belong to
-    assert 'No bite on that cast. It watched your bobber, and it never moved like a bite.' in game.messages
+    assert 'No bite seen on that cast. It watched your bobber, and it never moved like a bite.' in game.messages
 
 
 def test_a_bobber_that_has_been_pulled_in_ends_the_cast_early():
@@ -1356,4 +1356,4 @@ def test_a_vision_that_knows_nothing_of_bobbers_is_left_alone():
     game.bot.run()
 
     assert game.controls.presses('f')[0] < 0.2        # no pictures first, so the cast comes at once
-    assert 'No bite on that cast.' in game.messages
+    assert 'No bite seen on that cast.' in game.messages

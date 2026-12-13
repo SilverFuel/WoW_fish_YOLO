@@ -9,10 +9,10 @@ from dataclasses import dataclass
 import cv2
 import numpy as np
 
-from fishbot.detector import STRIDE, Detection
 from fishbot.motion import BobberWatcher
 from fishbot.settings import SCAN_AREAS
 
+STRIDE = 32  # the model's input sides are multiples of this (the same number as in fishbot.detector)
 PREVIEW_WIDTH = 720
 CANDIDATE_SCORE = 0.05  # below this the best box is noise and is not drawn
 # A bobber does not land at the very edge of the window, where the game's interface sits.
@@ -70,7 +70,21 @@ class Sighting:
     by: str = ''  # how a bite was spotted: 'look' (the model), 'movement' (the bobber watcher), or '' for none
 
 
-NO_CANDIDATE = Detection(0.0, 0.0, 0.0, 0.0, 0.0)  # what the model "found" when it was not asked
+@dataclass(frozen=True)
+class NoCandidate:
+    """What stands in for the model's answer when the model was not asked."""
+    score: float = 0.0
+    x1: float = 0.0
+    y1: float = 0.0
+    x2: float = 0.0
+    y2: float = 0.0
+
+    @property
+    def center(self):
+        return 0.0, 0.0
+
+
+NO_CANDIDATE = NoCandidate()
 BOBBER_SIZE = 0.05  # a bobber's rough width and height as shares of the window, for the size rule
 
 
@@ -81,6 +95,9 @@ class Vision:
     movement: the bobber is found after the cast and watched for the burst of a bite, which needs
     pictures from just before the cast (``before_cast``) and to be told when it happens (``cast_started``).
     ``spot_bites_by`` chooses 'look', 'movement' or 'both'.
+
+    The trained model is only needed to go by look. ``detector`` may be None when going by movement
+    alone, and this module does not load the model's library, so a movement-only session never does.
     """
 
     def __init__(self, detector, grabber, confidence, scan_area, spot_bites_by='look', clock=time.monotonic):
@@ -89,6 +106,8 @@ class Vision:
         self._confidence = confidence
         self._fraction, self._size = SCAN_AREAS[scan_area]
         self._by_look = spot_bites_by in ('look', 'both')
+        if self._by_look and detector is None:
+            raise ValueError('going by look needs the trained model')
         self._watcher = BobberWatcher() if spot_bites_by in ('movement', 'both') else None
         self._clock = clock
         self._cast_at = None
@@ -107,6 +126,11 @@ class Vision:
         self.last = Sighting(frame, NO_CANDIDATE, False)
         self.looks += 1
         return self.last
+
+    def forget_last(self):
+        """Throw away the picture just taken, unseen. Used when the game lost the front while it was
+        being taken, so it may show something else."""
+        self.last = None
 
     def cast_started(self):
         self._cast_at = self._clock()
@@ -133,15 +157,17 @@ class Vision:
             if not watcher.found:
                 parts.append('It could not find your bobber after the cast.')
             else:
-                share = round(min(watcher.peak_strength, 0.99) * 100)
+                # Movement is measured against what counts as a bite: 1.0 would have been one. It is
+                # a share of that mark, not a chance of anything, so it is not given as a percentage.
+                strongest = min(watcher.peak_strength, 0.99)
                 watched = 'It watched your bobber until it was pulled in' if watcher.pulled_in else 'It watched your bobber'
-                parts.append(f'{watched}, and it never moved like a bite.' if share < 5 else
-                             f'{watched}, and the most it moved was {share}% of what a bite takes.')
+                parts.append(f'{watched}, and it never moved like a bite.' if strongest < 0.05 else
+                             f'{watched}, and the most it moved was {strongest:.1f} times what a bite takes.')
         if self._by_look and best_score is not None:
-            sure, needed = round(best_score * 100), round(self._confidence * 100)
-            if sure >= 5 and sure < needed:
-                parts.append(f'{"By its look, the" if parts else "The"} closest thing it saw was {sure}% sure, and it needs {needed}%.')
-            elif sure < 5 and not parts:
+            scored, needed = round(best_score * 100), round(self._confidence * 100)
+            if scored >= 5 and scored < needed:
+                parts.append(f'{"By its look, the" if parts else "The"} closest thing it saw scored {scored}%, and it needs {needed}%.')
+            elif scored < 5 and not parts:
                 parts.append('It saw nothing that looked like one.')
         return ' '.join(parts)
 
@@ -214,13 +240,14 @@ class Vision:
         scan_width, scan_height = max(1, int(round(width * self._fraction))), max(1, int(round(height * self._fraction)))
         left, top = (width - scan_width) // 2, (height - scan_height) // 2
 
-        candidates = self._detector.detect_all(frame[top:top + scan_height, left:left + scan_width],
-                                               self._input_size(scan_width, scan_height), self._confidence)
-
-        # The same choice as a real look, so a green box means "it would click this".
-        to_screen = region['width'] / width, region['height'] / height
-        origin = (region['left'] + left * to_screen[0], region['top'] + top * to_screen[1])
-        detection, _, confident, note = self._choose(candidates, origin, to_screen, region)
+        detection, confident, note = NO_CANDIDATE, False, ''
+        if self._by_look:
+            candidates = self._detector.detect_all(frame[top:top + scan_height, left:left + scan_width],
+                                                   self._input_size(scan_width, scan_height), self._confidence)
+            # The same choice as a real look, so a green box means "it would click this".
+            to_screen = region['width'] / width, region['height'] / height
+            origin = (region['left'] + left * to_screen[0], region['top'] + top * to_screen[1])
+            detection, _, confident, note = self._choose(candidates, origin, to_screen, region)
         self.last = Sighting(frame, detection, confident,
                              offset=(left, top), scan_size=(scan_width, scan_height), note=note)
         self.looks += 1
@@ -278,6 +305,9 @@ def render_preview(sighting):
     return data.tobytes() if encoded else b''
 
 
+BLANK_CHECK_STEP = 8  # every eighth pixel each way is plenty to tell a black picture from a game
+
+
 def looks_blank(frame):
     """True when a capture is a flat black image, which is what a blocked screen capture returns."""
-    return int(frame.max()) < 8
+    return int(frame[::BLANK_CHECK_STEP, ::BLANK_CHECK_STEP].max()) < 8

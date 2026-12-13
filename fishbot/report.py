@@ -1,20 +1,29 @@
 """A report to send when it does not work on someone's computer.
 
-While it fishes, the last couple of casts are kept in memory as small pictures, each with what the
-detector made of it. Nothing is written anywhere until the person asks for a report. The report is
-one ZIP: those pictures, the pictures of what it clicked, the log, the settings and plain facts
-about the screens and the game window. With it, a cast can be replayed and looked at elsewhere.
+While it fishes, the last couple of casts of the session are kept in memory as small pictures, each
+with what the detectors made of it. Nothing is written anywhere until the person asks for a report.
+
+A report is one ZIP. By default it holds text only: the log, the settings, plain facts about the
+screens and the game window, and the numbers for each look of the last casts. Pictures of the game
+go in only when the person chooses that, because a picture can show more than they mean to share.
+Names of the person and their computer are taken out of the text.
+
+Recordings belong to one session. Starting a new session drops what the one before left, so a
+report never mixes two sessions, and the person can erase what is kept at any time.
 """
 from __future__ import annotations
 
 import collections
+import getpass
 import io
 import json
 import platform as host
+import re
 import sys
 import threading
 import time
 import zipfile
+from pathlib import Path
 
 import cv2
 
@@ -25,13 +34,28 @@ RECORD_EVERY_SEC = 0.15     # so that at the usual five looks a second every loo
 ALWAYS_RECORD_SCORE = 0.2   # a look this bite-like is kept however soon it comes after the last one
 JPEG_QUALITY = 78
 
+# What a report with pictures adds, said to the person before they choose it.
+WHAT_PICTURES_SHOW = ('Pictures show your game window as it looked: the water, and anything else that was on screen in '
+                      'the game at the time, such as character names or chat if the buttons and bars were not hidden.')
+
 
 class CastRecorder:
-    """Keeps what the bot saw during the last casts. Safe to call from the fishing thread."""
+    """Keeps what the bot saw during the last casts of one session. Safe to call from the fishing thread."""
 
     def __init__(self):
         self._lock = threading.Lock()
         self._casts = collections.deque(maxlen=RECORDED_CASTS)
+        self.session = ''
+
+    def start_session(self, session):
+        """A new session begins: what earlier sessions left is dropped, so they can never be mixed."""
+        with self._lock:
+            self.session = session
+            self._casts.clear()
+
+    def erase(self):
+        with self._lock:
+            self._casts.clear()
 
     def look(self, cast, seconds, sighting):
         score = float(sighting.detection.score)
@@ -67,7 +91,9 @@ class CastRecorder:
                                 'bobber_in_picture': None if movement.bobber is None else
                                 [round(float(value) * scale, 1) for value in movement.bobber]}
         with self._lock:
-            looks.append(look)
+            # Only if this is still the cast it was taken for: the session may have been replaced or erased meanwhile.
+            if self._casts and self._casts[-1]['looks'] is looks:
+                looks.append(look)
 
     def casts(self):
         with self._lock:
@@ -78,14 +104,14 @@ def _summary(cast):
     looks = cast['looks']
     if not looks:
         return f'Cast {cast["cast"]}: nothing was recorded.'
-    surest = max(looks, key=lambda look: look['score'])
+    highest = max(looks, key=lambda look: look['score'])
     clicked = [look for look in looks if look['sure_enough']]
     held_back = sorted({look['held_back_because'] for look in looks if look['held_back_because']})
-    line = (f'Cast {cast["cast"]}: {len(looks)} pictures from {looks[0]["seconds"]} s to {looks[-1]["seconds"]} s '
-            f'after casting, each {surest["seen_size"][0]} x {surest["seen_size"][1]} as seen. '
-            f'Surest look: {round(surest["score"] * 100)}% at {surest["seconds"]} s. ')
-    line += (f'Sure enough to click at {clicked[0]["seconds"]} s (by its {clicked[0].get("spotted_by") or "look"}).'
-             if clicked else 'Never sure enough to click.')
+    line = (f'Cast {cast["cast"]}: {len(looks)} looks from {looks[0]["seconds"]} s to {looks[-1]["seconds"]} s '
+            f'after casting, each {highest["seen_size"][0]} x {highest["seen_size"][1]} as seen. '
+            f'Highest score from the vision model: {round(highest["score"] * 100)}% at {highest["seconds"]} s. ')
+    line += (f'A bite was called at {clicked[0]["seconds"]} s (by its {clicked[0].get("spotted_by") or "look"}).'
+             if clicked else 'No bite was called.')
     if held_back:
         line += f' Held back because: {"; ".join(held_back)}.'
 
@@ -96,39 +122,106 @@ def _summary(cast):
             line += ' By movement: the bobber was never found.'
         else:
             strongest = max(movement['share_of_a_bite'] for movement in watched)
-            line += (f' By movement: bobber found at {found_at} s; its strongest movement was {round(strongest * 100)}% of a bite'
+            line += (f' By movement: bobber found at {found_at} s; its strongest movement was {strongest:.2f} times what a bite takes'
                      f'{"; it was pulled in" if any(movement["phase"] == "gone" for movement in watched) else ""}.')
     return line
 
 
-def build(version, system_facts, settings, state, log, casts, clicks, last_picture):
-    """The report as the bytes of a ZIP file.
+# ----- keeping names out of the text -----
 
-    ``clicks`` is a list of (name, jpeg bytes); ``last_picture`` is jpeg bytes or None.
-    """
+def _names_to_hide():
+    """Pairs of (pattern, what to put in its place) for this computer's person and name."""
+    pairs = []
+    try:
+        home = str(Path.home())
+    except (OSError, RuntimeError):
+        home = ''
+    if len(home) > 3:
+        pairs.append((re.compile(re.escape(home), re.IGNORECASE), '~'))
+
+    names = {}
+    computer = host.node()
+    if len(computer) >= 3:
+        names[computer] = '<computer>'
+    users = set()
+    try:
+        users.add(getpass.getuser())
+    except Exception:  # no user name to be had is fine
+        pass
+    if home:
+        users.add(Path(home).name)
+    for user in users:
+        if len(user) >= 3:
+            names[user] = '<user>'
+    # Longest first: a computer called JORDAN-PC must go as a whole before "jordan" is looked for,
+    # or "-PC" would be left behind.
+    for name in sorted(names, key=len, reverse=True):
+        pairs.append((re.compile(rf'(?<![A-Za-z0-9]){re.escape(name)}(?![A-Za-z0-9])', re.IGNORECASE), names[name]))
+    return pairs
+
+
+def redact(text, hide=None):
+    """Take the person's name, their home folder and the computer's name out of a piece of text."""
+    for pattern, replacement in (_names_to_hide() if hide is None else hide):
+        text = pattern.sub(lambda match: replacement, text)
+    return text
+
+
+def _shared_settings(settings):
+    """The settings as they go into a report: where the assistant runs is said, its address is not."""
+    shared = dict(settings)
+    if 'assistant_url' in shared:
+        from fishbot.settings import is_this_computer
+        shared['assistant_url'] = 'this computer' if is_this_computer(shared['assistant_url']) else 'another computer (address left out)'
+    if 'assistant_remote_consent' in shared:
+        shared['assistant_remote_consent'] = 'given' if shared['assistant_remote_consent'] else 'not given'
+    return shared
+
+
+def text(version, system_facts, settings, state, log, casts, session=''):
+    """The words of the report, with names taken out. This is exactly what report.txt holds."""
     lines = ['WoW Fish YOLO report', '',
              f'Made: {time.strftime("%Y-%m-%d %H:%M:%S")}',
              f'Version: {version}',
-             f'Python: {sys.version.split()[0]} on {host.platform()}',
+             f'Python: {sys.version.split()[0]} on {host.system()} {host.release()} ({host.machine()})',
+             f'Session: {session or "none yet"}',
              '', '== This computer ==', *system_facts,
-             '', '== Settings ==', *(f'{name}: {value}' for name, value in settings.items()),
+             '', '== Settings ==', *(f'{name}: {value}' for name, value in _shared_settings(settings).items()),
              '', '== Right now ==', *(f'{name}: {value}' for name, value in state.items()),
-             '', '== The last casts ==', *([_summary(cast) for cast in casts] or ['No cast has been recorded yet.']),
+             '', '== The last casts of this session ==', *([_summary(cast) for cast in casts] or ['No cast has been recorded.']),
              '', '== What it has been doing ==',
              *(f'{time.strftime("%H:%M:%S", time.localtime(entry["time"]))} {entry["message"]}' for entry in log)]
+    return redact('\n'.join(lines) + '\n')
 
+
+def pictures_in(casts, clicks, last_picture):
+    """How many pictures a report would hold if the person chose to include them, and their size."""
+    cast_pictures = [look['jpeg'] for cast in casts for look in cast['looks']]
+    total = sum(len(jpeg) for jpeg in cast_pictures) + sum(len(jpeg) for _, jpeg in clicks) + len(last_picture or b'')
+    return {'casts': len(cast_pictures), 'clicks': len(clicks), 'last': last_picture is not None, 'bytes': total}
+
+
+def build(version, system_facts, settings, state, log, casts, clicks, last_picture, session='', include_pictures=False):
+    """The report as the bytes of a ZIP file.
+
+    ``clicks`` is a list of (name, jpeg bytes); ``last_picture`` is jpeg bytes or None. Unless
+    ``include_pictures`` is set, no picture goes in: only the text, and the numbers for each look.
+    """
     data = io.BytesIO()
     with zipfile.ZipFile(data, 'w', zipfile.ZIP_DEFLATED) as archive:
-        archive.writestr('report.txt', '\n'.join(lines) + '\n')
+        archive.writestr('report.txt', text(version, system_facts, settings, state, log, casts, session))
         for cast in casts:
             folder = f'casts/cast-{cast["cast"]:04d}'
             archive.writestr(f'{folder}/looks.json', json.dumps(
                 [{name: value for name, value in look.items() if name != 'jpeg'} for look in cast['looks']], indent=1))
+            if not include_pictures:
+                continue
             for number, look in enumerate(cast['looks']):
                 name = f'{number:03d}-at-{look["seconds"]:05.2f}s-{round(look["score"] * 100):02d}pct.jpg'
                 archive.writestr(f'{folder}/{name}', look['jpeg'], zipfile.ZIP_STORED)
-        for name, jpeg in clicks:
-            archive.writestr(f'clicked/{name}.jpg', jpeg, zipfile.ZIP_STORED)
-        if last_picture is not None:
-            archive.writestr('last-picture.jpg', last_picture, zipfile.ZIP_STORED)
+        if include_pictures:
+            for name, jpeg in clicks:
+                archive.writestr(f'clicked/{name}.jpg', jpeg, zipfile.ZIP_STORED)
+            if last_picture is not None:
+                archive.writestr('last-picture.jpg', last_picture, zipfile.ZIP_STORED)
     return data.getvalue()

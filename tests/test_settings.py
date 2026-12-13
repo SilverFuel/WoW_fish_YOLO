@@ -65,9 +65,9 @@ def test_valid_changes_are_applied_and_normalised():
     ({'not_a_setting': 1}, 'not_a_setting'),
     ({'fishing_key': None}, 'fishing_key'),
     ({'stop_after_minutes': [5]}, 'stop_after_minutes'),
-    ({'stop_after_catches': -1}, 'stop_after_catches'),
+    ({'stop_after_clicks': -1}, 'stop_after_clicks'),
     ({'spot_bites_by': 'sound'}, 'spot_bites_by'),
-    ({'stop_after_catches': 10001}, 'stop_after_catches'),
+    ({'stop_after_clicks': 10001}, 'stop_after_clicks'),
 ])
 def test_invalid_values_are_rejected_and_leave_the_setting_alone(changes, field):
     settings, errors = change(changes)
@@ -179,7 +179,7 @@ def test_store_saves_changes_and_loads_them_back(tmp_path):
     settings, errors = store.update({'fishing_key': 'f', 'cast_seconds': 25})
 
     assert errors == {}
-    assert json.loads(path.read_text())['cast_seconds'] == 25
+    assert json.loads(path.read_text())['settings']['cast_seconds'] == 25
     assert SettingsStore(path, 'windows').settings == settings
 
 
@@ -221,9 +221,10 @@ def test_store_keeps_every_change_when_many_arrive_at_once(tmp_path):
         thread.join()
 
     assert failures == []
-    saved = json.loads(path.read_text())
+    saved = json.loads(path.read_text())['settings']
     assert (saved['cast_seconds'], saved['lure_minutes'], saved['checks_per_second'], saved['stop_after_minutes']) == (31, 21, 9, 61)
-    assert list(tmp_path.iterdir()) == [path]  # no temporary files left behind
+    # No temporary files left behind: only the settings and the one backup of the version before.
+    assert sorted(entry.name for entry in tmp_path.iterdir()) == ['settings.backup.json', 'settings.json']
 
 
 def test_store_retries_when_the_file_is_briefly_locked(tmp_path, monkeypatch):
@@ -243,7 +244,7 @@ def test_store_retries_when_the_file_is_briefly_locked(tmp_path, monkeypatch):
     store.update({'cast_seconds': 25})
 
     assert len(refusals) == 2
-    assert json.loads(path.read_text())['cast_seconds'] == 25
+    assert json.loads(path.read_text())['settings']['cast_seconds'] == 25
 
 
 def test_store_does_not_rewrite_the_file_when_nothing_changed(tmp_path):

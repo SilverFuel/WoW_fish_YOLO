@@ -181,7 +181,7 @@ def test_start_reports_problems_instead_of_starting(app):
 def test_full_session_over_http(app):
     call_json(app, 'POST', '/api/settings', {'fishing_key': 'f', 'checks_per_second': 15})
     assert call_json(app, 'POST', '/api/start', {})[1] == {'problems': []}
-    assert wait_for(lambda: call_json(app, 'GET', '/api/state')[1]['stats']['looted'] >= 1)
+    assert wait_for(lambda: call_json(app, 'GET', '/api/state')[1]['stats']['clicks'] >= 1)
 
     call_json(app, 'POST', '/api/pause', {'paused': True})
     assert wait_for(lambda: call_json(app, 'GET', '/api/state')[1]['state'] == 'paused')
@@ -196,7 +196,7 @@ def test_full_session_over_http(app):
     assert wait_for(lambda: call_json(app, 'GET', '/api/state')[1]['running'] is False)
     final = call_json(app, 'GET', '/api/state')[1]
     assert final['message'] == 'Stopped.'
-    assert any(entry['message'].startswith('Got a bite and clicked the bobber') for entry in final['log'])
+    assert any(entry['message'].startswith('Saw a bite by its look (score ') and entry['message'].endswith('and clicked the bobber (click 1).') for entry in final['log'])
 
 
 def test_preview_is_404_before_any_picture_and_check_provides_one(app):

@@ -1,9 +1,20 @@
-"""The fishing loop: cast, watch for the splash, loot, repeat.
+"""The fishing loop: cast, watch for a bite, click the bobber, repeat.
 
 Safeguards live here too. They work in layers: only act when it is safe (the game is in front,
 the user is not using the mouse), only click what plausibly is a bite, notice when the pattern
-of catches stops looking like fishing, and when in doubt stop and say why rather than try to
+of clicks stops looking like fishing, and when in doubt stop and say why rather than try to
 fix anything by pressing more keys.
+
+Two rules hold in every state of the loop, and everything else is built on them:
+
+- A request to stop is never lost and nothing is sent after it. Every key press, pointer move and
+  click goes through one door (``_send``), which looks at the request first.
+- The time limit is one moment on the clock, set when the session is asked for. It is looked at
+  before every wait and before every input, so nothing is sent after it either. Time spent paused
+  or waiting counts towards it.
+
+What the loop can know is what it did, not what the game made of it. It counts casts, clicks and
+casts that ended with no bite seen. It cannot see whether a click caught a fish, so it never says so.
 """
 from __future__ import annotations
 
@@ -41,7 +52,7 @@ KEEP_OWN_PAUSE_SEC = 5.0
 TOO_FAST_SEC = 2.0
 TOO_FAST_STREAK = 3
 # The bobber lands somewhere new on every cast, while something that does not move is seen on the
-# same pixels again and again. This many of the last few catches on one spot stop the bot. The
+# same pixels again and again. This many of the last few clicks on one spot stop the bot. The
 # spot is as wide as a detection wobbles: a share of the window, with a floor for small windows.
 SAME_SPOT_COUNT = 4
 CATCHES_REMEMBERED = 8
@@ -54,6 +65,10 @@ CAST_BURST_SEC = 20.0
 BLANK_LOOKS = 15
 # In practice mode, how long to wait after a sighting before looking again.
 PRACTICE_PAUSE_SEC = 3.0
+# A single test cast does not wait for ever for the game or the mouse. After this long it ends and says why.
+SINGLE_ATTEMPT_WAIT_SEC = 30.0
+# How long a request to stop waits for a key press or click that is already on its way to finish.
+INPUT_IN_FLIGHT_WAIT_SEC = 1.0
 
 # What the loop is doing right now, for the interface.
 WAITING = 'waiting'  # the game window is not in front
@@ -64,18 +79,46 @@ STOPPED = 'stopped'
 
 
 class CastResult(enum.Enum):
-    LOOTED = 'looted'
-    MISSED = 'missed'
-    INTERRUPTED = 'interrupted'
+    CLICKED = 'clicked'          # a bite was seen and the bobber was right-clicked
+    MISSED = 'missed'            # the cast ended and no bite was seen
+    INTERRUPTED = 'interrupted'  # the cast was cut short: the game lost the front, the mouse was taken, a stop...
 
 
 @dataclass
 class Stats:
-    casts: int = 0
-    looted: int = 0
-    missed: int = 0
+    """What the loop did. None of these says a fish was caught: that cannot be seen from here."""
+    casts: int = 0                # times the fishing key was pressed
+    clicks: int = 0               # times the bobber was right-clicked; what the click caught is not known
+    missed: int = 0               # casts that ended with no bite seen
     misses_in_a_row: int = 0
-    practice_clicks: int = 0
+    interrupted: int = 0          # casts cut short after the key was pressed
+    by_look: int = 0              # bites spotted by the vision model
+    by_movement: int = 0          # bites spotted by the bobber's movement
+    practice_detections: int = 0  # in practice: bites it saw and would have clicked
+
+
+class StopRequest:
+    """A request to end the session. It can be made before the fishing loop exists, by any thread,
+    and it is never lost: the first reason given is the one that is kept."""
+
+    def __init__(self):
+        self._event = threading.Event()
+        self._lock = threading.Lock()
+        self.reason = ''
+        self.safeguard = False
+        self.by_user = False
+
+    def ask(self, reason='Stopped.', safeguard=False, by_user=False):
+        """Ask for the stop. Returns True if this was the first request."""
+        with self._lock:
+            if self._event.is_set():
+                return False
+            self.reason, self.safeguard, self.by_user = reason, safeguard, by_user
+            self._event.set()
+            return True
+
+    def is_set(self):
+        return self._event.is_set()
 
 
 def _far_apart(a, b, distance):
@@ -91,10 +134,16 @@ class FishingBot:
 
     ``on_click(x, y, practice)`` is called right after each right-click (or, in practice mode,
     instead of it), so the caller can keep a record of what was clicked.
+
+    ``stop_request`` lets the caller ask for a stop before this object exists. ``started_at`` is the
+    moment on ``clock`` the session was asked for, which is where the time limit counts from.
+    ``single_attempt`` is the test cast: the fishing key is pressed at most once, whatever happens,
+    and how that one attempt ended is left in ``attempt_outcome``.
     """
 
     def __init__(self, settings, window, vision, controls, clock=time.monotonic, idle=time.sleep, log=print,
-                 on_click=None, practice=False, on_look=None, stop_if_mouse_moves=False):
+                 on_click=None, practice=False, on_look=None, stop_if_mouse_moves=False, single_attempt=False,
+                 stop_request=None, started_at=None):
         self._settings = settings
         self._practice = practice  # watch only: nothing is pressed or clicked
         self._window = window
@@ -105,18 +154,25 @@ class FishingBot:
         self._log = log
         self._on_click = on_click
         self._on_look = on_look          # called with (cast number, seconds since the cast, what was seen)
-        self._best_this_cast = None      # how sure the surest look of the current cast was
+        self._best_this_cast = None      # the highest score the vision model gave during the current cast
         self.why_no_bite = ''            # the reason given for the last cast that ended without a click
+        self._single_attempt = single_attempt
+        self.attempt_outcome = ''        # of a single attempt: 'clicked', 'no_bite', 'interrupted' or 'stopped'
+        self.interrupted_by = ''         # why the last cast was cut short, in words
+        self._cast_key_pressed = False   # in a single attempt: the one press has been used
+        self._cast_was_made = False      # whether the cast now being handled got as far as pressing the key
         # A single test cast has nobody to press Resume for it, so it ends instead of pausing.
-        self._stop_if_mouse_moves = stop_if_mouse_moves
+        self._stop_if_mouse_moves = stop_if_mouse_moves or single_attempt
         self._window_width = 0           # of the game window, from the last look
         self._bring_game_forward = False  # asked for by Resume, done by the fishing loop
-        self._stop = threading.Event()
-        self._stop_lock = threading.Lock()
+        self._stop = stop_request if stop_request is not None else StopRequest()
+        # Held while a key press, pointer move or click is on its way, so a stop can wait for it to finish.
+        self._input_lock = threading.RLock()
         self._paused = threading.Event()
         self._paused_itself_at = None
         self._last_lure = None
-        self._started = None
+        self._started = started_at
+        self._deadline = None
         self._pointer = None            # where the pointer has to be: where the bot left it
         self._mouse_must_settle = True  # before the first cast, and again after every wait or pause
         self._settling_at = None
@@ -127,21 +183,34 @@ class FishingBot:
         self.stats = Stats()
         self.state = WAITING
         self.waiting_for = 'game'  # while WAITING: 'game' (not the window in front) or 'mouse' (not still yet)
-        self.stop_reason = ''
-        self.stopped_by_safeguard = False
+        self._set_deadline()
 
     # ----- control from outside -----
 
-    def stop(self, reason='Stopped.', safeguard=False):
-        """Stop for good. The first reason given is the one that is kept."""
-        with self._stop_lock:
-            if not self._stop.is_set():
-                self.stop_reason = reason
-                self.stopped_by_safeguard = safeguard
-                self._stop.set()
+    @property
+    def stop_reason(self):
+        return self._stop.reason
+
+    @property
+    def stopped_by_safeguard(self):
+        return self._stop.safeguard
+
+    def stop(self, reason='Stopped.', safeguard=False, by_user=False):
+        """Stop for good. The first reason given is the one that is kept.
+
+        Nothing new is sent once this has been called. A key press or click that was already on
+        its way is given a moment to finish, so that when this returns nothing is still being sent.
+        """
+        self._stop.ask(reason, safeguard, by_user)
+        if self._input_lock.acquire(timeout=INPUT_IN_FLIGHT_WAIT_SEC):
+            self._input_lock.release()
 
     def set_paused(self, paused, message=None):
         if paused == self._paused.is_set():
+            return
+        if paused and self._single_attempt:
+            # A paused test cast would never end, and resuming it would be a second attempt.
+            self._end_single_attempt('interrupted', 'it was paused')
             return
         # Whichever way this goes, the next cast waits for the mouse to be left alone again.
         self._require_still_mouse()
@@ -172,20 +241,58 @@ class FishingBot:
     def elapsed_seconds(self):
         return 0 if self._started is None else self._clock() - self._started
 
+    def seconds_left(self):
+        """Until the time limit, or None when there is none."""
+        return None if self._deadline is None else max(0.0, self._deadline - self._clock())
+
+    # ----- the end of the session: a stop, or the time limit -----
+
+    def _set_deadline(self):
+        minutes = self._settings.stop_after_minutes
+        if self._started is not None and minutes:
+            self._deadline = self._started + minutes * 60
+
+    def _stopped(self):
+        """Whether the session is over: a stop was asked for, or its time is up.
+
+        Looked at before every wait and before every input, in every state.
+        """
+        if self._stop.is_set():
+            return True
+        if self._deadline is not None and self._clock() >= self._deadline:
+            self._stop.ask(f'Stopped: your {self._settings.stop_after_minutes} minute limit is up.')
+            return True
+        return False
+
+    def _send(self, action):
+        """The one door every key press, pointer move and click goes through.
+
+        Nothing passes once a stop has been asked for, the time is up, or the bot is paused.
+        Returns whether the action was sent.
+        """
+        with self._input_lock:
+            if self._stopped() or self._paused.is_set():
+                return False
+            action()
+            return True
+
     # ----- the loops -----
 
     def run(self):
-        self._started = self._clock()
+        if self._started is None:
+            self._started = self._clock()
+            self._set_deadline()
 
         try:
             if self._practice:
                 # Nothing at all is sent in practice, not even the request to bring the game forward.
                 self._watch_only()
             else:
-                if not self._stop.is_set():
-                    self._window.focus()
+                self._send(self._window.focus)
                 self._fish()
         finally:
+            if self._single_attempt and not self.attempt_outcome:
+                self.attempt_outcome = 'stopped'
             self.state = STOPPED
 
     def _fish(self):
@@ -196,15 +303,45 @@ class FishingBot:
             self._apply_lure_if_due()
             result = self._cast()
 
-            if result is CastResult.INTERRUPTED:
-                continue
             if result is CastResult.MISSED:
                 self.stats.missed += 1
                 self.stats.misses_in_a_row += 1
                 self._fast_in_a_row = 0
                 self._log(self._why_no_bite())
+            elif result is CastResult.INTERRUPTED and self._cast_was_made:
+                self.stats.interrupted += 1
+
+            if self._single_attempt:
+                # One attempt, whatever came of it. An interrupted test is an outcome, not a reason to cast again.
+                if result is CastResult.CLICKED:
+                    self._end_single_attempt('clicked')
+                elif result is CastResult.MISSED:
+                    self._end_single_attempt('no_bite')
+                else:
+                    self._end_single_attempt('interrupted', self.interrupted_by or 'it was cut short')
+                break
+            if result is CastResult.INTERRUPTED:
+                continue
 
             self._sleep(random.randrange(0, 3))
+
+    def _end_single_attempt(self, outcome, why=''):
+        """Settle how the one test cast ended, and stop. The first outcome is the one that is kept."""
+        if self.attempt_outcome:
+            return
+        if self._stop.is_set() and outcome == 'interrupted':
+            # Someone stopped it, the time ran out, or a safeguard did: that reason is already kept.
+            self.attempt_outcome = 'stopped'
+            return
+        self.attempt_outcome = outcome
+        if outcome == 'clicked':
+            reason = 'The test cast is done.'
+        elif outcome == 'no_bite':
+            reason = f'The test cast saw no bite. {self.why_no_bite}'.strip()
+        else:
+            cast_again = 'It did not cast again.' if self._cast_key_pressed else 'Nothing was pressed.'
+            reason = f'The test cast was interrupted: {why}. {cast_again}'
+        self._stop.ask(reason)
 
     def _watch_only(self):
         """Practice mode: look for the splash and say what would be clicked, without any input."""
@@ -222,13 +359,15 @@ class FishingBot:
                 continue
 
             position = self._vision.find_splash(region)
+            if self._picture_is_not_of_the_game():
+                continue
             if self._screen_is_blank():
                 break
             self._note_look(self.elapsed_seconds())
             if position is not None:
-                self.stats.practice_clicks += 1
+                self.stats.practice_detections += 1
                 self._record_click(*position, practice=True)
-                self._log(f'Practice: it would have clicked the bobber now ({self.stats.practice_clicks} so far).')
+                self._log(f'Practice: it would have clicked the bobber now ({self.stats.practice_detections} so far).')
                 self._sleep(PRACTICE_PAUSE_SEC)
 
             self._sleep(frame_interval - (self._clock() - frame_started))
@@ -240,14 +379,12 @@ class FishingBot:
         self.stop(reason, safeguard=True)
 
     def _limit_reached(self):
-        minutes = self._settings.stop_after_minutes
-        if minutes and self.elapsed_seconds() >= minutes * 60:
-            self.stop(f'Stopped: your {minutes} minute limit is up.')
+        if self._stopped():  # includes the time limit
             return True
 
-        catches = self._settings.stop_after_catches
-        if catches and self.stats.looted >= catches:
-            self.stop(f'Stopped: you reached your limit of {catches} catch{"" if catches == 1 else "es"}.')
+        clicks = self._settings.stop_after_clicks
+        if clicks and self.stats.clicks >= clicks:
+            self.stop(f'Stopped: you reached your limit of {clicks} click{"" if clicks == 1 else "s"} on the bobber.')
             return True
 
         misses = self._settings.stop_after_misses
@@ -260,7 +397,7 @@ class FishingBot:
                           'way in, face the water and hide the buttons and bars.')
             elif 'closest thing' in self.why_no_bite and 'watched your bobber' not in self.why_no_bite:
                 advice = (f'{self.why_no_bite} If it keeps coming that close, lower "How sure it must be" '
-                          'under More options.')
+                          'under Detection in the settings.')
             elif self.why_no_bite:
                 advice = f'{self.why_no_bite} {advice}'
             self._trip(f'Stopped: {what}. {advice}')
@@ -294,8 +431,8 @@ class FishingBot:
                        'Something else on screen is fooling it. "What it clicked" shows what.')
             return True
 
-        # Real catches in between do not hide a spot that keeps coming back, so this looks at the
-        # last few catches together rather than at an unbroken run.
+        # Real bites in between do not hide a spot that keeps coming back, so this looks at the
+        # last few clicks together rather than at an unbroken run.
         tolerance = max(SAME_SPOT_MIN_PX, SAME_SPOT_SHARE * window_width)
         self._spots.append(spot)
         here = sum(1 for earlier in self._spots if not _far_apart(earlier, spot, tolerance))
@@ -324,12 +461,16 @@ class FishingBot:
         if now is None or self._pointer is None or not _far_apart(now, self._pointer, self._took_the_mouse_distance()):
             return False
 
+        self.interrupted_by = 'the mouse was moved'
         self._let_go('Paused because you moved the mouse. Press Resume when you are ready.',
                      'Stopped: the mouse moved, so it let go. Keep your hand off the mouse and try again.')
         return True
 
     def _let_go(self, paused, stopped):
         """Hand the mouse over: pause, or in a test cast, which has nobody to resume it, stop."""
+        if self._single_attempt:
+            self._end_single_attempt('interrupted', self.interrupted_by or 'the mouse was moved')
+            return
         if self._stop_if_mouse_moves:
             self.stop(stopped)
             return
@@ -364,6 +505,7 @@ class FishingBot:
         """Whether the game window is no longer where it was when the splash was seen there."""
         if self._window.capture_region() == region:
             return False
+        self.interrupted_by = 'the game window moved'
         self._log('The game window moved, so that click was skipped.')
         return True
 
@@ -382,8 +524,9 @@ class FishingBot:
         announced = False
         practice = self._practice
         waiting_for_mouse_since = None
+        waiting_since = self._clock()
 
-        while not self._stop.is_set():
+        while not self._stopped():
             if not self._window.exists():
                 self.stop('Stopped: the game was closed.')
                 return False
@@ -397,7 +540,7 @@ class FishingBot:
             if self._bring_game_forward:
                 self._bring_game_forward = False
                 if not practice and not self._window.is_foreground():
-                    self._window.focus()
+                    self._send(self._window.focus)
                     self._idle(POLL_INTERVAL_SEC * 3)  # coming forward takes a moment
                     continue
 
@@ -420,6 +563,11 @@ class FishingBot:
                     self._log('Waiting for the game to be the window in front. Nothing is pressed until it is.')
                     announced = True
 
+            if self._single_attempt and self._clock() - waiting_since >= SINGLE_ATTEMPT_WAIT_SEC:
+                self._end_single_attempt('interrupted', 'the game never became the window in front' if self.waiting_for == 'game'
+                                         else 'the mouse was never left alone')
+                return False
+
             self._idle(POLL_INTERVAL_SEC)
 
         return False
@@ -428,19 +576,18 @@ class FishingBot:
         # The slow question first and the flags last: a stop or pause that arrives while the system
         # is being asked about the window is then still seen.
         in_front = self._window.is_foreground()
-        return in_front and not self._stop.is_set() and not self._paused.is_set()
+        return in_front and not self._stopped() and not self._paused.is_set()
 
     def _press(self, key):
         if self._user_took_the_mouse() or not self._can_act():
             return False
-        self._controls.press(key)
-        return True
+        return self._send(lambda: self._controls.press(key))
 
     def _sleep(self, seconds):
-        """Sleep in short slices so stopping takes effect quickly."""
+        """Sleep in short slices so that stopping, and the time limit, take effect quickly."""
         deadline = self._clock() + seconds
 
-        while not self._stop.is_set():
+        while not self._stopped():
             remaining = deadline - self._clock()
             if remaining <= 0:
                 break
@@ -460,6 +607,19 @@ class FishingBot:
             self._log(f'Put on a lure. The next one is due in {settings.lure_minutes} minutes.')
             self._sleep(LURE_APPLY_WAIT_SEC)
 
+    def _picture_is_not_of_the_game(self):
+        """Asked right after a picture was taken: did the game lose the front while it was being taken?
+
+        If so the picture may show whatever took its place. It is thrown away unseen: not acted on,
+        not shown and not kept for a report.
+        """
+        if self._window.is_foreground():
+            return False
+        forget = getattr(self._vision, 'forget_last', None)
+        if forget is not None:
+            forget()
+        return True
+
     def _look_before_cast(self):
         """Let the vision see the water as it is before the bobber lands, if it wants to."""
         before_cast = getattr(self._vision, 'before_cast', None)
@@ -470,17 +630,35 @@ class FishingBot:
             if region is None:
                 return
             sighting = before_cast(region)
+            if self._picture_is_not_of_the_game():
+                return
             if sighting is not None:
                 # For the report: these belong to the cast that is about to be made, before its start.
                 self._pass_on_look(self.stats.casts + 1, (picture - PICTURES_BEFORE_CAST) * BEFORE_CAST_GAP_SEC, sighting)
             self._sleep(BEFORE_CAST_GAP_SEC)
 
+    def _interrupted(self, why):
+        self.interrupted_by = self.interrupted_by or why
+        return CastResult.INTERRUPTED
+
+    def _why_it_cannot_act(self):
+        if self._stop.is_set():
+            return 'it was stopped'
+        if self._paused.is_set():
+            return self.interrupted_by or 'it was paused'
+        return self.interrupted_by or 'the game was no longer the window in front'
+
     def _cast(self):
+        self.interrupted_by = ''
+        self._cast_was_made = False
         if self._recasting_too_often():
-            return CastResult.INTERRUPTED
+            return self._interrupted('casting kept getting interrupted')
+        if self._single_attempt and self._cast_key_pressed:
+            return self._interrupted('the one cast had already been made')  # never a second press, whatever led here
         self._look_before_cast()
         if not self._press(self._settings.fishing_key):
-            return CastResult.INTERRUPTED
+            return self._interrupted(self._why_it_cannot_act())
+        self._cast_key_pressed = self._cast_was_made = True
         cast_made = getattr(self._vision, 'cast_started', None)
         if cast_made is not None:
             cast_made()
@@ -499,10 +677,10 @@ class FishingBot:
         while self._clock() < deadline or self._bobber_still_out(deadline):
             frame_started = self._clock()
             if self._user_took_the_mouse():
-                return CastResult.INTERRUPTED
+                return self._interrupted('the mouse was moved')
             if not self._can_act():
                 self._say_if_not_in_front('so that cast was dropped')
-                return CastResult.INTERRUPTED
+                return self._interrupted(self._why_it_cannot_act())
 
             # Read on every frame, so the window can be moved or resized while fishing.
             region = self._window.capture_region()
@@ -516,8 +694,11 @@ class FishingBot:
                 continue
 
             position = self._vision.find_splash(region)
+            if self._picture_is_not_of_the_game():
+                self._say_if_not_in_front('so that cast was dropped')
+                return self._interrupted(self._why_it_cannot_act())
             if self._screen_is_blank():
-                return CastResult.INTERRUPTED
+                return self._interrupted('the game screen went black')
             self._note_look(self._clock() - cast_started)
 
             if getattr(self._vision, 'cast_is_over', False):
@@ -531,21 +712,25 @@ class FishingBot:
             if position is not None:
                 spot = (position[0] - region['left'], position[1] - region['top'])
                 if self._not_a_plausible_catch(self._clock() - cast_started, spot, region['width']):
-                    return CastResult.INTERRUPTED
-                return CastResult.LOOTED if self._loot(position[0], position[1], region) else CastResult.INTERRUPTED
+                    return self._interrupted('a safeguard stopped it')
+                if self._loot(position[0], position[1], region):
+                    return CastResult.CLICKED
+                return self._interrupted(self._why_it_cannot_act())
 
             # Looking a few times a second is enough to catch the splash and leaves the CPU mostly idle.
             self._sleep(frame_interval - (self._clock() - frame_started))
 
+        if self._stopped():
+            return self._interrupted('it was stopped')
         return CastResult.MISSED
 
     def _bobber_still_out(self, deadline):
         """Past the wait that was set: is the bobber still floating, so that a bite can still come?"""
-        return (self._clock() < deadline + LONGEST_EXTRA_WAIT_SEC
+        return (self._clock() < deadline + LONGEST_EXTRA_WAIT_SEC and not self._stopped()
                 and bool(getattr(self._vision, 'bobber_still_out', False)))
 
     def _note_look(self, seconds_since_cast):
-        """Remember how sure the surest look of this cast was, and pass the look on for the report."""
+        """Remember the vision model's best score of this cast, and pass the look on for the report."""
         sighting = getattr(self._vision, 'last', None)
         score = getattr(getattr(sighting, 'detection', None), 'score', None)
         if score is None:
@@ -571,15 +756,14 @@ class FishingBot:
             # The vision knows both ways it looked: by the splash's look and by the bobber's movement.
             self.why_no_bite = explain(self._best_this_cast)
         elif self._best_this_cast is not None:
-            sure, needed = round(self._best_this_cast * 100), round(self._settings.confidence * 100)
-            if sure < 5:
+            scored, needed = round(self._best_this_cast * 100), round(self._settings.confidence * 100)
+            if scored < 5:
                 self.why_no_bite = 'It saw nothing that looked like one.'
-            elif sure < needed:
-                self.why_no_bite = f'The closest thing it saw was {sure}% sure, and it needs {needed}%.'
-            # Otherwise it was sure enough and held back for a reason it has already given.
-        return f'No bite on that cast. {self.why_no_bite}'.strip()
+            elif scored < needed:
+                self.why_no_bite = f'The closest thing it saw scored {scored}%, and it needs {needed}%.'
+            # Otherwise it scored enough and was held back for a reason it has already given.
+        return f'No bite seen on that cast. {self.why_no_bite}'.strip()
 
-    # Right click on the bobber to loot the fish, player must enable automatic looting
     def _say_if_not_in_front(self, consequence):
         """Nothing is skipped in silence: if the game lost the front on its own, say what that cost."""
         if not self._stop.is_set() and not self._paused.is_set():
@@ -603,16 +787,36 @@ class FishingBot:
         if landed is None or not _far_apart(landed, (x, y), self._took_the_mouse_distance()):
             return False
         self._pointer = landed
+        self.interrupted_by = 'the mouse pointer did not end up on the bobber'
         why = ('the mouse pointer did not end up on the bobber. Either you moved the mouse, '
                'or something is holding the pointer in place.')
         self._let_go(f'Paused: {why} Press Resume when you are ready.', f'Stopped: {why}')
         return True
 
+    def _how_it_was_spotted(self):
+        """Which way the bite that is about to be clicked was spotted, and that way's own measurement.
+
+        The two measurements are different things and neither is a probability: the vision model
+        gives a score, and movement is given as a multiple of what counts as a bite.
+        """
+        sighting = getattr(self._vision, 'last', None)
+        by = getattr(sighting, 'by', '')
+        if by == 'movement':
+            strength = getattr(getattr(sighting, 'movement', None), 'strength', None)
+            return by, '' if strength is None else f' by movement ({strength:.1f} times what a bite takes)'
+        if by == 'look':
+            score = getattr(getattr(sighting, 'detection', None), 'score', None)
+            return by, '' if score is None else f' by its look (score {round(score * 100)}%)'
+        return '', ''
+
+    # Right click on the bobber to loot the fish, player must enable automatic looting
     def _loot(self, x, y, region):
+        by, how = self._how_it_was_spotted()
         self._sleep(random.random())
         if self._click_is_off(region):
             return False
-        self._controls.moveTo(x, y, random.uniform(0.1, 0.3))
+        if not self._send(lambda: self._controls.moveTo(x, y, random.uniform(0.1, 0.3))):
+            return False
         if self._pointer_missed(x, y):
             return False
         self._expect_pointer_at(x, y)
@@ -623,11 +827,16 @@ class FishingBot:
         if self._click_is_off(region):
             return False
         # Click at the splash itself rather than wherever the pointer is.
-        self._controls.click(x=x, y=y, button='right')
+        if not self._send(lambda: self._controls.click(x=x, y=y, button='right')):
+            return False
         self._expect_pointer_at(x, y)
 
-        self.stats.looted += 1
+        self.stats.clicks += 1
         self.stats.misses_in_a_row = 0
-        self._log(f'Got a bite and clicked the bobber ({self.stats.looted} so far).')
+        if by == 'look':
+            self.stats.by_look += 1
+        elif by == 'movement':
+            self.stats.by_movement += 1
+        self._log(f'Saw a bite{how} and clicked the bobber (click {self.stats.clicks}).')
         self._record_click(x, y, practice=False)
         return True

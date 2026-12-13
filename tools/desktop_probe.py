@@ -405,15 +405,15 @@ def main():
         thread = threading.Thread(target=run, daemon=True)
         thread.start()
         deadline = time.monotonic() + 40
-        while bot.stats.looted < 1 and thread.is_alive() and time.monotonic() < deadline:
+        while bot.stats.clicks < 1 and thread.is_alive() and time.monotonic() < deadline:
             pump(0.1)
         bot.stop()
         pump(0.5)
         thread.join(5)
         clicks = [event for event in events if event[0] == 'button' and event[1] in (2, 3)]
         on_target = any(abs(event[2] - SPLASH[0]) <= NEAR and abs(event[3] - SPLASH[1]) <= NEAR for event in clicks)
-        passed = bot.stats.looted >= 1 and ('key', 'f') in events and on_target and not crashed
-        return passed, (f'casts {bot.stats.casts}, looted {bot.stats.looted}; window received key f: {("key", "f") in events}, '
+        passed = bot.stats.clicks >= 1 and ('key', 'f') in events and on_target and not crashed
+        return passed, (f'casts {bot.stats.casts}, clicks {bot.stats.clicks}; window received key f: {("key", "f") in events}, '
                         f'right-clicks: {clicks}; picture just before the cast: {before_cast}; error in the loop: {crashed or None}; '
                         f'paused: {bot.paused}; log: {messages[-4:]}; calls: {trace if not passed else trace[:10]}')
 

@@ -120,7 +120,7 @@ def test_fishes_end_to_end_with_the_real_detector(service, platform):
     assert service.start() == []
     assert service.start() == ['It is already running.']
 
-    assert wait_for(lambda: service.snapshot()['stats']['looted'] >= 1)
+    assert wait_for(lambda: service.snapshot()['stats']['clicks'] >= 1)
     running = service.snapshot()
     service.stop()
     service.wait(10)
@@ -136,14 +136,14 @@ def test_fishes_end_to_end_with_the_real_detector(service, platform):
     assert running['stats']['inference_ms'] > 0
     assert not stopped['running'] and stopped['state'] == 'idle'
     assert stopped['message'] == 'Stopped.'
-    assert stopped['stats']['looted'] >= 1  # the last session's numbers stay visible
+    assert stopped['stats']['clicks'] >= 1  # the last session's numbers stay visible
 
 
 def test_every_click_is_kept_with_the_picture_it_was_based_on(service, platform):
     assert service.snapshot()['clicks'] == []
 
     service.start()
-    assert wait_for(lambda: service.snapshot()['stats']['looted'] >= 1)
+    assert wait_for(lambda: service.snapshot()['stats']['clicks'] >= 1)
     service.stop()
     service.wait(10)
 
@@ -163,13 +163,13 @@ def test_a_test_cast_is_one_cast_and_hands_the_page_back(service, platform):
     service.wait(10)
 
     snapshot = service.snapshot()
-    assert (snapshot['test'], snapshot['test_result']) == (True, 'caught')
-    assert (snapshot['stats']['casts'], snapshot['stats']['looted']) == (1, 1)
+    assert (snapshot['test'], snapshot['test_result']) == (True, 'clicked')
+    assert (snapshot['stats']['casts'], snapshot['stats']['clicks']) == (1, 1)
     assert snapshot['message'] == 'The test cast is done.'
     assert snapshot['stopped_by_safeguard'] is False
     assert [event[1] for event in platform.game.events if event[0] == 'press'] == ['f']  # one cast, and no lure
     assert platform.brought_back == ['the page']
-    assert service.store.settings.stop_after_catches == 0  # the saved settings are untouched
+    assert service.store.settings.stop_after_clicks == 0  # the saved settings are untouched
 
 
 def test_by_movement_alone_it_fishes_without_the_model_having_a_say(service, platform):
@@ -179,7 +179,7 @@ def test_by_movement_alone_it_fishes_without_the_model_having_a_say(service, pla
     service.store.update({'spot_bites_by': 'movement'})
 
     service.start()
-    assert wait_for(lambda: service.snapshot()['stats']['looted'] >= 2, timeout=60)
+    assert wait_for(lambda: service.snapshot()['stats']['clicks'] >= 2, timeout=60)
     service.stop()
     service.wait(10)
 
@@ -190,7 +190,11 @@ def test_by_movement_alone_it_fishes_without_the_model_having_a_say(service, pla
         # On a bobber, wherever it landed. Matched by place, not by count: a slow machine may miss a cast.
         nearest = min(platform.game.landings, key=lambda landing: abs(landing[0] - click[2]) + abs(landing[1] - click[3]))
         assert click[2:] == pytest.approx(nearest, abs=12)
-    assert all(click['score'] == 0 for click in snapshot['clicks'])   # the model was never asked
+    # Each click says how it was spotted, with movement's own measure. The model was never asked,
+    # so there is no score to show, and certainly not "0% sure".
+    assert snapshot['clicks'] and all(click['by'] == 'movement' and click['score'] is None for click in snapshot['clicks'])
+    assert all(click['strength'] >= 1.0 for click in snapshot['clicks'])   # 1.0 is what counts as a bite
+    assert snapshot['stats']['by_movement'] == snapshot['stats']['clicks'] and snapshot['stats']['by_look'] == 0
 
 
 def test_practice_goes_by_look_whatever_is_chosen(service, monkeypatch):
@@ -273,15 +277,22 @@ def test_the_report_holds_the_last_casts_the_clicks_and_the_log(service, platfor
     assert wait_for(lambda: not service.running, timeout=30)
     service.wait(10)
 
-    archive = zipfile.ZipFile(io.BytesIO(service.report_zip()))
+    archive = zipfile.ZipFile(io.BytesIO(service.report_zip(include_pictures=True)))
     names = archive.namelist()
     text = archive.read('report.txt').decode()
 
     assert 'Pretend game: no real screen or game window is used.' in text
-    assert 'fishing_key: f' in text and 'Got a bite and clicked the bobber (1 so far).' in text
-    assert 'Cast 1:' in text and 'Sure enough to click at' in text
+    assert 'fishing_key: f' in text and 'and clicked the bobber (click 1).' in text
+    assert 'Cast 1:' in text and 'A bite was called at' in text
+    assert f'Session: {service.snapshot()["session"]["id"]}' in text
+    assert 'whether a click caught a fish: not known' in text
     assert any(name.startswith('casts/cast-0001/') and name.endswith('.jpg') for name in names)
-    assert any(name.startswith('clicked/click-') for name in names) and 'last-picture.jpg' in names
+    assert any(name.startswith('clicked/click-001-look-score-') for name in names) and 'last-picture.jpg' in names
+
+    # Without that choice, the very same report holds words and numbers only.
+    plain = zipfile.ZipFile(io.BytesIO(service.report_zip())).namelist()
+    assert 'report.txt' in plain and 'casts/cast-0001/looks.json' in plain
+    assert not any(name.endswith('.jpg') for name in plain)
 
 
 def test_a_report_can_be_made_before_anything_has_happened(service):
@@ -290,7 +301,7 @@ def test_a_report_can_be_made_before_anything_has_happened(service):
 
     text = zipfile.ZipFile(io.BytesIO(service.report_zip())).read('report.txt').decode()
 
-    assert 'No cast has been recorded yet.' in text and 'state: idle' in text
+    assert 'No cast has been recorded.' in text and 'state: idle' in text
 
 
 def test_checking_the_game_hands_the_page_back(service, platform):
@@ -335,7 +346,7 @@ def test_practice_sends_nothing_and_still_records_what_it_would_click(service, p
     assert wait_for(lambda: service.snapshot()['state'] == 'practice')
 
     platform.game.cast()  # the user casts in the game themselves
-    assert wait_for(lambda: service.snapshot()['stats']['practice_clicks'] >= 1)
+    assert wait_for(lambda: service.snapshot()['stats']['practice_detections'] >= 1)
     service.stop()
     service.wait(10)
 
@@ -343,7 +354,7 @@ def test_practice_sends_nothing_and_still_records_what_it_would_click(service, p
     assert platform.game.events == []
     assert snapshot['clicks'][0]['practice'] is True
     assert (snapshot['clicks'][0]['x'], snapshot['clicks'][0]['y']) == pytest.approx(platform.game.landings[0], abs=6)
-    assert snapshot['stats']['looted'] == 0 and snapshot['stats']['casts'] == 0
+    assert snapshot['stats']['clicks'] == 0 and snapshot['stats']['casts'] == 0
     assert snapshot['practice'] is True
 
     service.start()  # a normal start afterwards is a normal session again

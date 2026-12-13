@@ -1,10 +1,19 @@
-"""Optional helper that talks to a language model running on the user's own computer.
+"""Optional helper that talks to a language model, normally one running on this computer.
 
 It speaks the OpenAI-compatible chat API, which Ollama, LM Studio and llama.cpp all provide, so
-any local model works; the default is Qwen3 8B on Ollama. The model is given the current
-settings, statistics and recent log lines, and may answer and *suggest* setting changes.
-Suggestions go through the same validation as the settings form and are only applied when the
-user presses Apply. The model never controls the game and is never part of the fishing loop.
+any local model works; the default is Qwen3 8B on Ollama. The app works the same with it off.
+
+What it may and may not do:
+
+- It is sent words only: the question, the fishing settings, the numbers of the session and the
+  last few lines of the log. It is never sent a picture, and there is no code path that could.
+- A server on another computer is sent nothing until the person has allowed that address.
+- It may answer and *suggest* setting changes. Suggestions go through the same validation as the
+  settings form and are only applied when the person confirms them.
+- It may not touch the stop and pause keys, the "let go when I move the mouse" safeguard, or its
+  own connection and permission settings, and it may not switch a limit off.
+
+The model never controls the game and is never part of the fishing loop.
 """
 from __future__ import annotations
 
@@ -14,9 +23,9 @@ import re
 import socket
 import urllib.error
 import urllib.request
-from urllib.parse import urlparse
 
-from fishbot.settings import LABELS, RANGES, apply_changes
+from fishbot import report
+from fishbot.settings import LABELS, RANGES, apply_changes, is_this_computer, other_computer
 
 TIMEOUT_SEC = 180
 TEST_TIMEOUT_SEC = 8
@@ -24,32 +33,40 @@ MAX_MESSAGES = 20
 MAX_MESSAGE_CHARS = 4000
 MAX_REPLY_TOKENS = 700
 LOG_LINES_SHARED = 15
-LOOPBACK_HOSTS = {'localhost', '127.0.0.1', '::1'}
 
-# The settings the model may suggest, with the values it may use. Its own connection
-# settings are deliberately absent: a model must not be able to redirect itself.
+# The settings the model may suggest, with the values it may use. Absent on purpose: the stop and
+# pause keys and the mouse safeguard (the emergency controls), and everything about the assistant
+# itself (where information is sent, and the permission to send it).
 SUGGESTABLE = {
     'fishing_key': 'key the Fishing spell is bound to, e.g. "f", "1", "space"',
     'lure_enabled': 'true or false',
     'lure_key': 'key the lure is bound to',
     'lure_minutes': 'how long one lure lasts',
     'cast_seconds': 'how long to wait for a bite before casting again (default 20)',
-    'confidence': 'how sure the detector must be, as a fraction (default 0.8)',
+    'confidence': 'the score the vision model must give before it counts as a bite, as a fraction (default 0.8)',
     'scan_area': '"full" (whole window, most reliable), "center75" (about a third less CPU) or "center50" (about 60% less)',
     'spot_bites_by': '"both" (default), "movement" (finds the bobber after the cast and watches it for the burst of a bite; '
                      'works in Classic, where the trained model often does not) or "look" (the trained model only)',
-    'checks_per_second': 'how often it looks for the splash (default 5)',
-    'cpu_threads': 'CPU threads for the detector (default 2)',
-    'stop_after_minutes': 'stop after this many minutes, 0 = no limit',
-    'stop_after_catches': 'stop after this many catches, 0 = no limit; a simple way to stop before the bags fill up',
-    'stop_after_misses': 'stop after this many casts in a row with no bite seen, 0 = off (default 5)',
-    'pause_on_mouse_move': 'true (default) = pause as soon as the user moves the mouse',
-    'pause_hotkey': '"f1" to "f12"',
-    'stop_hotkey': '"f1" to "f12"',
+    'checks_per_second': 'how often it looks at the game (default 5)',
+    'cpu_threads': 'CPU threads for the vision model (default 2)',
+    'stop_after_minutes': 'stop after this many minutes, counted from Start and including pauses; 0 = no limit',
+    'stop_after_clicks': 'stop after this many clicks on the bobber, 0 = no limit; a simple way to stop before the bags fill up',
+    'stop_after_misses': 'stop after this many casts in a row with no bite seen (default 5)',
 }
 
-GUIDE = """\
-You are the built-in helper of WoW Fish YOLO, a fishing bot for World of Warcraft that runs on the user's own computer.
+# Limits the person set. The model may move them, but not switch them off (0).
+LIMITS = ('stop_after_minutes', 'stop_after_clicks', 'stop_after_misses')
+NOT_THE_ASSISTANTS = 'the assistant may not change this; change it yourself in the settings'
+NOT_OFF = 'the assistant may not switch a limit off; change it yourself under Session limits'
+
+SENT = ('The question you type, and the earlier questions and answers of this conversation.',
+        'Your fishing settings: keys, timings, detection and limits.',
+        'Which system this is, what the app is doing, and the numbers of the current or last session.',
+        f'The last {LOG_LINES_SHARED} lines of the activity log, with your user name and computer name taken out.')
+NEVER_SENT = ('Pictures of your game or screen. The assistant is never sent a picture.',
+              'Your files, your user name, your computer name, or anything from the game itself.')
+
+GUIDE = """You are the built-in helper of WoW Fish YOLO, a fishing bot for World of Warcraft that runs on the user's own computer.
 You help the user set the bot up and fix problems. You cannot see the screen or the game and you cannot press keys.
 You can only answer and suggest setting changes; the user decides whether to apply them.
 
@@ -58,39 +75,45 @@ How the bot works:
   right-clicks the bobber. Auto Loot must be on in the game.
 - It spots a bite two ways (setting spot_bites_by): by its look, with a small vision model trained on the
   Cataclysm version, which often fails in Classic; and by movement, where it finds the bobber after the cast
-  and watches that spot for the burst of a bite. "How sure it must be" (confidence) only applies to the look.
+  and watches that spot for the burst of a bite. The score needed (confidence) only applies to the look.
+  Movement needs a few calm looks first, so a bite in the first two or three seconds of a cast is missed.
 - It only sends keys and clicks while the game is the window in front.
-- The model was trained in first-person view with the game interface hidden (Alt+Z).
+- The vision model was trained in first-person view with the game interface hidden (Alt+Z).
+- The app counts what it did: casts, clicks on the bobber, casts with no bite seen, interrupted casts. It cannot
+  see whether a click caught a fish, so never tell the user how many fish were caught.
 - The page has three set-up steps: pick the fishing key, "Check my game" (shows what the bot sees) and
-  "Do one test cast" (one real cast, then it shows what it clicked). "What it clicked" keeps the pictures of
-  its clicks. The lure is under "More options".
-- It stops by itself when things stop looking like fishing: several misses in a row, splashes that come too
-  soon or always on the same spot, constant recasting, or a black screen. It pauses when the user moves the mouse.
+  "Do one test cast" (exactly one cast, then it shows what it clicked). The other options are under Settings,
+  in the sections General, Detection, Performance, Session limits, Diagnostics and AI assistant.
+- "Practice" only watches and never presses or clicks. It always goes by the look of a splash, whatever
+  spot_bites_by says, because movement needs the bot's own cast to know where the bobber is.
+- It stops by itself when things stop looking like fishing: several casts in a row with no bite seen, bites that
+  come too soon or always on the same spot, constant recasting, or a black screen. It pauses when the user
+  moves the mouse. The stop key (F9 unless changed) stops it at any moment.
 
 Common problems:
-- Every cast misses: not in first-person view; interface not hidden; the bobber lands outside the scanned area
-  (use "full"); wrong fishing key; confidence too high (try 0.7); cast_seconds shorter than the real cast.
+- No bite seen on any cast: not in first-person view; interface not hidden; the bobber lands outside the watched
+  area (use "full"); wrong fishing key; the score needed is too high (try 0.7); cast_seconds shorter than the real
+  cast; in Classic, use "movement" or "both".
 - Full bags: the bot cannot see the bags and does nothing with what is in them. When they are full it keeps
-  casting and clicking, but nothing more is kept, and "Caught" keeps counting. Advise emptying the bags first and
-  setting stop_after_catches or stop_after_minutes. The game itself can throw away grey junk with a macro on the fishing key; the steps
-  are in docs/help.md under "Keeping your bags clear". Do not write that macro yourself.
+  casting and clicking, but nothing more is kept. Advise emptying the bags first and setting stop_after_clicks
+  or stop_after_minutes.
 - Nothing happens: the game is not the window in front; on macOS the Accessibility permission is missing;
   on Windows the game runs as administrator and the bot does not.
 - The preview is black on macOS: the Screen Recording permission is missing.
-- High CPU use: a smaller scan_area, fewer checks_per_second, fewer cpu_threads.
+- High CPU use: a smaller scan_area, fewer checks_per_second, fewer cpu_threads, or "movement", which does not
+  load the vision model at all.
 
 Rules:
 - Keep answers short and in plain language.
 - Suggest changes only when the user asks for them or they clearly fix the problem described.
 - Only use the settings listed below, with values in the allowed range.
-- Do not suggest switching a safeguard off (pause_on_mouse_move, stop_after_misses, stop_after_minutes)
-  unless the user asks for exactly that. For a first run or after a problem, tell the user to press
-  "Practice first" on the page: it only watches and never presses or clicks.
+- You cannot change the stop key, the pause key, the "let go when I move the mouse" safeguard or anything about
+  the assistant itself, and you cannot switch a limit off. If the user wants that, tell them where it is in Settings.
+- For a first run or after a problem, tell the user to press "Practice" on the page.
 - Do not help with hiding the bot from the game or its operator. Say you cannot help with that.
 """
 
-ANSWER_FORMAT = """\
-Answer with one JSON object and nothing else:
+ANSWER_FORMAT = """Answer with one JSON object and nothing else:
 {"reply": "<what to tell the user>", "changes": {"<setting>": <new value>}}
 Use {} for "changes" when no setting should change.
 """
@@ -132,12 +155,20 @@ def parse_answer(text):
 
 
 def review_changes(settings, proposed, system):
-    """Check proposed changes. Returns (changes that are valid and new, {name: why it was rejected})."""
+    """Check proposed changes. Returns (changes that are valid and new, {name: why it was rejected}).
+
+    This is the one place that decides what the assistant may change. It is used when the model
+    answers and again when the person applies a suggestion, so the page cannot let more through.
+    """
     allowed = {name: value for name, value in proposed.items() if name in SUGGESTABLE}
-    rejected = {name: 'the assistant may not change this' for name in proposed if name not in SUGGESTABLE}
+    rejected = {name: NOT_THE_ASSISTANTS for name in proposed if name not in SUGGESTABLE}
 
     updated, errors = apply_changes(settings, allowed, system)
     rejected.update(errors)
+    for name in LIMITS:
+        # A limit that is on stays on; one that is off (0) may stay off, which changes nothing.
+        if name in allowed and name not in errors and getattr(updated, name) == 0 and getattr(settings, name) != 0:
+            rejected[name] = errors[name] = NOT_OFF
     changes = {name: getattr(updated, name) for name in allowed
                if name not in errors and getattr(updated, name) != getattr(settings, name)}
     return changes, rejected
@@ -164,7 +195,7 @@ class Assistant:
         request = urllib.request.Request(url, data=data, headers={'Content-Type': 'application/json'})
 
         # A server on this computer must be reached directly, never through a system proxy.
-        local = (urlparse(url).hostname or '') in LOOPBACK_HOSTS
+        local = is_this_computer(url)
         opener = urllib.request.build_opener(urllib.request.ProxyHandler({})) if local else urllib.request.build_opener()
 
         try:
@@ -207,30 +238,61 @@ class Assistant:
             message = f'Connected, but {wanted} is not installed. With Ollama, run: ollama pull {wanted}'
         else:
             message = 'Connected, but the server lists no models.'
-        if (urlparse(settings.assistant_url).hostname or '') not in LOOPBACK_HOSTS:
-            message += ' Note: this server is another computer; your settings and log lines are sent to it.'
-        return {'ok': installed, 'message': message, 'models': models}
+        remote = other_computer(settings.assistant_url)
+        if remote:
+            # Asking which models it has sends nothing of the person's. Saying so is part of the answer.
+            message += (f' This server is another computer ({remote}). ' +
+                        ('You have allowed questions, settings and activity lines to be sent to it.'
+                         if self._allowed() else 'Nothing of yours has been sent to it, and nothing will be until you allow it.'))
+        return {'ok': installed, 'message': message, 'models': models, 'this_computer': not remote}
 
-    # ----- chat -----
+    # ----- where it goes, and what goes -----
 
-    def _system_prompt(self):
+    def _allowed(self):
+        """Whether the server may be sent anything: always on this computer, elsewhere only with permission."""
+        settings = self._service.store.settings
+        remote = other_computer(settings.assistant_url)
+        return not remote or settings.assistant_remote_consent == remote
+
+    def _context(self):
+        """The lines about this computer's session that go with every question. Words only."""
         snapshot = self._service.snapshot()
         settings = self._service.store.settings
         current = {name: getattr(settings, name) for name in SUGGESTABLE}
         stats = snapshot['stats']
-        recent = [entry['message'] for entry in snapshot['log'][-LOG_LINES_SHARED:]]
+        hide = report._names_to_hide()
+        recent = [report.redact(entry['message'], hide) for entry in snapshot['log'][-LOG_LINES_SHARED:]]
+        return [
+            f'Current settings: {json.dumps(current)}',
+            f'System: {snapshot["platform"]["label"]}. Bot state: {snapshot["state"]}.',
+            f'Last or current session: {stats["casts"]} casts, {stats["clicks"]} clicks on the bobber '
+            f'({stats["by_look"]} by look, {stats["by_movement"]} by movement), {stats["missed"]} casts with no bite seen, '
+            f'{stats["interrupted"]} interrupted. Whether a click caught a fish is not known.',
+            'Recent activity:' if recent else 'Recent activity: none yet.',
+            *[f'- {line}' for line in recent],
+        ]
 
+    def preview(self):
+        """Exactly what would go to the model server with the next question, for the person to read first."""
+        settings = self._service.store.settings
+        remote = other_computer(settings.assistant_url)
+        return {'this_computer': not remote, 'other_computer': remote, 'allowed': self._allowed(),
+                'address': settings.assistant_url, 'model': settings.assistant_model,
+                'encrypted': settings.assistant_url.lower().startswith('https://'),
+                'sent': list(SENT), 'never_sent': list(NEVER_SENT),
+                'context': '\n'.join(self._context()),
+                'also': 'Fixed instructions about how this app works are sent too. They hold nothing about you.'}
+
+    # ----- chat -----
+
+    def _system_prompt(self):
+        settings = self._service.store.settings
         prompt = '\n'.join([
             GUIDE,
             'Settings you may suggest:',
             describe_settings(),
             '',
-            f'Current settings: {json.dumps(current)}',
-            f'System: {snapshot["platform"]["label"]}. Bot state: {snapshot["state"]}.',
-            f'Last or current session: {stats["casts"]} casts, {stats["looted"]} caught, {stats["missed"]} missed, '
-            f'{stats["inference_ms"]} ms per look.',
-            'Recent activity:' if recent else 'Recent activity: none yet.',
-            *[f'- {line}' for line in recent],
+            *self._context(),
             '',
             ANSWER_FORMAT,
         ])
@@ -262,6 +324,9 @@ class Assistant:
         settings = self._service.store.settings
         if not settings.assistant_enabled:
             raise AssistantError(409, 'Turn the assistant on first.')
+        if not self._allowed():
+            raise AssistantError(403, f'The assistant is set to another computer ({other_computer(settings.assistant_url)}). '
+                                      'Nothing is sent to it until you allow that under AI assistant in the settings.')
         messages = self._tidy_messages(messages)
 
         conversation = [{'role': 'system', 'content': self._system_prompt()}]
@@ -291,4 +356,24 @@ class Assistant:
             reply = 'Here is what I suggest.'
 
         return {'reply': reply, 'changes': changes, 'rejected': rejected,
+                'labels': {name: LABELS.get(name, name) for name in {**changes, **rejected}}}
+
+    def apply(self, proposed):
+        """Apply suggestions the person has confirmed. All of them, or none.
+
+        They are checked here again, so nothing the assistant may not change gets through even if
+        the page asks for it. Returns {'applied', 'settings', 'rejected', 'labels'}.
+        """
+        store = self._service.store
+        if not isinstance(proposed, dict) or not proposed:
+            raise AssistantError(400, 'There is nothing to apply.')
+        changes, rejected = review_changes(store.settings, proposed, self._service.platform.SYSTEM)
+        if not rejected and changes:
+            try:
+                _, errors = store.update(changes, all_or_nothing=True)
+            except OSError as error:
+                raise AssistantError(500, 'The changes are in use now, but the settings file could not be saved '
+                                          f'({error.strerror or error}).') from None
+            rejected = dict(errors)
+        return {'applied': not rejected, 'settings': store.settings.to_dict(), 'rejected': rejected,
                 'labels': {name: LABELS.get(name, name) for name in {**changes, **rejected}}}

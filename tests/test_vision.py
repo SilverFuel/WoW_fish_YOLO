@@ -436,7 +436,7 @@ def test_by_look_alone_nothing_about_movement_is_done(splash_detector, calm):
     assert watcher.last.movement is None
     assert not watcher.bobber_still_out and not watcher.cast_is_over
     assert watcher.why_no_bite(0.02) == 'It saw nothing that looked like one.'
-    assert watcher.why_no_bite(0.64) == 'The closest thing it saw was 64% sure, and it needs 80%.'
+    assert watcher.why_no_bite(0.64) == 'The closest thing it saw scored 64%, and it needs 80%.'
 
 
 def test_both_ways_the_look_still_counts_and_the_reason_names_both(splash_detector):
@@ -457,4 +457,4 @@ def test_both_ways_the_look_still_counts_and_the_reason_names_both(splash_detect
 
     assert watcher.last.movement is not None and watcher.last.movement.bobber is not None
     assert watcher.why_no_bite(0.64) == ('It watched your bobber, and it never moved like a bite. '
-                                         'By its look, the closest thing it saw was 64% sure, and it needs 99%.')
+                                         'By its look, the closest thing it saw scored 64%, and it needs 99%.')

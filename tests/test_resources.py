@@ -1,0 +1,115 @@
+"""What the program says about its own use of the computer. It must answer or say "unknown", never fail."""
+import subprocess
+import sys
+import threading
+import time
+
+import pytest
+
+from fishbot import resources
+
+
+def test_memory_is_a_plausible_number_and_follows_what_is_held():
+    before = resources.memory_bytes()
+    if before is None:
+        pytest.skip('this system will not say how much memory is in use')
+    assert 5 * resources.MEBIBYTE < before < 64 * 1024 * resources.MEBIBYTE
+
+    held = bytearray(80 * resources.MEBIBYTE)
+    held[::4096] = b'x' * len(held[::4096])  # touch every page, so that it is really there
+    assert resources.memory_bytes() - before > 60 * resources.MEBIBYTE
+    del held
+
+
+def test_the_peak_is_never_below_what_is_in_use_now():
+    now, peak = resources.memory_bytes(), resources.peak_memory_bytes()
+    if now is None or peak is None:
+        pytest.skip('this system will not say')
+    assert peak >= now * 0.9  # read a moment apart, so not to the byte
+
+
+def test_processor_time_goes_up_with_work_and_hardly_with_waiting():
+    started = resources.cpu_seconds()
+    time.sleep(0.2)
+    waited = resources.cpu_seconds() - started
+    deadline = time.perf_counter() + 0.2
+    while time.perf_counter() < deadline:
+        sum(range(1000))
+    worked = resources.cpu_seconds() - started - waited
+
+    assert waited < 0.15
+    assert worked > 0.1
+
+
+def test_new_threads_are_counted_while_they_run():
+    before = resources.thread_count()
+    release = threading.Event()
+    threads = [threading.Thread(target=release.wait, daemon=True) for _ in range(6)]
+    for thread in threads:
+        thread.start()
+    try:
+        # Not to the thread: another test's helper may be ending at the same moment.
+        assert resources.thread_count() >= before + 4
+    finally:
+        release.set()
+        for thread in threads:
+            thread.join()
+    assert resources.thread_count() <= before + 1
+
+
+def test_there_is_always_at_least_one_core():
+    assert resources.cpu_cores() >= 1
+
+
+def test_a_snapshot_has_every_number():
+    assert set(resources.snapshot()) == {'memory_bytes', 'peak_memory_bytes', 'cpu_seconds', 'threads', 'cpu_cores'}
+
+
+def test_bytes_are_said_in_megabytes_and_unknown_is_said_as_unknown():
+    assert resources.megabytes(300 * resources.MEBIBYTE) == '300 MB'
+    assert resources.megabytes(None) == 'unknown'
+
+
+def test_on_a_system_without_its_own_counters_the_systems_tool_is_asked(monkeypatch):
+    monkeypatch.setattr(resources, '_with_psutil', lambda: None)
+    monkeypatch.setattr(sys, 'platform', 'darwin')
+    asked = []
+
+    def ps(command, **options):
+        asked.append(command)
+        return subprocess.CompletedProcess(command, 0, stdout='  20480\n', stderr='')
+
+    monkeypatch.setattr(subprocess, 'run', ps)
+
+    assert resources.memory_bytes() == 20480 * 1024
+    assert asked[0][:3] == ['ps', '-o', 'rss=']
+
+
+def test_nothing_fails_when_the_system_will_not_answer(monkeypatch):
+    def broken(*arguments, **options):
+        raise OSError('not allowed')
+
+    monkeypatch.setattr(resources, '_with_psutil', lambda: None)
+    monkeypatch.setattr(sys, 'platform', 'darwin')
+    monkeypatch.setattr(subprocess, 'run', broken)
+    monkeypatch.setattr(time, 'process_time', broken)
+    monkeypatch.setattr(threading, 'active_count', broken)
+
+    assert resources.memory_bytes() is None
+    assert resources.cpu_seconds() is None
+    assert resources.thread_count() is None
+    assert resources.megabytes(resources.memory_bytes()) == 'unknown'
+
+
+def test_psutil_is_used_when_it_is_there(monkeypatch):
+    class Process:
+        def memory_info(self):
+            return type('Info', (), {'rss': 123456789, 'peak_wset': 223456789})()
+
+        def num_threads(self):
+            return 17
+
+    monkeypatch.setattr(resources, '_with_psutil', Process)
+
+    assert resources.memory_bytes() == 123456789
+    assert resources.thread_count() == 17

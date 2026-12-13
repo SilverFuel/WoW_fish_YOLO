@@ -1,0 +1,15 @@
+The set-up check of version 2.1.0.
+Made with: python bot.py --check
+on Linux (4 shared processors), Python 3.13.18, against the pretend game and stand-ins. Nothing real was captured, pressed or clicked.
+
+OK      Python 3.13 is one it works with.
+OK      onnxruntime 1.32.0
+OK      numpy 2.5.5
+OK      opencv-python-headless 5.1.0.95
+OK      mss 10.2.0
+OK      pyautogui 0.9.54
+OK      The model file loads and answers (49 MB).
+NOTE    It runs on Windows and macOS. On this system only the pretend game works: python bot.py --demo
+
+Everything it needs is in place.
+exit 0

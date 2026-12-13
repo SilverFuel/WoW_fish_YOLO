@@ -1,0 +1,28 @@
+The starter of version 2.1.0: first set-up, a second start, and updates that fail, are cut off, and work.
+Made with: python tools/check_launcher.py
+on Linux (4 shared processors), Python 3.13.18, against the pretend game and stand-ins. Nothing real was captured, pressed or clicked.
+This runs "Start on Mac.command" with a shell on Linux. The Windows starter was not run.
+
+PASS  with no Python it says which one to get (exit code 1): 'WoW Fish YOLO needs Python 3.13, which is free. 1. Get Python 3.13 from https://www.python.org/downloads/ 2. Double-click this file again.'
+PASS  with only a too-new Python it says so (exit code 1): 'Setting up WoW Fish YOLO. This happens once and takes a few minutes... 1 of 3 Making a place for it... 2 of 3 Downloading what it needs. This is the slow part... Setting up did not finish. One of the parts it needs is not available for this Python on this system. (ERROR: No matching distribution found for onnxruntime==1.32.0) It used Python 3.15, which may be too new. Python 3.13 is known to work:'
+PASS  the starter sets everything up and brings the page up (the page answered {'app': 'wow-fish-yolo', 'demo': True} after 8 s)
+PASS  started twice at the same moment, one copy runs and the other only points at its page: 'Another window is already setting up WoW Fish YOLO here. Waiting for it to finish... WoW Fish YOLO is already running. Opening its page. The page: http://127.0.0.1:8947/ Setting up WoW Fish YOLO. This happens once and takes a few minutes... 1 of 3 Making a place for it... 2 of 3 Downloading what it needs. This is the slow part... 3 of 3 Checking that it works... Done. WoW Fish YOLO is running. The page: http://127.0.0.1:8947/ Keep this window open while you fish. To quit, press Quit on the page or close this window.'
+PASS  and it was set up once, not twice
+PASS  the page itself is served
+PASS  the set-up carries the list it was built from, and the mark that the app has started with it
+PASS  starting it again later only points at the page too: 'WoW Fish YOLO is already running. Opening its page. The page: http://127.0.0.1:8947/'
+PASS  Quit ends the starter cleanly (exit code 0)
+PASS  its own check passes in the set-up the starter made: '.0 OK pyautogui 0.9.54 OK The model file loads and answers (49 MB). NOTE It runs on Windows and macOS. On this system only the pretend game works: python bot.py --demo Everything it needs is in place.'
+PASS  the list of parts now asks for a version that does not exist
+PASS  an update that cannot be installed leaves the app starting with the set-up that worked (the page answered {'app': 'wow-fish-yolo', 'demo': True} after 5 s): 'Updating what WoW Fish YOLO needs. This takes a few minutes. The set-up you have is kept until the new one works. 1 of 3 Making a place for it... 2 of 3 Downloading what it needs. This is the slow part... Setting up did not finish. One of the parts it needs is not available for this Python on this system. (ERROR: No matching distribution found for mss==999.0) The details are in setup-log.txt in this folder. Starting with the set-up that worked before. It tries the update again the next time you '
+PASS  the set-up in use is still the one from before, and the details of the failure were written down
+PASS  Quit ends the starter cleanly (exit code 0)
+PASS  the set-up was cut off with the new one half built: 'Updating what WoW Fish YOLO needs. This takes a few minutes. The set-up you have is kept until the new one works. 1 of 3 Making a place for it... 2 of 3 Downloading what it needs. This is the slow part...'
+PASS  the set-up from before was not touched and still passes its check
+PASS  the next start clears the half-built one away and finishes the update (the page answered {'app': 'wow-fish-yolo', 'demo': True} after 7 s): 'Updating what WoW Fish YOLO needs. This takes a few minutes. The set-up you have is kept until the new one works. 1 of 3 Making a place for it... 2 of 3 Downloading what it needs. This is the slow part... 3 of 3 Checking that it works... Done. WoW Fish YOLO is running. The page: http://127.0.0.1:8947/ Keep this window open while you fish. To quit, press Quit on the page or close this window.'
+PASS  the new set-up is in use, and the one from before is kept beside it for now
+PASS  Quit ends the starter cleanly (exit code 0)
+PASS  the start after that has nothing to set up (the page answered {'app': 'wow-fish-yolo', 'demo': True} after 1 s): 'WoW Fish YOLO is running. The page: http://127.0.0.1:8947/ Keep this window open while you fish. To quit, press Quit on the page or close this window.'
+PASS  and the set-up from before is cleared away, now that the app has started with the new one
+PASS  Quit ends the starter cleanly (exit code 0)
+exit 0

@@ -1,0 +1,58 @@
+The ten reported defects, tried against version 2.1.0.
+Made with: python tools/review_checks.py
+on Linux (4 shared processors), Python 3.13.18, against the pretend game and stand-ins. Nothing real was captured, pressed or clicked.
+"exit 0" at the end means none was reproduced.
+
+Stopped with F9.
+NOT REPRODUCED  1. Stop key pressed while it is starting up is ignored, and a cast follows
+                key presses sent after F9: []; still running: False
+
+NOT REPRODUCED  2. "Check my game" takes a picture although the game is not in front, and the report includes it
+                in_front=False; picture kept: False (0 bytes); in the report: []
+
+Test cast: it casts once, clicks the bobber if it sees a bite, then stops.
+Cast 1. Waiting for a bite...
+The game was no longer the window in front, so that cast was dropped.
+The test cast was interrupted: the game was no longer the window in front. It did not cast again.
+NOT REPRODUCED  3. A single test cast presses the fishing key twice after the game loses the front for a moment
+                fishing key presses: 1; casts counted: 1; result: 'interrupted'; message: 'The test cast was interrupted: the game was no longer the window in front. It did not cast again.'
+
+NOT REPRODUCED  4a. With a 1 minute limit, input is still sent after 60 seconds
+                input after the limit: []; stopped at 60.0 s with 'Stopped: your 1 minute limit is up.'
+
+NOT REPRODUCED  4b. With a 1 minute limit, the session is still alive at 90 seconds while it waits for the game
+                state at 90 s: None; ended by: 'Stopped: your 1 minute limit is up.'
+
+NOT REPRODUCED  4c. With a 1 minute limit, a paused session is still alive at 90 seconds
+                state at 90 s: None; ended by: 'Stopped: your 1 minute limit is up.'
+
+Test cast: it casts once, clicks the bobber if it sees a bite, then stops.
+Cast 1. Waiting for a bite...
+Saw a bite by its look (score 92%) and clicked the bobber (click 1).
+The test cast is done.
+Test cast: it casts once, clicks the bobber if it sees a bite, then stops.
+Cast 1. Waiting for a bite...
+Saw a bite by its look (score 91%) and clicked the bobber (click 1).
+The test cast is done.
+NOT REPRODUCED  5. Two sessions share cast number 1, and their pictures are merged into one cast in the report
+                (cast, pictures) after session 1: [(1, 10)]; after session 2: [(1, 11)]; pictures of session 1 still kept after session 2: 0; cast folders in the report: ['cast-0001']; clicks on show after the second session: 1
+
+Test cast: it casts once, clicks the bobber if it sees a bite, then stops.
+Cast 1. Waiting for a bite...
+Saw a bite by movement (18.2 times what a bite takes) and clicked the bobber (click 1).
+The test cast is done.
+NOT REPRODUCED  6. A click that was spotted by movement is recorded with a score of 0, which the page shows as "0% sure"
+                click record: [{'by': 'movement', 'score': None, 'strength': 18.23}]; report file: ['clicked/click-001-movement-18.2x.jpg']
+
+NOT REPRODUCED  6b. Movement-only mode still loads the vision model
+                model loaded in a movement-only session: False
+
+Test cast: it casts once, clicks the bobber if it sees a bite, then stops.
+Cast 1. Waiting for a bite...
+Saw a bite by its look (score 91%) and clicked the bobber (click 1).
+The test cast is done.
+NOT REPRODUCED  7. "Caught" goes up for every right-click; the app has no way to know a fish was caught
+                stats: {'casts': 1, 'clicks': 1, 'missed': 0}; test_result: 'clicked'
+
+0 of 10 reproduced in this copy, version 2.1.0
+exit 0

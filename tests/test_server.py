@@ -322,6 +322,49 @@ def test_a_copy_that_had_to_use_another_port_is_still_found(tmp_path):
         other.server_close()
 
 
+def test_a_copy_is_still_found_past_a_port_that_is_taken_without_anything_listening_on_it(tmp_path):
+    # A port can be taken with nothing listening on it: a connection going out from this computer holds
+    # one for as long as it lasts. The page then moves past it, so the search for a running copy must
+    # move past it too. It used to stop at the first port that did not answer, and missed the copy.
+    import socket
+
+    import bot
+
+    def three_in_a_row():
+        for _ in range(200):
+            first = socket.socket()
+            first.bind(('127.0.0.1', 0))
+            port = first.getsockname()[1]
+            others = [socket.socket(), socket.socket()]
+            try:
+                for offset, other in enumerate(others, start=1):
+                    other.bind(('127.0.0.1', port + offset))
+                return first, others[0], others[1]
+            except OSError:
+                for held in (first, *others):
+                    held.close()
+        raise AssertionError('no three free ports in a row on this machine')
+
+    another_program, held_without_listening, for_the_page = three_in_a_row()
+    usual_port = another_program.getsockname()[1]
+    another_program.listen()   # something else answers on the usual port, and it is not this app
+    for_the_page.close()       # free again: this is where the page will have to go
+
+    platform = DemoPlatform()
+    service = BotService(platform, SettingsStore(tmp_path / 'settings.json', platform.SYSTEM))
+    server = AppServer(service, port=usual_port)
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    try:
+        assert server.port == usual_port + 2
+        assert bot.already_running(usual_port, demo=True) == f'http://127.0.0.1:{server.port}/'
+    finally:
+        service.shutdown()
+        server.httpd.shutdown()
+        server.httpd.server_close()
+        another_program.close()
+        held_without_listening.close()
+
+
 def test_nothing_running_means_a_normal_start():
     import socket
 

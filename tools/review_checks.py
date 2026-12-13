@@ -176,19 +176,14 @@ def test_cast_casts_twice():
 def time_limit():
     from test_engine import BASE, Game
 
-    # (a) a click after the limit: the bite of the last cast arrives after the minute is up
+    # (a) a click after the limit: the bite of the cast in flight arrives a second after the minute is up.
+    # Casts of 45 seconds, so that the second one is in flight at 60 s whatever the short random waits
+    # between casts come to. With shorter casts the minute can fall between two of them, and then even
+    # 2.0.0 stops in time: this check would say "reproduced" on some runs and not on others.
     settings = replace(BASE, stop_after_minutes=1, cast_seconds=20)
-    game = Game(settings)
-    real_bite = game.a_real_bite
-
-    def late(frame):  # every cast is a miss until the one in flight at 60 s, which bites at 62 s
-        return real_bite(frame) if game.clock.now >= 62.0 else None
-
-    game.vision.on_frame = late
-    game.bot.run()
     times = []
-    game2 = Game(settings)
-    game2.vision.on_frame = lambda frame: (game2.spot(1) if game2.clock.now >= 62.0 else None)
+    game2 = Game(replace(settings, cast_seconds=45))
+    game2.vision.on_frame = lambda frame: (game2.spot(1) if game2.clock.now >= 61.0 else None)
     game2.controls.on_event = lambda event: times.append((event[0], round(game2.clock.now, 2)))
     game2.bot.run()
     after = [entry for entry in times if entry[1] > 60.0]
@@ -232,20 +227,25 @@ def time_limit():
 def sessions_merge():
     platform = Platform()
     service = new_service(platform)
-    counts = []
+    counts, kept = [], []
     for _ in range(2):
         service.start(test=True)
         wait_for(lambda: not service.running, 40)
         service.wait(5)
-        counts.append([(cast['cast'], len(cast['looks'])) for cast in service._recorder.casts()])
+        casts = service._recorder.casts()
+        counts.append([(cast['cast'], len(cast['looks'])) for cast in casts])
+        kept.append([look for cast in casts for look in cast['looks']])
     names = report_names(service)
     folders = sorted({name.split('/')[1] for name in names if name.startswith('casts/')})
     clicks = service.snapshot()['clicks']
     service.shutdown()
-    merged = len(counts[1]) == 1 and counts[1][0][1] > counts[0][0][1]
+    # The defect itself, not a sign of it: are pictures of the first session still there after the second?
+    # (Counting pictures is not enough. Two sessions of the same length differ by a picture now and then.)
+    left_over = sum(1 for look in kept[1] if any(look is old for old in kept[0]))
     report('5. Two sessions share cast number 1, and their pictures are merged into one cast in the report',
-           merged or len(clicks) > 1,
-           f'(cast, pictures) after session 1: {counts[0]}; after session 2: {counts[1]}; cast folders in the report: {folders}; '
+           left_over > 0 or len(clicks) > 1,
+           f'(cast, pictures) after session 1: {counts[0]}; after session 2: {counts[1]}; '
+           f"pictures of session 1 still kept after session 2: {left_over}; cast folders in the report: {folders}; "
            f'clicks on show after the second session: {len(clicks)}')
 
 

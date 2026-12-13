@@ -1,0 +1,185 @@
+The page of version 2.1.0, clicked through in a real browser (Chromium).
+Made with: python tools/check_page.py
+on Linux (4 shared processors), Python 3.13.18, against the pretend game and stand-ins. Nothing real was captured, pressed or clicked.
+
+WoW Fish YOLO is running.
+The page: http://127.0.0.1:50745/
+Keep this window open while you fish. To quit, press Quit on the page or close this window.
+PASS  the page opens and says Ready
+PASS  a newcomer is pointed at the three steps  [Three quick steps under Set-up, then press Start.]
+PASS  the demo says it is a pretend game
+PASS  the dashboard shows the game, the mode, how a bite is spotted and the session time
+PASS  Start, Practice, Pause and Stop are all in view; only what can be done is enabled  [[["start",true,false],["practice",true,false],["pause",true,true],["stop",true,true]]]
+PASS  how to stop it in an emergency is always in view  [Emergency stop | Stop button (no keys in the demo)]
+PASS  only one choice is in view: the fishing key  [fishing_key]
+PASS  the later steps wait their turn
+PASS  the advanced settings start folded away, with nothing pending
+PASS  the settings come in six sections  [General / Detection / Performance / Session limits / Diagnostics / AI assistant optional]
+PASS  no technical words anywhere on the page
+PASS  no emojis anywhere on the page
+PASS  nothing on the page claims a catch
+PASS  no button appears twice
+PASS  nothing on the page is animated  [0 elements]
+PASS  Tab goes to the controls first, and skips what cannot be pressed  [skip > start > practice > quit]
+PASS  the control that has the keyboard is outlined  [solid]
+PASS  a section opens with Enter
+PASS  a choice is made with the arrow keys, and shows as unsaved  [1 unsaved change: How it spots a bite.]
+PASS  Discard puts it back and nothing is pending
+Started. This is the pretend game, so use the buttons on this page to pause and stop.
+Practice: watching only. Cast in the game yourself. Nothing is pressed or clicked.
+PASS  Practice works before a key is chosen
+PASS  practice does not count casts it cannot see
+PASS  the page says that practice goes by look, whatever is chosen  [Practice only watches, and it always goes by the look of a bite, whatever you chose under Detection. Spotting by movement needs the app's own cast to find the bobber.]
+PASS  while it runs, Stop is the button that can be pressed
+Stopped.
+PASS  and stops again
+PASS  Start without a key says what to do first
+PASS  and puts you on the key button
+PASS  the key button waits for a key press
+PASS  a key that is already in use is refused, with the reason  [F8 is reserved for pausing or stopping the bot.]
+PASS  Escape backs out
+PASS  pressing 1 picks 1, and the fishing key is saved at once
+PASS  the page points at the remaining steps
+PASS  the key step is ticked and the next step opens
+PASS  a change is shown as unsaved and is not in use yet  [1 unsaved change: Use a lure.]
+PASS  the section and the field are marked
+PASS  profiles, export and undo wait until nothing is pending
+PASS  the lure cannot share the fishing key, and the reason is under the field  [Fishing and the lure need different keys.]
+PASS  and because one change was wrong, none of them was saved
+PASS  a number that is out of range is explained as it is typed, and cannot be saved  [Must be between 1 and 240.]
+PASS  an empty number is explained too
+PASS  and the message goes away once it is fine
+PASS  Save changes saves them together and says so  [Saved.]
+PASS  what was saved is what was typed  [{"lure":true,"key":"2","minutes":15}]
+PASS  Restore defaults fills in the usual values and waits for Save  [3 unsaved changes: Use a lure, Lure key, How long a lure lasts.]
+PASS  saved, the usual values are in use; the fishing key from set-up is kept
+PASS  Undo the last save brings the earlier settings back  [Your settings are back to how they were before the last save.]
+PASS  the settings can be kept as a named profile  [Your saved settings are kept as the profile "Lake".]
+PASS  loading a profile brings its settings back
+PASS  a profile needs a name
+PASS  and a profile can be deleted
+PASS  Export hands you one file  [wow-fish-yolo-settings-2026-12-13.json]
+PASS  a file from the previous version is read, and what it would change waits for Save  [That file would change 2 settings. Nothing is saved yet: look them over, then press Save changes. Left out: cast_seconds_typo (is not a setting).]
+PASS  importing saves nothing by itself  [2 unsaved changes: Wait for a bite, Stop after this many clicks on the bobber.]
+PASS  a file from another program is refused, with the reason
+PASS  and so is a damaged file
+PASS  a bite is spotted both ways unless you choose otherwise
+PASS  choices in two sections are saved together  [{"watch":"center75","by":"movement"}]
+PASS  Check my game shows what it sees, on this page
+PASS  and says what to look for  [This is what it sees. The bobber has to land inside the blue box.]
+PASS  What it sees shows that picture
+PASS  Not yet says what to fix
+PASS  Yes ticks the step and opens the last one
+Test cast: it casts once, clicks the bobber if it sees a bite, then stops.
+PASS  Do one test cast starts a test cast
+Cast 1. Waiting for a bite...
+Saw a bite by movement (23.3 times what a bite takes) and clicked the bobber (click 1).
+The test cast is done.
+PASS  it comes back with a picture of what it clicked
+PASS  it was exactly one cast, and your own limits are untouched  [{"casts":1,"clicks":1,"result":"clicked"}]
+PASS  by movement alone it found the bobber and the bite, and reports movement in its own measure  [{"by":"movement","score":null,"strength":23.33}]
+PASS  the page says the test cast is done, without an alarm
+PASS  the numbers say what was done and how the bite was spotted, not what was caught  [Spotted by its look: 0. By movement: 1.]
+PASS  a bite spotted by movement is not given a percentage  [Clicked here at 08:05:36. Spotted by movement: 23.3 times what a bite takes.]
+PASS  No says what to check
+PASS  Yes finishes set-up and points at Start
+PASS  set-up stays finished when the page is opened again
+Started. This is the pretend game, so use the buttons on this page to pause and stop.
+Cast 1. Waiting for a bite...
+PASS  Start leads to Fishing, and the bar says so too
+PASS  the main card says what it is doing right now  [Cast 1. Waiting for a bite...]
+PASS  Pause and Stop can be pressed; Start and Practice cannot
+PASS  set-up is locked while it fishes, and the settings say when a change would apply
+PASS  What it sees shows the live picture while it fishes
+Saw a bite by its look (score 91%) and clicked the bobber (click 1).
+PASS  it clicks a bobber in the pretend game  [clicks 1]
+PASS  casts, time and the cost of one look are shown  [Spotted by its look: 1. By movement: 0. One look by the vision model takes about 111 ms.]
+PASS  a change saved while it runs applies from the next start, and the page says so  [Saved. A running session keeps its settings; these apply from the next start.]
+PASS  the activity list says how each bite was spotted, in plain sentences  [Saw a bite by movement (23.3 times what a bite takes) and clicked the bobber (click 1).]
+PASS  What it clicked appears once it has clicked  [What it clicked (1)]
+PASS  a click opens bigger with a plain caption  [Clicked here at 08:05:44. Spotted by its look: the vision model scored it 91%.]
+PASS  and closes with Escape
+Paused.
+PASS  Pause leads to Paused and offers Resume
+Resumed.
+PASS  Resume carries on
+PASS  scrolled to the bottom of the page, Stop and the emergency stop are still in view
+Stopped.
+PASS  Stop leads back to Ready and says what to do next
+PASS  no alarm after stopping it yourself, and set-up unlocks
+Started. This is the pretend game, so use the buttons on this page to pause and stop.
+PASS  with a time limit, the dashboard counts down what is left  [1:59]
+Stopped.
+PASS  and shows nothing to count down once it is stopped
+Started. This is the pretend game, so use the buttons on this page to pause and stop.
+Cast 1. Waiting for a bite...
+Saw a bite by its look (score 90%) and clicked the bobber (click 1).
+Stopped: you reached your limit of 1 click on the bobber.
+PASS  a click limit stops it after that many clicks  [Stopped: you reached your limit of 1 click on the bobber.]
+PASS  and that is a calm stop: Ready, no alarm
+Test cast: it casts once, clicks the bobber if it sees a bite, then stops.
+Cast 1. Waiting for a bite...
+No bite seen on that cast. It saw nothing that looked like one.
+The test cast saw no bite. It saw nothing that looked like one.
+PASS  a test cast with no bite says so and what to check  [It did not see a bite on that cast. It saw nothing that looked like one. Check that your fishing key is right and that the game looks like the picture in step 2, then try again.]
+PASS  that is not an alarm, and it was still exactly one cast
+Started. This is the pretend game, so use the buttons on this page to pause and stop.
+Cast 1. Waiting for a bite...
+No bite seen on that cast. The closest thing it saw scored 92%, and it needs 95%.
+Stopped: no bite seen on the last cast. The closest thing it saw scored 92%, and it needs 95%. If it keeps coming that close, lower "Score needed to count as a bite" under Detection in the settings.
+PASS  it stops by itself when no bite is seen  [No bite seen on the last cast. The closest thing it saw scored 92%, and it needs 95%. If it keeps coming that close, lower "Score needed to count as a bite" under Detection in the settings.]
+PASS  and shows three plain steps; the tab title says Stopped  [Stopped – WoW Fish YOLO]
+PASS  the heading says Stopped, not Ready, with a red dot  [Stopped]
+PASS  the cast is counted as one with no bite seen
+Started. This is the pretend game, so use the buttons on this page to pause and stop.
+Practice: watching only. Cast in the game yourself. Nothing is pressed or clicked.
+PASS  Practice starts watching only  [Watching only. Cast in the game yourself. Nothing is pressed or clicked.]
+PASS  starting again clears the alarm
+Practice: it would have clicked the bobber now (1 so far).
+PASS  it counts what it would have clicked  [Bites it would have clicked: 1]
+PASS  and never casts or clicks  [Started. This is the pretend game, so use the buttons on this page to pause and stop. | Practice: watching only. Cast in the game yourself. Nothing is pressed or clicked.]
+Stopped.
+Started. This is the pretend game, so use the buttons on this page to pause and stop.
+PASS  the next normal start is a normal session again
+Cast 1. Waiting for a bite...
+Saw a bite by its look (score 91%) and clicked the bobber (click 1).
+PASS  and it clicks again
+Stopped.
+PASS  Save a report first shows what the report holds
+PASS  pictures are not included unless chosen, and the page says what they would show  [(26 pictures, about 255 KB)]
+PASS  the report is one file, and the page says it holds no pictures  [Saved as wow-fish-yolo-report-2026-12-13-0806.zip, normally in your Downloads folder. It holds the text you just read and the numbers behind it. No pictures.]
+PASS  the choice is not remembered: pictures are off again the next time
+PASS  with the box ticked the pictures are in it, and the page says so  [1539 bytes without, 266717 with]
+PASS  Cancel saves nothing
+PASS  Measure speed says it is measuring, and cannot be pressed twice
+PASS  Measure speed shows what one look costs on this computer, and says nothing was captured  [Measured for your game window as it is now: 640 x 360. | A game window of 640 x 360, spotting bites both ways, 5 looks a second, 2 processor threads for the model. | One look usually takes 113 ms; 19 in 20 are done within 118 ms.]
+PASS  and the button is ready again
+The diagnostic history was erased.
+PASS  Erase diagnostic history says it is done
+PASS  the pictures, the clicks and the activity list are gone from the page
+PASS  and there is no picture left to put in a report
+PASS  the assistant is off until switched on
+PASS  a wrong address is refused
+PASS  a server on this computer is marked as such and needs no permission  [Your questions stay on this computer.]
+PASS  checking the connection finds qwen3:8b
+PASS  See what is shared shows, word for word, what goes with a question  [It goes to the model qwen3:8b on this computer (http://127.0.0.1:60943/v1). Nothing leaves this computer.]
+PASS  a suggestion lists each change in plain words, before and after  [It suggests these changes. Nothing changes unless you apply them. | How much of the game it watches: the middle → a small middle | Looks per second: 5 → 4 | Left out – Processor cores it may use: must be between 1 and 8 | Apply these changes | No thanks]
+PASS  nothing changes until you say so
+PASS  Apply these changes applies only what is allowed  [Applied.]
+PASS  a plain answer comes without a suggestion box
+PASS  a server elsewhere is marked as another computer  [The assistant is set to another computer (far.example:1234). With your permission, each question is sent there together with your fishing settings and the last lines of the activity list. Pictures are never sent. The connection is not encrypted.]
+PASS  and no question can be sent to it
+PASS  allowing it is a separate, deliberate step
+PASS  and the permission can be withdrawn
+PASS  permission given for one address does not carry over to another
+PASS  keys are named by position on a Mac and by letter on Windows  [{"mac":["y","1",null],"win":["z","num4","space"]}]
+PASS  a line that arrives twice is shown once
+PASS  the emergency stop names its key, and says so loudly when the key cannot be read  [{"idle":"F9 in the game, or Stop","armed":true,"broken":"Key not working: use Stop","banner":true}]
+PASS  on a 4K screen it stays two readable columns instead of stretching  [{"overflow":0,"width":1360,"columns":2}]
+PASS  on a narrow window it becomes one column and nothing runs off the side  [overflow 0px]
+PASS  a request without the page's key is refused  [status 403]
+PASS  Quit quits and says so
+PASS  no errors in the browser
+
+ALL PASSED
+exit 0

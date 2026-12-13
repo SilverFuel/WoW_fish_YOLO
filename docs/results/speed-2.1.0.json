@@ -1,0 +1,7329 @@
+{
+ "tool": "WoW Fish YOLO benchmark",
+ "schema": 1,
+ "label": "after",
+ "project": {
+  "version": "2.1.0",
+  "commit": "ed8d550"
+ },
+ "made": "2026-12-13 06:52:55",
+ "rounds": 3,
+ "runs": [
+  {
+   "schema": 1,
+   "made": "2026-12-13 06:53:21",
+   "conditions": {
+    "width": 1920,
+    "height": 1080,
+    "mode": "both",
+    "scan_area": "full",
+    "looks_per_second": 5,
+    "threads": 2,
+    "seconds": 10.0,
+    "repeats": 30,
+    "pictures": "example.png enlarged to 1920 x 1080, with fine grain and a slow ripple added; 3 pictures of the water before the cast, 4 with a bobber on it",
+    "capture_processing_measured_with": "the app's own conversion (fishbot.vision.screen_to_bgr)",
+    "system": "Linux-6.18.44-fc-v1607-x86_64-with-glibc2.39",
+    "machine": "x86_64",
+    "cpu_cores": 4,
+    "load_average_at_start": 0.76,
+    "python": "3.13.18",
+    "numpy": "2.5.5",
+    "opencv": "5.1.0",
+    "onnxruntime": "1.32.0",
+    "app": "2.1.0"
+   },
+   "graphics": {
+    "checked": true,
+    "available_providers": [
+     "AzureExecutionProvider",
+     "CPUExecutionProvider"
+    ],
+    "providers_in_use": [
+     "CPUExecutionProvider"
+    ],
+    "note": ""
+   },
+   "model": {
+    "loaded": true,
+    "ready_ms": 231.4,
+    "memory_added_bytes": 244846592,
+    "onnxruntime_loaded": true
+   },
+   "stages_ms": {
+    "capture_processing": {
+     "median": 0.161,
+     "p95": 0.281,
+     "max": 0.295,
+     "n": 30
+    },
+    "blank_check": {
+     "median": 0.138,
+     "p95": 0.16,
+     "max": 0.176,
+     "n": 30
+    },
+    "preprocessing": {
+     "median": 0.998,
+     "p95": 1.081,
+     "max": 1.86,
+     "n": 30
+    },
+    "model_input": "640 x 384",
+    "inference": {
+     "median": 185.016,
+     "p95": 199.962,
+     "max": 203.35,
+     "n": 30
+    },
+    "postprocessing": {
+     "median": 0.869,
+     "p95": 0.896,
+     "max": 0.901,
+     "n": 30
+    },
+    "movement_before_cast": {
+     "median": 7.434,
+     "p95": 7.709,
+     "max": 7.709,
+     "n": 3
+    },
+    "movement_finding": {
+     "median": 7.529,
+     "p95": 17.885,
+     "max": 17.885,
+     "n": 3
+    },
+    "movement_watching": {
+     "median": 7.176,
+     "p95": 8.38,
+     "max": 8.612,
+     "n": 34
+    },
+    "movement_phases_seen": {
+     "early": 4,
+     "looking": 3,
+     "watching": 34
+    },
+    "recording": {
+     "median": 2.158,
+     "p95": 2.255,
+     "max": 2.551,
+     "n": 30
+    },
+    "preview": {
+     "median": 1.821,
+     "p95": 1.896,
+     "max": 1.918,
+     "n": 30
+    }
+   },
+   "look_ms": {
+    "median": 193.828,
+    "p95": 201.203,
+    "max": 201.532,
+    "n": 30
+   },
+   "paced": {
+    "requested_looks_per_second": 5,
+    "actual_looks_per_second": 4.97,
+    "lasted_seconds": 10.06,
+    "looks": 50,
+    "looks_expected": 50,
+    "dropped": 0,
+    "late": 10,
+    "look_with_recording_ms": {
+     "median": 197.124,
+     "p95": 204.624,
+     "max": 209.163,
+     "n": 50
+    },
+    "longest_look_ms": 209.2,
+    "cpu_percent_of_one_core": 186.7,
+    "cpu_percent_of_all_cores": 46.7
+   },
+   "memory": {
+    "at_start_bytes": 49692672,
+    "at_end_bytes": 385490944,
+    "peak_bytes": 385171456,
+    "test_pictures_bytes": 58060800,
+    "without_test_pictures_bytes": 327430144,
+    "added_by_test_pictures_bytes": 87318528
+   },
+   "over_time": {
+    "samples": [
+     {
+      "t": 1.03,
+      "memory_bytes": 385355776,
+      "cpu_percent_of_one_core": 186.8,
+      "threads": 11
+     },
+     {
+      "t": 2.05,
+      "memory_bytes": 385359872,
+      "cpu_percent_of_one_core": 185.2,
+      "threads": 11
+     },
+     {
+      "t": 3.05,
+      "memory_bytes": 385372160,
+      "cpu_percent_of_one_core": 187.1,
+      "threads": 11
+     },
+     {
+      "t": 4.25,
+      "memory_bytes": 385380352,
+      "cpu_percent_of_one_core": 186.7,
+      "threads": 11
+     },
+     {
+      "t": 5.26,
+      "memory_bytes": 385384448,
+      "cpu_percent_of_one_core": 186.3,
+      "threads": 11
+     },
+     {
+      "t": 6.46,
+      "memory_bytes": 385400832,
+      "cpu_percent_of_one_core": 187.0,
+      "threads": 11
+     },
+     {
+      "t": 7.46,
+      "memory_bytes": 385409024,
+      "cpu_percent_of_one_core": 187.7,
+      "threads": 11
+     },
+     {
+      "t": 8.66,
+      "memory_bytes": 385417216,
+      "cpu_percent_of_one_core": 187.3,
+      "threads": 11
+     },
+     {
+      "t": 9.66,
+      "memory_bytes": 385421312,
+      "cpu_percent_of_one_core": 186.3,
+      "threads": 11
+     }
+    ],
+    "memory_growth_bytes_per_minute": null,
+    "threads_first": 11,
+    "threads_last": 11
+   },
+   "notes": [
+    "Nothing was captured, pressed or clicked. The time the operating system needs to capture the screen is not included, and neither is a game using the processor at the same time."
+   ],
+   "stopped_early": false,
+   "round": 1
+  },
+  {
+   "schema": 1,
+   "made": "2026-12-13 06:54:10",
+   "conditions": {
+    "width": 1920,
+    "height": 1080,
+    "mode": "both",
+    "scan_area": "full",
+    "looks_per_second": 5,
+    "threads": 2,
+    "seconds": 10.0,
+    "repeats": 30,
+    "pictures": "example.png enlarged to 1920 x 1080, with fine grain and a slow ripple added; 3 pictures of the water before the cast, 4 with a bobber on it",
+    "capture_processing_measured_with": "the app's own conversion (fishbot.vision.screen_to_bgr)",
+    "system": "Linux-6.18.44-fc-v1607-x86_64-with-glibc2.39",
+    "machine": "x86_64",
+    "cpu_cores": 4,
+    "load_average_at_start": 1.28,
+    "python": "3.13.18",
+    "numpy": "2.5.5",
+    "opencv": "5.1.0",
+    "onnxruntime": "1.32.0",
+    "app": "2.1.0"
+   },
+   "graphics": {
+    "checked": true,
+    "available_providers": [
+     "AzureExecutionProvider",
+     "CPUExecutionProvider"
+    ],
+    "providers_in_use": [
+     "CPUExecutionProvider"
+    ],
+    "note": ""
+   },
+   "model": {
+    "loaded": true,
+    "ready_ms": 238.8,
+    "memory_added_bytes": 246177792,
+    "onnxruntime_loaded": true
+   },
+   "stages_ms": {
+    "capture_processing": {
+     "median": 0.16,
+     "p95": 0.28,
+     "max": 0.297,
+     "n": 30
+    },
+    "blank_check": {
+     "median": 0.142,
+     "p95": 0.166,
+     "max": 0.175,
+     "n": 30
+    },
+    "preprocessing": {
+     "median": 1.004,
+     "p95": 1.421,
+     "max": 1.692,
+     "n": 30
+    },
+    "model_input": "640 x 384",
+    "inference": {
+     "median": 182.862,
+     "p95": 188.979,
+     "max": 194.569,
+     "n": 30
+    },
+    "postprocessing": {
+     "median": 0.84,
+     "p95": 0.881,
+     "max": 1.815,
+     "n": 30
+    },
+    "movement_before_cast": {
+     "median": 6.906,
+     "p95": 7.376,
+     "max": 7.376,
+     "n": 3
+    },
+    "movement_finding": {
+     "median": 6.674,
+     "p95": 18.018,
+     "max": 18.018,
+     "n": 3
+    },
+    "movement_watching": {
+     "median": 7.071,
+     "p95": 8.273,
+     "max": 8.685,
+     "n": 34
+    },
+    "movement_phases_seen": {
+     "early": 4,
+     "looking": 3,
+     "watching": 34
+    },
+    "recording": {
+     "median": 2.181,
+     "p95": 2.558,
+     "max": 3.09,
+     "n": 30
+    },
+    "preview": {
+     "median": 1.866,
+     "p95": 2.668,
+     "max": 3.728,
+     "n": 30
+    }
+   },
+   "look_ms": {
+    "median": 193.114,
+    "p95": 197.141,
+    "max": 200.414,
+    "n": 30
+   },
+   "paced": {
+    "requested_looks_per_second": 5,
+    "actual_looks_per_second": 4.96,
+    "lasted_seconds": 10.07,
+    "looks": 50,
+    "looks_expected": 50,
+    "dropped": 0,
+    "late": 8,
+    "look_with_recording_ms": {
+     "median": 195.86,
+     "p95": 208.85,
+     "max": 214.253,
+     "n": 50
+    },
+    "longest_look_ms": 214.3,
+    "cpu_percent_of_one_core": 185.4,
+    "cpu_percent_of_all_cores": 46.3
+   },
+   "memory": {
+    "at_start_bytes": 49778688,
+    "at_end_bytes": 398675968,
+    "peak_bytes": 398356480,
+    "test_pictures_bytes": 58060800,
+    "without_test_pictures_bytes": 340615168,
+    "added_by_test_pictures_bytes": 87289856
+   },
+   "over_time": {
+    "samples": [
+     {
+      "t": 1.02,
+      "memory_bytes": 398544896,
+      "cpu_percent_of_one_core": 184.1,
+      "threads": 11
+     },
+     {
+      "t": 2.02,
+      "memory_bytes": 398548992,
+      "cpu_percent_of_one_core": 186.3,
+      "threads": 11
+     },
+     {
+      "t": 3.22,
+      "memory_bytes": 398561280,
+      "cpu_percent_of_one_core": 184.8,
+      "threads": 11
+     },
+     {
+      "t": 4.23,
+      "memory_bytes": 398569472,
+      "cpu_percent_of_one_core": 184.4,
+      "threads": 11
+     },
+     {
+      "t": 5.24,
+      "memory_bytes": 398573568,
+      "cpu_percent_of_one_core": 187.9,
+      "threads": 11
+     },
+     {
+      "t": 6.25,
+      "memory_bytes": 398589952,
+      "cpu_percent_of_one_core": 186.3,
+      "threads": 11
+     },
+     {
+      "t": 7.26,
+      "memory_bytes": 398598144,
+      "cpu_percent_of_one_core": 186.9,
+      "threads": 11
+     },
+     {
+      "t": 8.27,
+      "memory_bytes": 398602240,
+      "cpu_percent_of_one_core": 184.0,
+      "threads": 11
+     },
+     {
+      "t": 9.46,
+      "memory_bytes": 398610432,
+      "cpu_percent_of_one_core": 185.7,
+      "threads": 11
+     }
+    ],
+    "memory_growth_bytes_per_minute": null,
+    "threads_first": 11,
+    "threads_last": 11
+   },
+   "notes": [
+    "Nothing was captured, pressed or clicked. The time the operating system needs to capture the screen is not included, and neither is a game using the processor at the same time."
+   ],
+   "stopped_early": false,
+   "round": 2
+  },
+  {
+   "schema": 1,
+   "made": "2026-12-13 06:55:00",
+   "conditions": {
+    "width": 1920,
+    "height": 1080,
+    "mode": "both",
+    "scan_area": "full",
+    "looks_per_second": 5,
+    "threads": 2,
+    "seconds": 10.0,
+    "repeats": 30,
+    "pictures": "example.png enlarged to 1920 x 1080, with fine grain and a slow ripple added; 3 pictures of the water before the cast, 4 with a bobber on it",
+    "capture_processing_measured_with": "the app's own conversion (fishbot.vision.screen_to_bgr)",
+    "system": "Linux-6.18.44-fc-v1607-x86_64-with-glibc2.39",
+    "machine": "x86_64",
+    "cpu_cores": 4,
+    "load_average_at_start": 1.65,
+    "python": "3.13.18",
+    "numpy": "2.5.5",
+    "opencv": "5.1.0",
+    "onnxruntime": "1.32.0",
+    "app": "2.1.0"
+   },
+   "graphics": {
+    "checked": true,
+    "available_providers": [
+     "AzureExecutionProvider",
+     "CPUExecutionProvider"
+    ],
+    "providers_in_use": [
+     "CPUExecutionProvider"
+    ],
+    "note": ""
+   },
+   "model": {
+    "loaded": true,
+    "ready_ms": 230.5,
+    "memory_added_bytes": 247205888,
+    "onnxruntime_loaded": true
+   },
+   "stages_ms": {
+    "capture_processing": {
+     "median": 0.162,
+     "p95": 0.269,
+     "max": 0.288,
+     "n": 30
+    },
+    "blank_check": {
+     "median": 0.133,
+     "p95": 0.15,
+     "max": 0.157,
+     "n": 30
+    },
+    "preprocessing": {
+     "median": 1.01,
+     "p95": 1.169,
+     "max": 1.183,
+     "n": 30
+    },
+    "model_input": "640 x 384",
+    "inference": {
+     "median": 181.487,
+     "p95": 189.242,
+     "max": 190.556,
+     "n": 30
+    },
+    "postprocessing": {
+     "median": 0.87,
+     "p95": 0.909,
+     "max": 0.913,
+     "n": 30
+    },
+    "movement_before_cast": {
+     "median": 7.106,
+     "p95": 7.301,
+     "max": 7.301,
+     "n": 3
+    },
+    "movement_finding": {
+     "median": 7.471,
+     "p95": 18.738,
+     "max": 18.738,
+     "n": 3
+    },
+    "movement_watching": {
+     "median": 7.275,
+     "p95": 9.735,
+     "max": 9.791,
+     "n": 34
+    },
+    "movement_phases_seen": {
+     "early": 4,
+     "looking": 3,
+     "watching": 34
+    },
+    "recording": {
+     "median": 2.192,
+     "p95": 2.428,
+     "max": 2.521,
+     "n": 30
+    },
+    "preview": {
+     "median": 1.815,
+     "p95": 2.463,
+     "max": 2.551,
+     "n": 30
+    }
+   },
+   "look_ms": {
+    "median": 193.076,
+    "p95": 203.698,
+    "max": 204.281,
+    "n": 30
+   },
+   "paced": {
+    "requested_looks_per_second": 5,
+    "actual_looks_per_second": 4.95,
+    "lasted_seconds": 10.11,
+    "looks": 50,
+    "looks_expected": 50,
+    "dropped": 0,
+    "late": 18,
+    "look_with_recording_ms": {
+     "median": 198.492,
+     "p95": 208.325,
+     "max": 216.124,
+     "n": 50
+    },
+    "longest_look_ms": 216.1,
+    "cpu_percent_of_one_core": 186.7,
+    "cpu_percent_of_all_cores": 46.7
+   },
+   "memory": {
+    "at_start_bytes": 49737728,
+    "at_end_bytes": 387731456,
+    "peak_bytes": 387575808,
+    "test_pictures_bytes": 58060800,
+    "without_test_pictures_bytes": 329670656,
+    "added_by_test_pictures_bytes": 87162880
+   },
+   "over_time": {
+    "samples": [
+     {
+      "t": 1.05,
+      "memory_bytes": 387600384,
+      "cpu_percent_of_one_core": 184.8,
+      "threads": 11
+     },
+     {
+      "t": 2.07,
+      "memory_bytes": 387604480,
+      "cpu_percent_of_one_core": 186.4,
+      "threads": 11
+     },
+     {
+      "t": 3.26,
+      "memory_bytes": 387616768,
+      "cpu_percent_of_one_core": 187.7,
+      "threads": 11
+     },
+     {
+      "t": 4.26,
+      "memory_bytes": 387629056,
+      "cpu_percent_of_one_core": 185.2,
+      "threads": 11
+     },
+     {
+      "t": 5.27,
+      "memory_bytes": 387629056,
+      "cpu_percent_of_one_core": 185.0,
+      "threads": 11
+     },
+     {
+      "t": 6.47,
+      "memory_bytes": 387645440,
+      "cpu_percent_of_one_core": 187.7,
+      "threads": 11
+     },
+     {
+      "t": 7.47,
+      "memory_bytes": 387653632,
+      "cpu_percent_of_one_core": 188.1,
+      "threads": 11
+     },
+     {
+      "t": 8.48,
+      "memory_bytes": 387661824,
+      "cpu_percent_of_one_core": 188.8,
+      "threads": 11
+     },
+     {
+      "t": 9.48,
+      "memory_bytes": 387665920,
+      "cpu_percent_of_one_core": 188.5,
+      "threads": 11
+     }
+    ],
+    "memory_growth_bytes_per_minute": null,
+    "threads_first": 11,
+    "threads_last": 11
+   },
+   "notes": [
+    "Nothing was captured, pressed or clicked. The time the operating system needs to capture the screen is not included, and neither is a game using the processor at the same time."
+   ],
+   "stopped_early": false,
+   "round": 3
+  },
+  {
+   "schema": 1,
+   "made": "2026-12-13 06:55:36",
+   "conditions": {
+    "width": 1920,
+    "height": 1080,
+    "mode": "movement",
+    "scan_area": "full",
+    "looks_per_second": 5,
+    "threads": 2,
+    "seconds": 10.0,
+    "repeats": 30,
+    "pictures": "example.png enlarged to 1920 x 1080, with fine grain and a slow ripple added; 3 pictures of the water before the cast, 4 with a bobber on it",
+    "capture_processing_measured_with": "the app's own conversion (fishbot.vision.screen_to_bgr)",
+    "system": "Linux-6.18.44-fc-v1607-x86_64-with-glibc2.39",
+    "machine": "x86_64",
+    "cpu_cores": 4,
+    "load_average_at_start": 1.43,
+    "python": "3.13.18",
+    "numpy": "2.5.5",
+    "opencv": "5.1.0",
+    "onnxruntime": "not loaded",
+    "app": "2.1.0"
+   },
+   "graphics": {
+    "checked": false,
+    "available_providers": [],
+    "providers_in_use": [],
+    "note": "Not looked at: ONNX Runtime is not loaded in a run that spots bites by movement only."
+   },
+   "model": {
+    "loaded": false,
+    "ready_ms": null,
+    "memory_added_bytes": null,
+    "onnxruntime_loaded": false
+   },
+   "stages_ms": {
+    "capture_processing": {
+     "median": 0.16,
+     "p95": 0.21,
+     "max": 0.239,
+     "n": 30
+    },
+    "blank_check": {
+     "median": 0.141,
+     "p95": 0.178,
+     "max": 0.201,
+     "n": 30
+    },
+    "movement_before_cast": {
+     "median": 7.188,
+     "p95": 11.343,
+     "max": 11.343,
+     "n": 3
+    },
+    "movement_finding": {
+     "median": 6.758,
+     "p95": 13.807,
+     "max": 13.807,
+     "n": 3
+    },
+    "movement_watching": {
+     "median": 7.291,
+     "p95": 8.325,
+     "max": 8.562,
+     "n": 34
+    },
+    "movement_phases_seen": {
+     "early": 4,
+     "looking": 3,
+     "watching": 34
+    },
+    "recording": {
+     "median": 2.189,
+     "p95": 3.379,
+     "max": 6.012,
+     "n": 30
+    },
+    "preview": {
+     "median": 1.749,
+     "p95": 1.943,
+     "max": 1.96,
+     "n": 30
+    }
+   },
+   "look_ms": {
+    "median": 7.781,
+    "p95": 8.77,
+    "max": 8.948,
+    "n": 30
+   },
+   "paced": {
+    "requested_looks_per_second": 5,
+    "actual_looks_per_second": 4.98,
+    "lasted_seconds": 10.03,
+    "looks": 50,
+    "looks_expected": 50,
+    "dropped": 0,
+    "late": 0,
+    "look_with_recording_ms": {
+     "median": 11.294,
+     "p95": 14.88,
+     "max": 17.456,
+     "n": 50
+    },
+    "longest_look_ms": 17.5,
+    "cpu_percent_of_one_core": 9.7,
+    "cpu_percent_of_all_cores": 2.4
+   },
+   "memory": {
+    "at_start_bytes": 49680384,
+    "at_end_bytes": 162250752,
+    "peak_bytes": 161894400,
+    "test_pictures_bytes": 58060800,
+    "without_test_pictures_bytes": 104189952,
+    "added_by_test_pictures_bytes": 87244800
+   },
+   "over_time": {
+    "samples": [
+     {
+      "t": 1.03,
+      "memory_bytes": 162123776,
+      "cpu_percent_of_one_core": 12.9,
+      "threads": 10
+     },
+     {
+      "t": 2.04,
+      "memory_bytes": 162131968,
+      "cpu_percent_of_one_core": 9.1,
+      "threads": 10
+     },
+     {
+      "t": 3.04,
+      "memory_bytes": 162140160,
+      "cpu_percent_of_one_core": 9.9,
+      "threads": 10
+     },
+     {
+      "t": 4.04,
+      "memory_bytes": 162144256,
+      "cpu_percent_of_one_core": 9.5,
+      "threads": 10
+     },
+     {
+      "t": 5.04,
+      "memory_bytes": 162152448,
+      "cpu_percent_of_one_core": 9.5,
+      "threads": 10
+     },
+     {
+      "t": 6.04,
+      "memory_bytes": 162156544,
+      "cpu_percent_of_one_core": 8.9,
+      "threads": 10
+     },
+     {
+      "t": 7.04,
+      "memory_bytes": 162164736,
+      "cpu_percent_of_one_core": 9.3,
+      "threads": 10
+     },
+     {
+      "t": 8.24,
+      "memory_bytes": 162181120,
+      "cpu_percent_of_one_core": 9.7,
+      "threads": 10
+     },
+     {
+      "t": 9.24,
+      "memory_bytes": 162181120,
+      "cpu_percent_of_one_core": 10.4,
+      "threads": 10
+     }
+    ],
+    "memory_growth_bytes_per_minute": null,
+    "threads_first": 10,
+    "threads_last": 10
+   },
+   "notes": [
+    "Nothing was captured, pressed or clicked. The time the operating system needs to capture the screen is not included, and neither is a game using the processor at the same time."
+   ],
+   "stopped_early": false,
+   "round": 1
+  },
+  {
+   "schema": 1,
+   "made": "2026-12-13 06:56:00",
+   "conditions": {
+    "width": 1920,
+    "height": 1080,
+    "mode": "movement",
+    "scan_area": "full",
+    "looks_per_second": 5,
+    "threads": 2,
+    "seconds": 10.0,
+    "repeats": 30,
+    "pictures": "example.png enlarged to 1920 x 1080, with fine grain and a slow ripple added; 3 pictures of the water before the cast, 4 with a bobber on it",
+    "capture_processing_measured_with": "the app's own conversion (fishbot.vision.screen_to_bgr)",
+    "system": "Linux-6.18.44-fc-v1607-x86_64-with-glibc2.39",
+    "machine": "x86_64",
+    "cpu_cores": 4,
+    "load_average_at_start": 1.13,
+    "python": "3.13.18",
+    "numpy": "2.5.5",
+    "opencv": "5.1.0",
+    "onnxruntime": "not loaded",
+    "app": "2.1.0"
+   },
+   "graphics": {
+    "checked": false,
+    "available_providers": [],
+    "providers_in_use": [],
+    "note": "Not looked at: ONNX Runtime is not loaded in a run that spots bites by movement only."
+   },
+   "model": {
+    "loaded": false,
+    "ready_ms": null,
+    "memory_added_bytes": null,
+    "onnxruntime_loaded": false
+   },
+   "stages_ms": {
+    "capture_processing": {
+     "median": 0.164,
+     "p95": 0.218,
+     "max": 0.263,
+     "n": 30
+    },
+    "blank_check": {
+     "median": 0.143,
+     "p95": 0.163,
+     "max": 0.17,
+     "n": 30
+    },
+    "movement_before_cast": {
+     "median": 7.18,
+     "p95": 11.299,
+     "max": 11.299,
+     "n": 3
+    },
+    "movement_finding": {
+     "median": 6.854,
+     "p95": 14.337,
+     "max": 14.337,
+     "n": 3
+    },
+    "movement_watching": {
+     "median": 7.215,
+     "p95": 8.58,
+     "max": 8.744,
+     "n": 34
+    },
+    "movement_phases_seen": {
+     "early": 4,
+     "looking": 3,
+     "watching": 34
+    },
+    "recording": {
+     "median": 2.209,
+     "p95": 3.222,
+     "max": 5.585,
+     "n": 30
+    },
+    "preview": {
+     "median": 1.802,
+     "p95": 1.909,
+     "max": 1.947,
+     "n": 30
+    }
+   },
+   "look_ms": {
+    "median": 7.589,
+    "p95": 8.803,
+    "max": 9.339,
+    "n": 30
+   },
+   "paced": {
+    "requested_looks_per_second": 5,
+    "actual_looks_per_second": 4.98,
+    "lasted_seconds": 10.04,
+    "looks": 50,
+    "looks_expected": 50,
+    "dropped": 0,
+    "late": 0,
+    "look_with_recording_ms": {
+     "median": 11.578,
+     "p95": 12.832,
+     "max": 13.663,
+     "n": 50
+    },
+    "longest_look_ms": 13.7,
+    "cpu_percent_of_one_core": 9.7,
+    "cpu_percent_of_all_cores": 2.4
+   },
+   "memory": {
+    "at_start_bytes": 49655808,
+    "at_end_bytes": 162304000,
+    "peak_bytes": 162045952,
+    "test_pictures_bytes": 58060800,
+    "without_test_pictures_bytes": 104243200,
+    "added_by_test_pictures_bytes": 87322624
+   },
+   "over_time": {
+    "samples": [
+     {
+      "t": 1.04,
+      "memory_bytes": 162177024,
+      "cpu_percent_of_one_core": 13.9,
+      "threads": 10
+     },
+     {
+      "t": 2.04,
+      "memory_bytes": 162185216,
+      "cpu_percent_of_one_core": 9.4,
+      "threads": 10
+     },
+     {
+      "t": 3.04,
+      "memory_bytes": 162193408,
+      "cpu_percent_of_one_core": 9.3,
+      "threads": 10
+     },
+     {
+      "t": 4.24,
+      "memory_bytes": 162201600,
+      "cpu_percent_of_one_core": 9.6,
+      "threads": 10
+     },
+     {
+      "t": 5.24,
+      "memory_bytes": 162205696,
+      "cpu_percent_of_one_core": 9.2,
+      "threads": 10
+     },
+     {
+      "t": 6.24,
+      "memory_bytes": 162209792,
+      "cpu_percent_of_one_core": 9.2,
+      "threads": 10
+     },
+     {
+      "t": 7.24,
+      "memory_bytes": 162222080,
+      "cpu_percent_of_one_core": 9.0,
+      "threads": 10
+     },
+     {
+      "t": 8.25,
+      "memory_bytes": 162230272,
+      "cpu_percent_of_one_core": 9.9,
+      "threads": 10
+     },
+     {
+      "t": 9.25,
+      "memory_bytes": 162234368,
+      "cpu_percent_of_one_core": 9.5,
+      "threads": 10
+     }
+    ],
+    "memory_growth_bytes_per_minute": null,
+    "threads_first": 10,
+    "threads_last": 10
+   },
+   "notes": [
+    "Nothing was captured, pressed or clicked. The time the operating system needs to capture the screen is not included, and neither is a game using the processor at the same time."
+   ],
+   "stopped_early": false,
+   "round": 2
+  },
+  {
+   "schema": 1,
+   "made": "2026-12-13 06:56:24",
+   "conditions": {
+    "width": 1920,
+    "height": 1080,
+    "mode": "movement",
+    "scan_area": "full",
+    "looks_per_second": 5,
+    "threads": 2,
+    "seconds": 10.0,
+    "repeats": 30,
+    "pictures": "example.png enlarged to 1920 x 1080, with fine grain and a slow ripple added; 3 pictures of the water before the cast, 4 with a bobber on it",
+    "capture_processing_measured_with": "the app's own conversion (fishbot.vision.screen_to_bgr)",
+    "system": "Linux-6.18.44-fc-v1607-x86_64-with-glibc2.39",
+    "machine": "x86_64",
+    "cpu_cores": 4,
+    "load_average_at_start": 0.81,
+    "python": "3.13.18",
+    "numpy": "2.5.5",
+    "opencv": "5.1.0",
+    "onnxruntime": "not loaded",
+    "app": "2.1.0"
+   },
+   "graphics": {
+    "checked": false,
+    "available_providers": [],
+    "providers_in_use": [],
+    "note": "Not looked at: ONNX Runtime is not loaded in a run that spots bites by movement only."
+   },
+   "model": {
+    "loaded": false,
+    "ready_ms": null,
+    "memory_added_bytes": null,
+    "onnxruntime_loaded": false
+   },
+   "stages_ms": {
+    "capture_processing": {
+     "median": 0.164,
+     "p95": 0.208,
+     "max": 0.224,
+     "n": 30
+    },
+    "blank_check": {
+     "median": 0.142,
+     "p95": 0.172,
+     "max": 0.184,
+     "n": 30
+    },
+    "movement_before_cast": {
+     "median": 10.221,
+     "p95": 12.611,
+     "max": 12.611,
+     "n": 3
+    },
+    "movement_finding": {
+     "median": 8.013,
+     "p95": 16.556,
+     "max": 16.556,
+     "n": 3
+    },
+    "movement_watching": {
+     "median": 7.749,
+     "p95": 8.981,
+     "max": 10.27,
+     "n": 34
+    },
+    "movement_phases_seen": {
+     "early": 4,
+     "looking": 3,
+     "watching": 34
+    },
+    "recording": {
+     "median": 2.412,
+     "p95": 4.356,
+     "max": 5.754,
+     "n": 30
+    },
+    "preview": {
+     "median": 1.859,
+     "p95": 2.8,
+     "max": 3.038,
+     "n": 30
+    }
+   },
+   "look_ms": {
+    "median": 9.022,
+    "p95": 11.45,
+    "max": 11.582,
+    "n": 30
+   },
+   "paced": {
+    "requested_looks_per_second": 5,
+    "actual_looks_per_second": 4.98,
+    "lasted_seconds": 10.03,
+    "looks": 50,
+    "looks_expected": 50,
+    "dropped": 0,
+    "late": 0,
+    "look_with_recording_ms": {
+     "median": 12.547,
+     "p95": 16.058,
+     "max": 16.447,
+     "n": 50
+    },
+    "longest_look_ms": 16.4,
+    "cpu_percent_of_one_core": 10.6,
+    "cpu_percent_of_all_cores": 2.6
+   },
+   "memory": {
+    "at_start_bytes": 49680384,
+    "at_end_bytes": 162263040,
+    "peak_bytes": 161984512,
+    "test_pictures_bytes": 58060800,
+    "without_test_pictures_bytes": 104202240,
+    "added_by_test_pictures_bytes": 87252992
+   },
+   "over_time": {
+    "samples": [
+     {
+      "t": 1.04,
+      "memory_bytes": 162136064,
+      "cpu_percent_of_one_core": 14.0,
+      "threads": 10
+     },
+     {
+      "t": 2.04,
+      "memory_bytes": 162144256,
+      "cpu_percent_of_one_core": 10.0,
+      "threads": 10
+     },
+     {
+      "t": 3.04,
+      "memory_bytes": 162152448,
+      "cpu_percent_of_one_core": 10.8,
+      "threads": 10
+     },
+     {
+      "t": 4.24,
+      "memory_bytes": 162156544,
+      "cpu_percent_of_one_core": 11.1,
+      "threads": 10
+     },
+     {
+      "t": 5.24,
+      "memory_bytes": 162164736,
+      "cpu_percent_of_one_core": 11.1,
+      "threads": 10
+     },
+     {
+      "t": 6.44,
+      "memory_bytes": 162168832,
+      "cpu_percent_of_one_core": 9.6,
+      "threads": 10
+     },
+     {
+      "t": 7.45,
+      "memory_bytes": 162185216,
+      "cpu_percent_of_one_core": 9.9,
+      "threads": 10
+     },
+     {
+      "t": 8.64,
+      "memory_bytes": 162189312,
+      "cpu_percent_of_one_core": 10.0,
+      "threads": 10
+     },
+     {
+      "t": 9.65,
+      "memory_bytes": 162193408,
+      "cpu_percent_of_one_core": 10.8,
+      "threads": 10
+     }
+    ],
+    "memory_growth_bytes_per_minute": null,
+    "threads_first": 10,
+    "threads_last": 10
+   },
+   "notes": [
+    "Nothing was captured, pressed or clicked. The time the operating system needs to capture the screen is not included, and neither is a game using the processor at the same time."
+   ],
+   "stopped_early": false,
+   "round": 3
+  },
+  {
+   "schema": 1,
+   "made": "2026-12-13 06:57:01",
+   "conditions": {
+    "width": 1920,
+    "height": 1080,
+    "mode": "look",
+    "scan_area": "full",
+    "looks_per_second": 5,
+    "threads": 2,
+    "seconds": 10.0,
+    "repeats": 30,
+    "pictures": "example.png enlarged to 1920 x 1080, with fine grain and a slow ripple added; 3 pictures of the water before the cast, 4 with a bobber on it",
+    "capture_processing_measured_with": "the app's own conversion (fishbot.vision.screen_to_bgr)",
+    "system": "Linux-6.18.44-fc-v1607-x86_64-with-glibc2.39",
+    "machine": "x86_64",
+    "cpu_cores": 4,
+    "load_average_at_start": 1.07,
+    "python": "3.13.18",
+    "numpy": "2.5.5",
+    "opencv": "5.1.0",
+    "onnxruntime": "1.32.0",
+    "app": "2.1.0"
+   },
+   "graphics": {
+    "checked": true,
+    "available_providers": [
+     "AzureExecutionProvider",
+     "CPUExecutionProvider"
+    ],
+    "providers_in_use": [
+     "CPUExecutionProvider"
+    ],
+    "note": ""
+   },
+   "model": {
+    "loaded": true,
+    "ready_ms": 233.4,
+    "memory_added_bytes": 247058432,
+    "onnxruntime_loaded": true
+   },
+   "stages_ms": {
+    "capture_processing": {
+     "median": 0.16,
+     "p95": 0.278,
+     "max": 0.297,
+     "n": 30
+    },
+    "blank_check": {
+     "median": 0.137,
+     "p95": 0.149,
+     "max": 0.15,
+     "n": 30
+    },
+    "preprocessing": {
+     "median": 0.971,
+     "p95": 1.039,
+     "max": 1.061,
+     "n": 30
+    },
+    "model_input": "640 x 384",
+    "inference": {
+     "median": 183.778,
+     "p95": 203.81,
+     "max": 205.317,
+     "n": 30
+    },
+    "postprocessing": {
+     "median": 0.869,
+     "p95": 0.889,
+     "max": 0.912,
+     "n": 30
+    },
+    "recording": {
+     "median": 2.211,
+     "p95": 3.632,
+     "max": 3.888,
+     "n": 30
+    },
+    "preview": {
+     "median": 1.786,
+     "p95": 2.036,
+     "max": 2.283,
+     "n": 30
+    }
+   },
+   "look_ms": {
+    "median": 187.626,
+    "p95": 199.665,
+    "max": 201.891,
+    "n": 30
+   },
+   "paced": {
+    "requested_looks_per_second": 5,
+    "actual_looks_per_second": 4.97,
+    "lasted_seconds": 10.05,
+    "looks": 50,
+    "looks_expected": 50,
+    "dropped": 0,
+    "late": 3,
+    "look_with_recording_ms": {
+     "median": 190.007,
+     "p95": 208.36,
+     "max": 228.414,
+     "n": 50
+    },
+    "longest_look_ms": 228.4,
+    "cpu_percent_of_one_core": 182.4,
+    "cpu_percent_of_all_cores": 45.6
+   },
+   "memory": {
+    "at_start_bytes": 49770496,
+    "at_end_bytes": 385245184,
+    "peak_bytes": 384946176,
+    "test_pictures_bytes": 58060800,
+    "without_test_pictures_bytes": 327184384,
+    "added_by_test_pictures_bytes": 87224320
+   },
+   "over_time": {
+    "samples": [
+     {
+      "t": 1.02,
+      "memory_bytes": 385130496,
+      "cpu_percent_of_one_core": 181.2,
+      "threads": 11
+     },
+     {
+      "t": 2.02,
+      "memory_bytes": 385134592,
+      "cpu_percent_of_one_core": 184.4,
+      "threads": 11
+     },
+     {
+      "t": 3.03,
+      "memory_bytes": 385142784,
+      "cpu_percent_of_one_core": 186.6,
+      "threads": 11
+     },
+     {
+      "t": 4.03,
+      "memory_bytes": 385146880,
+      "cpu_percent_of_one_core": 179.8,
+      "threads": 11
+     },
+     {
+      "t": 5.23,
+      "memory_bytes": 385146880,
+      "cpu_percent_of_one_core": 182.4,
+      "threads": 11
+     },
+     {
+      "t": 6.25,
+      "memory_bytes": 385159168,
+      "cpu_percent_of_one_core": 182.9,
+      "threads": 11
+     },
+     {
+      "t": 7.44,
+      "memory_bytes": 385163264,
+      "cpu_percent_of_one_core": 181.1,
+      "threads": 11
+     },
+     {
+      "t": 8.44,
+      "memory_bytes": 385167360,
+      "cpu_percent_of_one_core": 181.1,
+      "threads": 11
+     },
+     {
+      "t": 9.45,
+      "memory_bytes": 385175552,
+      "cpu_percent_of_one_core": 183.1,
+      "threads": 11
+     }
+    ],
+    "memory_growth_bytes_per_minute": null,
+    "threads_first": 11,
+    "threads_last": 11
+   },
+   "notes": [
+    "Nothing was captured, pressed or clicked. The time the operating system needs to capture the screen is not included, and neither is a game using the processor at the same time."
+   ],
+   "stopped_early": false,
+   "round": 1
+  },
+  {
+   "schema": 1,
+   "made": "2026-12-13 06:57:48",
+   "conditions": {
+    "width": 1920,
+    "height": 1080,
+    "mode": "look",
+    "scan_area": "full",
+    "looks_per_second": 5,
+    "threads": 2,
+    "seconds": 10.0,
+    "repeats": 30,
+    "pictures": "example.png enlarged to 1920 x 1080, with fine grain and a slow ripple added; 3 pictures of the water before the cast, 4 with a bobber on it",
+    "capture_processing_measured_with": "the app's own conversion (fishbot.vision.screen_to_bgr)",
+    "system": "Linux-6.18.44-fc-v1607-x86_64-with-glibc2.39",
+    "machine": "x86_64",
+    "cpu_cores": 4,
+    "load_average_at_start": 1.63,
+    "python": "3.13.18",
+    "numpy": "2.5.5",
+    "opencv": "5.1.0",
+    "onnxruntime": "1.32.0",
+    "app": "2.1.0"
+   },
+   "graphics": {
+    "checked": true,
+    "available_providers": [
+     "AzureExecutionProvider",
+     "CPUExecutionProvider"
+    ],
+    "providers_in_use": [
+     "CPUExecutionProvider"
+    ],
+    "note": ""
+   },
+   "model": {
+    "loaded": true,
+    "ready_ms": 234.9,
+    "memory_added_bytes": 247205888,
+    "onnxruntime_loaded": true
+   },
+   "stages_ms": {
+    "capture_processing": {
+     "median": 0.158,
+     "p95": 0.289,
+     "max": 0.359,
+     "n": 30
+    },
+    "blank_check": {
+     "median": 0.143,
+     "p95": 0.178,
+     "max": 0.21,
+     "n": 30
+    },
+    "preprocessing": {
+     "median": 0.987,
+     "p95": 1.192,
+     "max": 1.293,
+     "n": 30
+    },
+    "model_input": "640 x 384",
+    "inference": {
+     "median": 181.503,
+     "p95": 189.755,
+     "max": 198.132,
+     "n": 30
+    },
+    "postprocessing": {
+     "median": 0.867,
+     "p95": 0.907,
+     "max": 0.929,
+     "n": 30
+    },
+    "recording": {
+     "median": 2.147,
+     "p95": 4.136,
+     "max": 6.6,
+     "n": 30
+    },
+    "preview": {
+     "median": 1.769,
+     "p95": 1.994,
+     "max": 2.013,
+     "n": 30
+    }
+   },
+   "look_ms": {
+    "median": 185.286,
+    "p95": 189.555,
+    "max": 190.718,
+    "n": 30
+   },
+   "paced": {
+    "requested_looks_per_second": 5,
+    "actual_looks_per_second": 4.99,
+    "lasted_seconds": 10.02,
+    "looks": 50,
+    "looks_expected": 50,
+    "dropped": 0,
+    "late": 1,
+    "look_with_recording_ms": {
+     "median": 189.355,
+     "p95": 197.873,
+     "max": 207.812,
+     "n": 50
+    },
+    "longest_look_ms": 207.8,
+    "cpu_percent_of_one_core": 182.2,
+    "cpu_percent_of_all_cores": 45.5
+   },
+   "memory": {
+    "at_start_bytes": 49643520,
+    "at_end_bytes": 385253376,
+    "peak_bytes": 385024000,
+    "test_pictures_bytes": 58060800,
+    "without_test_pictures_bytes": 327192576,
+    "added_by_test_pictures_bytes": 87207936
+   },
+   "over_time": {
+    "samples": [
+     {
+      "t": 1.19,
+      "memory_bytes": 385142784,
+      "cpu_percent_of_one_core": 184.0,
+      "threads": 11
+     },
+     {
+      "t": 2.19,
+      "memory_bytes": 385146880,
+      "cpu_percent_of_one_core": 182.0,
+      "threads": 11
+     },
+     {
+      "t": 3.2,
+      "memory_bytes": 385150976,
+      "cpu_percent_of_one_core": 182.4,
+      "threads": 11
+     },
+     {
+      "t": 4.21,
+      "memory_bytes": 385155072,
+      "cpu_percent_of_one_core": 186.2,
+      "threads": 11
+     },
+     {
+      "t": 5.4,
+      "memory_bytes": 385159168,
+      "cpu_percent_of_one_core": 180.9,
+      "threads": 11
+     },
+     {
+      "t": 6.4,
+      "memory_bytes": 385171456,
+      "cpu_percent_of_one_core": 181.4,
+      "threads": 11
+     },
+     {
+      "t": 7.4,
+      "memory_bytes": 385171456,
+      "cpu_percent_of_one_core": 177.7,
+      "threads": 11
+     },
+     {
+      "t": 8.41,
+      "memory_bytes": 385175552,
+      "cpu_percent_of_one_core": 183.5,
+      "threads": 11
+     },
+     {
+      "t": 9.6,
+      "memory_bytes": 385183744,
+      "cpu_percent_of_one_core": 183.3,
+      "threads": 11
+     }
+    ],
+    "memory_growth_bytes_per_minute": null,
+    "threads_first": 11,
+    "threads_last": 11
+   },
+   "notes": [
+    "Nothing was captured, pressed or clicked. The time the operating system needs to capture the screen is not included, and neither is a game using the processor at the same time."
+   ],
+   "stopped_early": false,
+   "round": 2
+  },
+  {
+   "schema": 1,
+   "made": "2026-12-13 06:58:36",
+   "conditions": {
+    "width": 1920,
+    "height": 1080,
+    "mode": "look",
+    "scan_area": "full",
+    "looks_per_second": 5,
+    "threads": 2,
+    "seconds": 10.0,
+    "repeats": 30,
+    "pictures": "example.png enlarged to 1920 x 1080, with fine grain and a slow ripple added; 3 pictures of the water before the cast, 4 with a bobber on it",
+    "capture_processing_measured_with": "the app's own conversion (fishbot.vision.screen_to_bgr)",
+    "system": "Linux-6.18.44-fc-v1607-x86_64-with-glibc2.39",
+    "machine": "x86_64",
+    "cpu_cores": 4,
+    "load_average_at_start": 1.83,
+    "python": "3.13.18",
+    "numpy": "2.5.5",
+    "opencv": "5.1.0",
+    "onnxruntime": "1.32.0",
+    "app": "2.1.0"
+   },
+   "graphics": {
+    "checked": true,
+    "available_providers": [
+     "AzureExecutionProvider",
+     "CPUExecutionProvider"
+    ],
+    "providers_in_use": [
+     "CPUExecutionProvider"
+    ],
+    "note": ""
+   },
+   "model": {
+    "loaded": true,
+    "ready_ms": 228.6,
+    "memory_added_bytes": 246173696,
+    "onnxruntime_loaded": true
+   },
+   "stages_ms": {
+    "capture_processing": {
+     "median": 0.182,
+     "p95": 0.303,
+     "max": 0.337,
+     "n": 30
+    },
+    "blank_check": {
+     "median": 0.143,
+     "p95": 0.166,
+     "max": 0.168,
+     "n": 30
+    },
+    "preprocessing": {
+     "median": 0.988,
+     "p95": 1.077,
+     "max": 1.167,
+     "n": 30
+    },
+    "model_input": "640 x 384",
+    "inference": {
+     "median": 185.816,
+     "p95": 196.088,
+     "max": 213.57,
+     "n": 30
+    },
+    "postprocessing": {
+     "median": 0.878,
+     "p95": 0.908,
+     "max": 0.91,
+     "n": 30
+    },
+    "recording": {
+     "median": 2.12,
+     "p95": 2.216,
+     "max": 2.229,
+     "n": 30
+    },
+    "preview": {
+     "median": 1.803,
+     "p95": 1.938,
+     "max": 1.966,
+     "n": 30
+    }
+   },
+   "look_ms": {
+    "median": 182.778,
+    "p95": 190.161,
+    "max": 193.876,
+    "n": 30
+   },
+   "paced": {
+    "requested_looks_per_second": 5,
+    "actual_looks_per_second": 5.0,
+    "lasted_seconds": 10.01,
+    "looks": 50,
+    "looks_expected": 50,
+    "dropped": 0,
+    "late": 1,
+    "look_with_recording_ms": {
+     "median": 185.216,
+     "p95": 197.269,
+     "max": 200.545,
+     "n": 50
+    },
+    "longest_look_ms": 200.5,
+    "cpu_percent_of_one_core": 180.3,
+    "cpu_percent_of_all_cores": 45.1
+   },
+   "memory": {
+    "at_start_bytes": 49827840,
+    "at_end_bytes": 384372736,
+    "peak_bytes": 384008192,
+    "test_pictures_bytes": 58060800,
+    "without_test_pictures_bytes": 326311936,
+    "added_by_test_pictures_bytes": 87183360
+   },
+   "over_time": {
+    "samples": [
+     {
+      "t": 1.19,
+      "memory_bytes": 384266240,
+      "cpu_percent_of_one_core": 181.9,
+      "threads": 11
+     },
+     {
+      "t": 2.2,
+      "memory_bytes": 384266240,
+      "cpu_percent_of_one_core": 178.3,
+      "threads": 11
+     },
+     {
+      "t": 3.39,
+      "memory_bytes": 384278528,
+      "cpu_percent_of_one_core": 183.4,
+      "threads": 11
+     },
+     {
+      "t": 4.39,
+      "memory_bytes": 384278528,
+      "cpu_percent_of_one_core": 178.4,
+      "threads": 11
+     },
+     {
+      "t": 5.59,
+      "memory_bytes": 384282624,
+      "cpu_percent_of_one_core": 178.4,
+      "threads": 11
+     },
+     {
+      "t": 6.59,
+      "memory_bytes": 384294912,
+      "cpu_percent_of_one_core": 179.8,
+      "threads": 11
+     },
+     {
+      "t": 7.79,
+      "memory_bytes": 384294912,
+      "cpu_percent_of_one_core": 178.0,
+      "threads": 11
+     },
+     {
+      "t": 8.79,
+      "memory_bytes": 384299008,
+      "cpu_percent_of_one_core": 180.4,
+      "threads": 11
+     },
+     {
+      "t": 9.81,
+      "memory_bytes": 384307200,
+      "cpu_percent_of_one_core": 183.5,
+      "threads": 11
+     }
+    ],
+    "memory_growth_bytes_per_minute": null,
+    "threads_first": 11,
+    "threads_last": 11
+   },
+   "notes": [
+    "Nothing was captured, pressed or clicked. The time the operating system needs to capture the screen is not included, and neither is a game using the processor at the same time."
+   ],
+   "stopped_early": false,
+   "round": 3
+  },
+  {
+   "schema": 1,
+   "made": "2026-12-13 06:59:26",
+   "conditions": {
+    "width": 2560,
+    "height": 1440,
+    "mode": "both",
+    "scan_area": "full",
+    "looks_per_second": 5,
+    "threads": 2,
+    "seconds": 10.0,
+    "repeats": 30,
+    "pictures": "example.png enlarged to 2560 x 1440, with fine grain and a slow ripple added; 3 pictures of the water before the cast, 4 with a bobber on it",
+    "capture_processing_measured_with": "the app's own conversion (fishbot.vision.screen_to_bgr)",
+    "system": "Linux-6.18.44-fc-v1607-x86_64-with-glibc2.39",
+    "machine": "x86_64",
+    "cpu_cores": 4,
+    "load_average_at_start": 1.86,
+    "python": "3.13.18",
+    "numpy": "2.5.5",
+    "opencv": "5.1.0",
+    "onnxruntime": "1.32.0",
+    "app": "2.1.0"
+   },
+   "graphics": {
+    "checked": true,
+    "available_providers": [
+     "AzureExecutionProvider",
+     "CPUExecutionProvider"
+    ],
+    "providers_in_use": [
+     "CPUExecutionProvider"
+    ],
+    "note": ""
+   },
+   "model": {
+    "loaded": true,
+    "ready_ms": 227.0,
+    "memory_added_bytes": 258670592,
+    "onnxruntime_loaded": true
+   },
+   "stages_ms": {
+    "capture_processing": {
+     "median": 0.303,
+     "p95": 0.432,
+     "max": 0.529,
+     "n": 30
+    },
+    "blank_check": {
+     "median": 0.253,
+     "p95": 0.285,
+     "max": 0.292,
+     "n": 30
+    },
+    "preprocessing": {
+     "median": 1.008,
+     "p95": 1.172,
+     "max": 1.24,
+     "n": 30
+    },
+    "model_input": "640 x 384",
+    "inference": {
+     "median": 181.471,
+     "p95": 186.665,
+     "max": 193.916,
+     "n": 30
+    },
+    "postprocessing": {
+     "median": 0.879,
+     "p95": 0.909,
+     "max": 0.909,
+     "n": 30
+    },
+    "movement_before_cast": {
+     "median": 11.279,
+     "p95": 11.827,
+     "max": 11.827,
+     "n": 3
+    },
+    "movement_finding": {
+     "median": 11.178,
+     "p95": 23.022,
+     "max": 23.022,
+     "n": 3
+    },
+    "movement_watching": {
+     "median": 11.438,
+     "p95": 13.134,
+     "max": 13.585,
+     "n": 34
+    },
+    "movement_phases_seen": {
+     "early": 4,
+     "looking": 3,
+     "watching": 34
+    },
+    "recording": {
+     "median": 2.854,
+     "p95": 3.032,
+     "max": 3.804,
+     "n": 30
+    },
+    "preview": {
+     "median": 3.901,
+     "p95": 4.257,
+     "max": 4.529,
+     "n": 30
+    }
+   },
+   "look_ms": {
+    "median": 208.853,
+    "p95": 217.22,
+    "max": 234.422,
+    "n": 30
+   },
+   "paced": {
+    "requested_looks_per_second": 5,
+    "actual_looks_per_second": 4.67,
+    "lasted_seconds": 10.07,
+    "looks": 47,
+    "looks_expected": 50,
+    "dropped": 3,
+    "late": 47,
+    "look_with_recording_ms": {
+     "median": 211.557,
+     "p95": 224.796,
+     "max": 235.286,
+     "n": 47
+    },
+    "longest_look_ms": 235.3,
+    "cpu_percent_of_one_core": 185.8,
+    "cpu_percent_of_all_cores": 46.5
+   },
+   "memory": {
+    "at_start_bytes": 49618944,
+    "at_end_bytes": 458072064,
+    "peak_bytes": 480976896,
+    "test_pictures_bytes": 103219200,
+    "without_test_pictures_bytes": 354852864,
+    "added_by_test_pictures_bytes": 134967296
+   },
+   "over_time": {
+    "samples": [
+     {
+      "t": 1.08,
+      "memory_bytes": 457936896,
+      "cpu_percent_of_one_core": 185.9,
+      "threads": 11
+     },
+     {
+      "t": 2.15,
+      "memory_bytes": 457945088,
+      "cpu_percent_of_one_core": 186.8,
+      "threads": 11
+     },
+     {
+      "t": 3.2,
+      "memory_bytes": 457957376,
+      "cpu_percent_of_one_core": 187.4,
+      "threads": 11
+     },
+     {
+      "t": 4.27,
+      "memory_bytes": 457965568,
+      "cpu_percent_of_one_core": 187.2,
+      "threads": 11
+     },
+     {
+      "t": 5.33,
+      "memory_bytes": 457969664,
+      "cpu_percent_of_one_core": 186.9,
+      "threads": 11
+     },
+     {
+      "t": 6.45,
+      "memory_bytes": 457977856,
+      "cpu_percent_of_one_core": 180.5,
+      "threads": 11
+     },
+     {
+      "t": 7.54,
+      "memory_bytes": 457990144,
+      "cpu_percent_of_one_core": 183.8,
+      "threads": 11
+     },
+     {
+      "t": 8.59,
+      "memory_bytes": 457994240,
+      "cpu_percent_of_one_core": 187.6,
+      "threads": 11
+     },
+     {
+      "t": 9.65,
+      "memory_bytes": 458006528,
+      "cpu_percent_of_one_core": 186.6,
+      "threads": 11
+     }
+    ],
+    "memory_growth_bytes_per_minute": null,
+    "threads_first": 11,
+    "threads_last": 11
+   },
+   "notes": [
+    "Nothing was captured, pressed or clicked. The time the operating system needs to capture the screen is not included, and neither is a game using the processor at the same time."
+   ],
+   "stopped_early": false,
+   "round": 1
+  },
+  {
+   "schema": 1,
+   "made": "2026-12-13 07:00:18",
+   "conditions": {
+    "width": 2560,
+    "height": 1440,
+    "mode": "both",
+    "scan_area": "full",
+    "looks_per_second": 5,
+    "threads": 2,
+    "seconds": 10.0,
+    "repeats": 30,
+    "pictures": "example.png enlarged to 2560 x 1440, with fine grain and a slow ripple added; 3 pictures of the water before the cast, 4 with a bobber on it",
+    "capture_processing_measured_with": "the app's own conversion (fishbot.vision.screen_to_bgr)",
+    "system": "Linux-6.18.44-fc-v1607-x86_64-with-glibc2.39",
+    "machine": "x86_64",
+    "cpu_cores": 4,
+    "load_average_at_start": 1.76,
+    "python": "3.13.18",
+    "numpy": "2.5.5",
+    "opencv": "5.1.0",
+    "onnxruntime": "1.32.0",
+    "app": "2.1.0"
+   },
+   "graphics": {
+    "checked": true,
+    "available_providers": [
+     "AzureExecutionProvider",
+     "CPUExecutionProvider"
+    ],
+    "providers_in_use": [
+     "CPUExecutionProvider"
+    ],
+    "note": ""
+   },
+   "model": {
+    "loaded": true,
+    "ready_ms": 235.6,
+    "memory_added_bytes": 258670592,
+    "onnxruntime_loaded": true
+   },
+   "stages_ms": {
+    "capture_processing": {
+     "median": 0.298,
+     "p95": 0.445,
+     "max": 0.452,
+     "n": 30
+    },
+    "blank_check": {
+     "median": 0.245,
+     "p95": 0.277,
+     "max": 0.278,
+     "n": 30
+    },
+    "preprocessing": {
+     "median": 0.98,
+     "p95": 1.02,
+     "max": 1.077,
+     "n": 30
+    },
+    "model_input": "640 x 384",
+    "inference": {
+     "median": 182.666,
+     "p95": 189.213,
+     "max": 189.795,
+     "n": 30
+    },
+    "postprocessing": {
+     "median": 0.872,
+     "p95": 0.924,
+     "max": 0.931,
+     "n": 30
+    },
+    "movement_before_cast": {
+     "median": 12.247,
+     "p95": 12.435,
+     "max": 12.435,
+     "n": 3
+    },
+    "movement_finding": {
+     "median": 11.022,
+     "p95": 24.818,
+     "max": 24.818,
+     "n": 3
+    },
+    "movement_watching": {
+     "median": 11.096,
+     "p95": 12.618,
+     "max": 12.956,
+     "n": 34
+    },
+    "movement_phases_seen": {
+     "early": 4,
+     "looking": 3,
+     "watching": 34
+    },
+    "recording": {
+     "median": 2.835,
+     "p95": 2.943,
+     "max": 3.025,
+     "n": 30
+    },
+    "preview": {
+     "median": 3.764,
+     "p95": 4.159,
+     "max": 4.165,
+     "n": 30
+    }
+   },
+   "look_ms": {
+    "median": 197.36,
+    "p95": 206.527,
+    "max": 212.241,
+    "n": 30
+   },
+   "paced": {
+    "requested_looks_per_second": 5,
+    "actual_looks_per_second": 4.95,
+    "lasted_seconds": 10.1,
+    "looks": 50,
+    "looks_expected": 50,
+    "dropped": 0,
+    "late": 19,
+    "look_with_recording_ms": {
+     "median": 198.692,
+     "p95": 204.96,
+     "max": 206.931,
+     "n": 50
+    },
+    "longest_look_ms": 206.9,
+    "cpu_percent_of_one_core": 185.2,
+    "cpu_percent_of_all_cores": 46.3
+   },
+   "memory": {
+    "at_start_bytes": 49770496,
+    "at_end_bytes": 458821632,
+    "peak_bytes": 458571776,
+    "test_pictures_bytes": 103219200,
+    "without_test_pictures_bytes": 355602432,
+    "added_by_test_pictures_bytes": 134950912
+   },
+   "over_time": {
+    "samples": [
+     {
+      "t": 1.03,
+      "memory_bytes": 458686464,
+      "cpu_percent_of_one_core": 183.3,
+      "threads": 11
+     },
+     {
+      "t": 2.04,
+      "memory_bytes": 458690560,
+      "cpu_percent_of_one_core": 185.1,
+      "threads": 11
+     },
+     {
+      "t": 3.05,
+      "memory_bytes": 458702848,
+      "cpu_percent_of_one_core": 185.5,
+      "threads": 11
+     },
+     {
+      "t": 4.06,
+      "memory_bytes": 458711040,
+      "cpu_percent_of_one_core": 187.4,
+      "threads": 11
+     },
+     {
+      "t": 5.07,
+      "memory_bytes": 458715136,
+      "cpu_percent_of_one_core": 187.0,
+      "threads": 11
+     },
+     {
+      "t": 6.26,
+      "memory_bytes": 458723328,
+      "cpu_percent_of_one_core": 185.9,
+      "threads": 11
+     },
+     {
+      "t": 7.27,
+      "memory_bytes": 458739712,
+      "cpu_percent_of_one_core": 184.6,
+      "threads": 11
+     },
+     {
+      "t": 8.28,
+      "memory_bytes": 458739712,
+      "cpu_percent_of_one_core": 184.4,
+      "threads": 11
+     },
+     {
+      "t": 9.29,
+      "memory_bytes": 458756096,
+      "cpu_percent_of_one_core": 184.5,
+      "threads": 11
+     }
+    ],
+    "memory_growth_bytes_per_minute": null,
+    "threads_first": 11,
+    "threads_last": 11
+   },
+   "notes": [
+    "Nothing was captured, pressed or clicked. The time the operating system needs to capture the screen is not included, and neither is a game using the processor at the same time."
+   ],
+   "stopped_early": false,
+   "round": 2
+  },
+  {
+   "schema": 1,
+   "made": "2026-12-13 07:01:10",
+   "conditions": {
+    "width": 2560,
+    "height": 1440,
+    "mode": "both",
+    "scan_area": "full",
+    "looks_per_second": 5,
+    "threads": 2,
+    "seconds": 10.0,
+    "repeats": 30,
+    "pictures": "example.png enlarged to 2560 x 1440, with fine grain and a slow ripple added; 3 pictures of the water before the cast, 4 with a bobber on it",
+    "capture_processing_measured_with": "the app's own conversion (fishbot.vision.screen_to_bgr)",
+    "system": "Linux-6.18.44-fc-v1607-x86_64-with-glibc2.39",
+    "machine": "x86_64",
+    "cpu_cores": 4,
+    "load_average_at_start": 1.96,
+    "python": "3.13.18",
+    "numpy": "2.5.5",
+    "opencv": "5.1.0",
+    "onnxruntime": "1.32.0",
+    "app": "2.1.0"
+   },
+   "graphics": {
+    "checked": true,
+    "available_providers": [
+     "AzureExecutionProvider",
+     "CPUExecutionProvider"
+    ],
+    "providers_in_use": [
+     "CPUExecutionProvider"
+    ],
+    "note": ""
+   },
+   "model": {
+    "loaded": true,
+    "ready_ms": 237.4,
+    "memory_added_bytes": 261308416,
+    "onnxruntime_loaded": true
+   },
+   "stages_ms": {
+    "capture_processing": {
+     "median": 0.296,
+     "p95": 0.455,
+     "max": 0.458,
+     "n": 30
+    },
+    "blank_check": {
+     "median": 0.256,
+     "p95": 0.286,
+     "max": 0.288,
+     "n": 30
+    },
+    "preprocessing": {
+     "median": 0.964,
+     "p95": 1.114,
+     "max": 1.738,
+     "n": 30
+    },
+    "model_input": "640 x 384",
+    "inference": {
+     "median": 183.17,
+     "p95": 194.338,
+     "max": 199.016,
+     "n": 30
+    },
+    "postprocessing": {
+     "median": 0.858,
+     "p95": 0.894,
+     "max": 0.895,
+     "n": 30
+    },
+    "movement_before_cast": {
+     "median": 12.135,
+     "p95": 12.477,
+     "max": 12.477,
+     "n": 3
+    },
+    "movement_finding": {
+     "median": 12.915,
+     "p95": 22.806,
+     "max": 22.806,
+     "n": 3
+    },
+    "movement_watching": {
+     "median": 11.487,
+     "p95": 12.466,
+     "max": 12.598,
+     "n": 34
+    },
+    "movement_phases_seen": {
+     "early": 4,
+     "looking": 3,
+     "watching": 34
+    },
+    "recording": {
+     "median": 2.819,
+     "p95": 2.988,
+     "max": 3.586,
+     "n": 30
+    },
+    "preview": {
+     "median": 3.864,
+     "p95": 4.852,
+     "max": 4.971,
+     "n": 30
+    }
+   },
+   "look_ms": {
+    "median": 209.721,
+    "p95": 227.139,
+    "max": 234.722,
+    "n": 30
+   },
+   "paced": {
+    "requested_looks_per_second": 5,
+    "actual_looks_per_second": 4.61,
+    "lasted_seconds": 10.2,
+    "looks": 47,
+    "looks_expected": 51,
+    "dropped": 4,
+    "late": 47,
+    "look_with_recording_ms": {
+     "median": 214.143,
+     "p95": 233.187,
+     "max": 238.94,
+     "n": 47
+    },
+    "longest_look_ms": 238.9,
+    "cpu_percent_of_one_core": 185.7,
+    "cpu_percent_of_all_cores": 46.4
+   },
+   "memory": {
+    "at_start_bytes": 49676288,
+    "at_end_bytes": 460877824,
+    "peak_bytes": 484003840,
+    "test_pictures_bytes": 103219200,
+    "without_test_pictures_bytes": 357658624,
+    "added_by_test_pictures_bytes": 135065600
+   },
+   "over_time": {
+    "samples": [
+     {
+      "t": 1.09,
+      "memory_bytes": 460746752,
+      "cpu_percent_of_one_core": 185.5,
+      "threads": 11
+     },
+     {
+      "t": 2.15,
+      "memory_bytes": 460750848,
+      "cpu_percent_of_one_core": 186.9,
+      "threads": 11
+     },
+     {
+      "t": 3.24,
+      "memory_bytes": 460763136,
+      "cpu_percent_of_one_core": 186.7,
+      "threads": 11
+     },
+     {
+      "t": 4.32,
+      "memory_bytes": 460771328,
+      "cpu_percent_of_one_core": 185.4,
+      "threads": 11
+     },
+     {
+      "t": 5.4,
+      "memory_bytes": 460775424,
+      "cpu_percent_of_one_core": 185.7,
+      "threads": 11
+     },
+     {
+      "t": 6.46,
+      "memory_bytes": 460787712,
+      "cpu_percent_of_one_core": 185.8,
+      "threads": 11
+     },
+     {
+      "t": 7.53,
+      "memory_bytes": 460795904,
+      "cpu_percent_of_one_core": 185.8,
+      "threads": 11
+     },
+     {
+      "t": 8.62,
+      "memory_bytes": 460808192,
+      "cpu_percent_of_one_core": 184.8,
+      "threads": 11
+     },
+     {
+      "t": 9.75,
+      "memory_bytes": 460812288,
+      "cpu_percent_of_one_core": 185.5,
+      "threads": 11
+     }
+    ],
+    "memory_growth_bytes_per_minute": null,
+    "threads_first": 11,
+    "threads_last": 11
+   },
+   "notes": [
+    "Nothing was captured, pressed or clicked. The time the operating system needs to capture the screen is not included, and neither is a game using the processor at the same time."
+   ],
+   "stopped_early": false,
+   "round": 3
+  },
+  {
+   "schema": 1,
+   "made": "2026-12-13 07:01:49",
+   "conditions": {
+    "width": 2560,
+    "height": 1440,
+    "mode": "movement",
+    "scan_area": "full",
+    "looks_per_second": 5,
+    "threads": 2,
+    "seconds": 10.0,
+    "repeats": 30,
+    "pictures": "example.png enlarged to 2560 x 1440, with fine grain and a slow ripple added; 3 pictures of the water before the cast, 4 with a bobber on it",
+    "capture_processing_measured_with": "the app's own conversion (fishbot.vision.screen_to_bgr)",
+    "system": "Linux-6.18.44-fc-v1607-x86_64-with-glibc2.39",
+    "machine": "x86_64",
+    "cpu_cores": 4,
+    "load_average_at_start": 1.61,
+    "python": "3.13.18",
+    "numpy": "2.5.5",
+    "opencv": "5.1.0",
+    "onnxruntime": "not loaded",
+    "app": "2.1.0"
+   },
+   "graphics": {
+    "checked": false,
+    "available_providers": [],
+    "providers_in_use": [],
+    "note": "Not looked at: ONNX Runtime is not loaded in a run that spots bites by movement only."
+   },
+   "model": {
+    "loaded": false,
+    "ready_ms": null,
+    "memory_added_bytes": null,
+    "onnxruntime_loaded": false
+   },
+   "stages_ms": {
+    "capture_processing": {
+     "median": 0.277,
+     "p95": 0.429,
+     "max": 0.449,
+     "n": 30
+    },
+    "blank_check": {
+     "median": 0.255,
+     "p95": 0.288,
+     "max": 0.315,
+     "n": 30
+    },
+    "movement_before_cast": {
+     "median": 11.399,
+     "p95": 13.229,
+     "max": 13.229,
+     "n": 3
+    },
+    "movement_finding": {
+     "median": 10.959,
+     "p95": 18.697,
+     "max": 18.697,
+     "n": 3
+    },
+    "movement_watching": {
+     "median": 11.114,
+     "p95": 12.525,
+     "max": 13.616,
+     "n": 34
+    },
+    "movement_phases_seen": {
+     "early": 4,
+     "looking": 3,
+     "watching": 34
+    },
+    "recording": {
+     "median": 2.813,
+     "p95": 3.094,
+     "max": 6.079,
+     "n": 30
+    },
+    "preview": {
+     "median": 3.847,
+     "p95": 3.93,
+     "max": 4.022,
+     "n": 30
+    }
+   },
+   "look_ms": {
+    "median": 11.783,
+    "p95": 14.152,
+    "max": 14.8,
+    "n": 30
+   },
+   "paced": {
+    "requested_looks_per_second": 5,
+    "actual_looks_per_second": 4.98,
+    "lasted_seconds": 10.04,
+    "looks": 50,
+    "looks_expected": 50,
+    "dropped": 0,
+    "late": 0,
+    "look_with_recording_ms": {
+     "median": 16.459,
+     "p95": 18.524,
+     "max": 31.712,
+     "n": 50
+    },
+    "longest_look_ms": 31.7,
+    "cpu_percent_of_one_core": 11.9,
+    "cpu_percent_of_all_cores": 3.0
+   },
+   "memory": {
+    "at_start_bytes": 49741824,
+    "at_end_bytes": 230506496,
+    "peak_bytes": 230232064,
+    "test_pictures_bytes": 103219200,
+    "without_test_pictures_bytes": 127287296,
+    "added_by_test_pictures_bytes": 135036928
+   },
+   "over_time": {
+    "samples": [
+     {
+      "t": 1.05,
+      "memory_bytes": 229662720,
+      "cpu_percent_of_one_core": 16.6,
+      "threads": 10
+     },
+     {
+      "t": 2.05,
+      "memory_bytes": 230387712,
+      "cpu_percent_of_one_core": 11.3,
+      "threads": 10
+     },
+     {
+      "t": 3.05,
+      "memory_bytes": 230395904,
+      "cpu_percent_of_one_core": 11.5,
+      "threads": 10
+     },
+     {
+      "t": 4.06,
+      "memory_bytes": 230400000,
+      "cpu_percent_of_one_core": 11.5,
+      "threads": 10
+     },
+     {
+      "t": 5.26,
+      "memory_bytes": 230408192,
+      "cpu_percent_of_one_core": 11.4,
+      "threads": 10
+     },
+     {
+      "t": 6.26,
+      "memory_bytes": 230412288,
+      "cpu_percent_of_one_core": 12.0,
+      "threads": 10
+     },
+     {
+      "t": 7.27,
+      "memory_bytes": 230424576,
+      "cpu_percent_of_one_core": 12.3,
+      "threads": 10
+     },
+     {
+      "t": 8.46,
+      "memory_bytes": 230436864,
+      "cpu_percent_of_one_core": 11.9,
+      "threads": 10
+     },
+     {
+      "t": 9.46,
+      "memory_bytes": 230436864,
+      "cpu_percent_of_one_core": 11.1,
+      "threads": 10
+     }
+    ],
+    "memory_growth_bytes_per_minute": null,
+    "threads_first": 10,
+    "threads_last": 10
+   },
+   "notes": [
+    "Nothing was captured, pressed or clicked. The time the operating system needs to capture the screen is not included, and neither is a game using the processor at the same time."
+   ],
+   "stopped_early": false,
+   "round": 1
+  },
+  {
+   "schema": 1,
+   "made": "2026-12-13 07:02:15",
+   "conditions": {
+    "width": 2560,
+    "height": 1440,
+    "mode": "movement",
+    "scan_area": "full",
+    "looks_per_second": 5,
+    "threads": 2,
+    "seconds": 10.0,
+    "repeats": 30,
+    "pictures": "example.png enlarged to 2560 x 1440, with fine grain and a slow ripple added; 3 pictures of the water before the cast, 4 with a bobber on it",
+    "capture_processing_measured_with": "the app's own conversion (fishbot.vision.screen_to_bgr)",
+    "system": "Linux-6.18.44-fc-v1607-x86_64-with-glibc2.39",
+    "machine": "x86_64",
+    "cpu_cores": 4,
+    "load_average_at_start": 1.12,
+    "python": "3.13.18",
+    "numpy": "2.5.5",
+    "opencv": "5.1.0",
+    "onnxruntime": "not loaded",
+    "app": "2.1.0"
+   },
+   "graphics": {
+    "checked": false,
+    "available_providers": [],
+    "providers_in_use": [],
+    "note": "Not looked at: ONNX Runtime is not loaded in a run that spots bites by movement only."
+   },
+   "model": {
+    "loaded": false,
+    "ready_ms": null,
+    "memory_added_bytes": null,
+    "onnxruntime_loaded": false
+   },
+   "stages_ms": {
+    "capture_processing": {
+     "median": 0.285,
+     "p95": 0.384,
+     "max": 0.417,
+     "n": 30
+    },
+    "blank_check": {
+     "median": 0.243,
+     "p95": 0.263,
+     "max": 0.274,
+     "n": 30
+    },
+    "movement_before_cast": {
+     "median": 10.789,
+     "p95": 13.082,
+     "max": 13.082,
+     "n": 3
+    },
+    "movement_finding": {
+     "median": 14.331,
+     "p95": 23.021,
+     "max": 23.021,
+     "n": 3
+    },
+    "movement_watching": {
+     "median": 11.175,
+     "p95": 14.149,
+     "max": 14.386,
+     "n": 34
+    },
+    "movement_phases_seen": {
+     "early": 4,
+     "looking": 3,
+     "watching": 34
+    },
+    "recording": {
+     "median": 2.807,
+     "p95": 3.014,
+     "max": 6.102,
+     "n": 30
+    },
+    "preview": {
+     "median": 3.785,
+     "p95": 3.948,
+     "max": 4.011,
+     "n": 30
+    }
+   },
+   "look_ms": {
+    "median": 12.052,
+    "p95": 13.702,
+    "max": 13.974,
+    "n": 30
+   },
+   "paced": {
+    "requested_looks_per_second": 5,
+    "actual_looks_per_second": 4.98,
+    "lasted_seconds": 10.05,
+    "looks": 50,
+    "looks_expected": 50,
+    "dropped": 0,
+    "late": 0,
+    "look_with_recording_ms": {
+     "median": 16.588,
+     "p95": 19.479,
+     "max": 20.068,
+     "n": 50
+    },
+    "longest_look_ms": 20.1,
+    "cpu_percent_of_one_core": 12.0,
+    "cpu_percent_of_all_cores": 3.0
+   },
+   "memory": {
+    "at_start_bytes": 49655808,
+    "at_end_bytes": 230457344,
+    "peak_bytes": 230236160,
+    "test_pictures_bytes": 103219200,
+    "without_test_pictures_bytes": 127238144,
+    "added_by_test_pictures_bytes": 135073792
+   },
+   "over_time": {
+    "samples": [
+     {
+      "t": 1.05,
+      "memory_bytes": 229613568,
+      "cpu_percent_of_one_core": 16.7,
+      "threads": 10
+     },
+     {
+      "t": 2.26,
+      "memory_bytes": 230338560,
+      "cpu_percent_of_one_core": 11.8,
+      "threads": 10
+     },
+     {
+      "t": 3.46,
+      "memory_bytes": 230346752,
+      "cpu_percent_of_one_core": 11.9,
+      "threads": 10
+     },
+     {
+      "t": 4.46,
+      "memory_bytes": 230350848,
+      "cpu_percent_of_one_core": 11.4,
+      "threads": 10
+     },
+     {
+      "t": 5.46,
+      "memory_bytes": 230359040,
+      "cpu_percent_of_one_core": 11.6,
+      "threads": 10
+     },
+     {
+      "t": 6.46,
+      "memory_bytes": 230363136,
+      "cpu_percent_of_one_core": 12.7,
+      "threads": 10
+     },
+     {
+      "t": 7.66,
+      "memory_bytes": 230379520,
+      "cpu_percent_of_one_core": 11.6,
+      "threads": 10
+     },
+     {
+      "t": 8.66,
+      "memory_bytes": 230383616,
+      "cpu_percent_of_one_core": 11.4,
+      "threads": 10
+     },
+     {
+      "t": 9.86,
+      "memory_bytes": 230391808,
+      "cpu_percent_of_one_core": 11.4,
+      "threads": 10
+     }
+    ],
+    "memory_growth_bytes_per_minute": null,
+    "threads_first": 10,
+    "threads_last": 10
+   },
+   "notes": [
+    "Nothing was captured, pressed or clicked. The time the operating system needs to capture the screen is not included, and neither is a game using the processor at the same time."
+   ],
+   "stopped_early": false,
+   "round": 2
+  },
+  {
+   "schema": 1,
+   "made": "2026-12-13 07:02:40",
+   "conditions": {
+    "width": 2560,
+    "height": 1440,
+    "mode": "movement",
+    "scan_area": "full",
+    "looks_per_second": 5,
+    "threads": 2,
+    "seconds": 10.0,
+    "repeats": 30,
+    "pictures": "example.png enlarged to 2560 x 1440, with fine grain and a slow ripple added; 3 pictures of the water before the cast, 4 with a bobber on it",
+    "capture_processing_measured_with": "the app's own conversion (fishbot.vision.screen_to_bgr)",
+    "system": "Linux-6.18.44-fc-v1607-x86_64-with-glibc2.39",
+    "machine": "x86_64",
+    "cpu_cores": 4,
+    "load_average_at_start": 0.81,
+    "python": "3.13.18",
+    "numpy": "2.5.5",
+    "opencv": "5.1.0",
+    "onnxruntime": "not loaded",
+    "app": "2.1.0"
+   },
+   "graphics": {
+    "checked": false,
+    "available_providers": [],
+    "providers_in_use": [],
+    "note": "Not looked at: ONNX Runtime is not loaded in a run that spots bites by movement only."
+   },
+   "model": {
+    "loaded": false,
+    "ready_ms": null,
+    "memory_added_bytes": null,
+    "onnxruntime_loaded": false
+   },
+   "stages_ms": {
+    "capture_processing": {
+     "median": 0.314,
+     "p95": 0.546,
+     "max": 0.571,
+     "n": 30
+    },
+    "blank_check": {
+     "median": 0.258,
+     "p95": 0.286,
+     "max": 0.297,
+     "n": 30
+    },
+    "movement_before_cast": {
+     "median": 13.395,
+     "p95": 13.982,
+     "max": 13.982,
+     "n": 3
+    },
+    "movement_finding": {
+     "median": 11.28,
+     "p95": 18.315,
+     "max": 18.315,
+     "n": 3
+    },
+    "movement_watching": {
+     "median": 11.51,
+     "p95": 13.168,
+     "max": 13.745,
+     "n": 34
+    },
+    "movement_phases_seen": {
+     "early": 4,
+     "looking": 3,
+     "watching": 34
+    },
+    "recording": {
+     "median": 2.878,
+     "p95": 3.061,
+     "max": 6.62,
+     "n": 30
+    },
+    "preview": {
+     "median": 4.309,
+     "p95": 5.171,
+     "max": 8.485,
+     "n": 30
+    }
+   },
+   "look_ms": {
+    "median": 12.112,
+    "p95": 13.6,
+    "max": 14.037,
+    "n": 30
+   },
+   "paced": {
+    "requested_looks_per_second": 5,
+    "actual_looks_per_second": 4.98,
+    "lasted_seconds": 10.05,
+    "looks": 50,
+    "looks_expected": 50,
+    "dropped": 0,
+    "late": 0,
+    "look_with_recording_ms": {
+     "median": 17.385,
+     "p95": 21.121,
+     "max": 29.639,
+     "n": 50
+    },
+    "longest_look_ms": 29.6,
+    "cpu_percent_of_one_core": 12.5,
+    "cpu_percent_of_all_cores": 3.1
+   },
+   "memory": {
+    "at_start_bytes": 49733632,
+    "at_end_bytes": 230617088,
+    "peak_bytes": 230273024,
+    "test_pictures_bytes": 103219200,
+    "without_test_pictures_bytes": 127397888,
+    "added_by_test_pictures_bytes": 135151616
+   },
+   "over_time": {
+    "samples": [
+     {
+      "t": 1.06,
+      "memory_bytes": 229769216,
+      "cpu_percent_of_one_core": 17.9,
+      "threads": 10
+     },
+     {
+      "t": 2.06,
+      "memory_bytes": 230498304,
+      "cpu_percent_of_one_core": 13.1,
+      "threads": 10
+     },
+     {
+      "t": 3.06,
+      "memory_bytes": 230506496,
+      "cpu_percent_of_one_core": 12.4,
+      "threads": 10
+     },
+     {
+      "t": 4.26,
+      "memory_bytes": 230514688,
+      "cpu_percent_of_one_core": 13.0,
+      "threads": 10
+     },
+     {
+      "t": 5.27,
+      "memory_bytes": 230518784,
+      "cpu_percent_of_one_core": 12.2,
+      "threads": 10
+     },
+     {
+      "t": 6.46,
+      "memory_bytes": 230526976,
+      "cpu_percent_of_one_core": 11.5,
+      "threads": 10
+     },
+     {
+      "t": 7.46,
+      "memory_bytes": 230539264,
+      "cpu_percent_of_one_core": 11.5,
+      "threads": 10
+     },
+     {
+      "t": 8.47,
+      "memory_bytes": 230547456,
+      "cpu_percent_of_one_core": 11.8,
+      "threads": 10
+     },
+     {
+      "t": 9.67,
+      "memory_bytes": 230547456,
+      "cpu_percent_of_one_core": 11.9,
+      "threads": 10
+     }
+    ],
+    "memory_growth_bytes_per_minute": null,
+    "threads_first": 10,
+    "threads_last": 10
+   },
+   "notes": [
+    "Nothing was captured, pressed or clicked. The time the operating system needs to capture the screen is not included, and neither is a game using the processor at the same time."
+   ],
+   "stopped_early": false,
+   "round": 3
+  },
+  {
+   "schema": 1,
+   "made": "2026-12-13 07:03:17",
+   "conditions": {
+    "width": 2560,
+    "height": 1440,
+    "mode": "look",
+    "scan_area": "full",
+    "looks_per_second": 5,
+    "threads": 2,
+    "seconds": 10.0,
+    "repeats": 30,
+    "pictures": "example.png enlarged to 2560 x 1440, with fine grain and a slow ripple added; 3 pictures of the water before the cast, 4 with a bobber on it",
+    "capture_processing_measured_with": "the app's own conversion (fishbot.vision.screen_to_bgr)",
+    "system": "Linux-6.18.44-fc-v1607-x86_64-with-glibc2.39",
+    "machine": "x86_64",
+    "cpu_cores": 4,
+    "load_average_at_start": 1.08,
+    "python": "3.13.18",
+    "numpy": "2.5.5",
+    "opencv": "5.1.0",
+    "onnxruntime": "1.32.0",
+    "app": "2.1.0"
+   },
+   "graphics": {
+    "checked": true,
+    "available_providers": [
+     "AzureExecutionProvider",
+     "CPUExecutionProvider"
+    ],
+    "providers_in_use": [
+     "CPUExecutionProvider"
+    ],
+    "note": ""
+   },
+   "model": {
+    "loaded": true,
+    "ready_ms": 249.8,
+    "memory_added_bytes": 258670592,
+    "onnxruntime_loaded": true
+   },
+   "stages_ms": {
+    "capture_processing": {
+     "median": 0.333,
+     "p95": 0.524,
+     "max": 1.009,
+     "n": 30
+    },
+    "blank_check": {
+     "median": 0.27,
+     "p95": 0.3,
+     "max": 0.3,
+     "n": 30
+    },
+    "preprocessing": {
+     "median": 1.03,
+     "p95": 1.092,
+     "max": 1.216,
+     "n": 30
+    },
+    "model_input": "640 x 384",
+    "inference": {
+     "median": 185.977,
+     "p95": 194.615,
+     "max": 214.076,
+     "n": 30
+    },
+    "postprocessing": {
+     "median": 0.858,
+     "p95": 0.969,
+     "max": 1.008,
+     "n": 30
+    },
+    "recording": {
+     "median": 2.845,
+     "p95": 5.854,
+     "max": 5.945,
+     "n": 30
+    },
+    "preview": {
+     "median": 3.809,
+     "p95": 4.204,
+     "max": 4.245,
+     "n": 30
+    }
+   },
+   "look_ms": {
+    "median": 187.855,
+    "p95": 201.726,
+    "max": 203.689,
+    "n": 30
+   },
+   "paced": {
+    "requested_looks_per_second": 5,
+    "actual_looks_per_second": 4.95,
+    "lasted_seconds": 10.1,
+    "looks": 50,
+    "looks_expected": 50,
+    "dropped": 0,
+    "late": 12,
+    "look_with_recording_ms": {
+     "median": 195.099,
+     "p95": 205.13,
+     "max": 250.355,
+     "n": 50
+    },
+    "longest_look_ms": 250.4,
+    "cpu_percent_of_one_core": 185.7,
+    "cpu_percent_of_all_cores": 46.4
+   },
+   "memory": {
+    "at_start_bytes": 49819648,
+    "at_end_bytes": 444674048,
+    "peak_bytes": 444375040,
+    "test_pictures_bytes": 103219200,
+    "without_test_pictures_bytes": 341454848,
+    "added_by_test_pictures_bytes": 134975488
+   },
+   "over_time": {
+    "samples": [
+     {
+      "t": 1.04,
+      "memory_bytes": 444559360,
+      "cpu_percent_of_one_core": 188.8,
+      "threads": 11
+     },
+     {
+      "t": 2.05,
+      "memory_bytes": 444567552,
+      "cpu_percent_of_one_core": 183.4,
+      "threads": 11
+     },
+     {
+      "t": 3.05,
+      "memory_bytes": 444571648,
+      "cpu_percent_of_one_core": 186.3,
+      "threads": 11
+     },
+     {
+      "t": 4.06,
+      "memory_bytes": 444575744,
+      "cpu_percent_of_one_core": 190.0,
+      "threads": 11
+     },
+     {
+      "t": 5.26,
+      "memory_bytes": 444575744,
+      "cpu_percent_of_one_core": 184.2,
+      "threads": 11
+     },
+     {
+      "t": 6.26,
+      "memory_bytes": 444588032,
+      "cpu_percent_of_one_core": 184.3,
+      "threads": 11
+     },
+     {
+      "t": 7.29,
+      "memory_bytes": 444592128,
+      "cpu_percent_of_one_core": 186.0,
+      "threads": 11
+     },
+     {
+      "t": 8.48,
+      "memory_bytes": 444596224,
+      "cpu_percent_of_one_core": 183.7,
+      "threads": 11
+     },
+     {
+      "t": 9.5,
+      "memory_bytes": 444608512,
+      "cpu_percent_of_one_core": 186.2,
+      "threads": 11
+     }
+    ],
+    "memory_growth_bytes_per_minute": null,
+    "threads_first": 11,
+    "threads_last": 11
+   },
+   "notes": [
+    "Nothing was captured, pressed or clicked. The time the operating system needs to capture the screen is not included, and neither is a game using the processor at the same time."
+   ],
+   "stopped_early": false,
+   "round": 1
+  },
+  {
+   "schema": 1,
+   "made": "2026-12-13 07:04:06",
+   "conditions": {
+    "width": 2560,
+    "height": 1440,
+    "mode": "look",
+    "scan_area": "full",
+    "looks_per_second": 5,
+    "threads": 2,
+    "seconds": 10.0,
+    "repeats": 30,
+    "pictures": "example.png enlarged to 2560 x 1440, with fine grain and a slow ripple added; 3 pictures of the water before the cast, 4 with a bobber on it",
+    "capture_processing_measured_with": "the app's own conversion (fishbot.vision.screen_to_bgr)",
+    "system": "Linux-6.18.44-fc-v1607-x86_64-with-glibc2.39",
+    "machine": "x86_64",
+    "cpu_cores": 4,
+    "load_average_at_start": 1.56,
+    "python": "3.13.18",
+    "numpy": "2.5.5",
+    "opencv": "5.1.0",
+    "onnxruntime": "1.32.0",
+    "app": "2.1.0"
+   },
+   "graphics": {
+    "checked": true,
+    "available_providers": [
+     "AzureExecutionProvider",
+     "CPUExecutionProvider"
+    ],
+    "providers_in_use": [
+     "CPUExecutionProvider"
+    ],
+    "note": ""
+   },
+   "model": {
+    "loaded": true,
+    "ready_ms": 224.0,
+    "memory_added_bytes": 256020480,
+    "onnxruntime_loaded": true
+   },
+   "stages_ms": {
+    "capture_processing": {
+     "median": 0.278,
+     "p95": 0.472,
+     "max": 0.489,
+     "n": 30
+    },
+    "blank_check": {
+     "median": 0.252,
+     "p95": 0.278,
+     "max": 0.304,
+     "n": 30
+    },
+    "preprocessing": {
+     "median": 0.992,
+     "p95": 1.182,
+     "max": 1.195,
+     "n": 30
+    },
+    "model_input": "640 x 384",
+    "inference": {
+     "median": 181.957,
+     "p95": 204.474,
+     "max": 207.212,
+     "n": 30
+    },
+    "postprocessing": {
+     "median": 0.863,
+     "p95": 0.895,
+     "max": 0.91,
+     "n": 30
+    },
+    "recording": {
+     "median": 2.879,
+     "p95": 3.408,
+     "max": 4.025,
+     "n": 30
+    },
+    "preview": {
+     "median": 4.078,
+     "p95": 4.679,
+     "max": 4.893,
+     "n": 30
+    }
+   },
+   "look_ms": {
+    "median": 186.045,
+    "p95": 199.615,
+    "max": 222.285,
+    "n": 30
+   },
+   "paced": {
+    "requested_looks_per_second": 5,
+    "actual_looks_per_second": 4.97,
+    "lasted_seconds": 10.06,
+    "looks": 50,
+    "looks_expected": 50,
+    "dropped": 0,
+    "late": 7,
+    "look_with_recording_ms": {
+     "median": 193.0,
+     "p95": 209.291,
+     "max": 221.475,
+     "n": 50
+    },
+    "longest_look_ms": 221.5,
+    "cpu_percent_of_one_core": 184.2,
+    "cpu_percent_of_all_cores": 46.0
+   },
+   "memory": {
+    "at_start_bytes": 49819648,
+    "at_end_bytes": 453832704,
+    "peak_bytes": 453525504,
+    "test_pictures_bytes": 103219200,
+    "without_test_pictures_bytes": 350613504,
+    "added_by_test_pictures_bytes": 135008256
+   },
+   "over_time": {
+    "samples": [
+     {
+      "t": 1.02,
+      "memory_bytes": 453722112,
+      "cpu_percent_of_one_core": 186.2,
+      "threads": 11
+     },
+     {
+      "t": 2.03,
+      "memory_bytes": 453726208,
+      "cpu_percent_of_one_core": 186.4,
+      "threads": 11
+     },
+     {
+      "t": 3.03,
+      "memory_bytes": 453730304,
+      "cpu_percent_of_one_core": 183.5,
+      "threads": 11
+     },
+     {
+      "t": 4.23,
+      "memory_bytes": 453738496,
+      "cpu_percent_of_one_core": 182.3,
+      "threads": 11
+     },
+     {
+      "t": 5.43,
+      "memory_bytes": 453742592,
+      "cpu_percent_of_one_core": 182.6,
+      "threads": 11
+     },
+     {
+      "t": 6.44,
+      "memory_bytes": 453750784,
+      "cpu_percent_of_one_core": 178.9,
+      "threads": 11
+     },
+     {
+      "t": 7.64,
+      "memory_bytes": 453754880,
+      "cpu_percent_of_one_core": 184.9,
+      "threads": 11
+     },
+     {
+      "t": 8.66,
+      "memory_bytes": 453758976,
+      "cpu_percent_of_one_core": 186.4,
+      "threads": 11
+     },
+     {
+      "t": 9.66,
+      "memory_bytes": 453763072,
+      "cpu_percent_of_one_core": 186.8,
+      "threads": 11
+     }
+    ],
+    "memory_growth_bytes_per_minute": null,
+    "threads_first": 11,
+    "threads_last": 11
+   },
+   "notes": [
+    "Nothing was captured, pressed or clicked. The time the operating system needs to capture the screen is not included, and neither is a game using the processor at the same time."
+   ],
+   "stopped_early": false,
+   "round": 2
+  },
+  {
+   "schema": 1,
+   "made": "2026-12-13 07:04:55",
+   "conditions": {
+    "width": 2560,
+    "height": 1440,
+    "mode": "look",
+    "scan_area": "full",
+    "looks_per_second": 5,
+    "threads": 2,
+    "seconds": 10.0,
+    "repeats": 30,
+    "pictures": "example.png enlarged to 2560 x 1440, with fine grain and a slow ripple added; 3 pictures of the water before the cast, 4 with a bobber on it",
+    "capture_processing_measured_with": "the app's own conversion (fishbot.vision.screen_to_bgr)",
+    "system": "Linux-6.18.44-fc-v1607-x86_64-with-glibc2.39",
+    "machine": "x86_64",
+    "cpu_cores": 4,
+    "load_average_at_start": 1.81,
+    "python": "3.13.18",
+    "numpy": "2.5.5",
+    "opencv": "5.1.0",
+    "onnxruntime": "1.32.0",
+    "app": "2.1.0"
+   },
+   "graphics": {
+    "checked": true,
+    "available_providers": [
+     "AzureExecutionProvider",
+     "CPUExecutionProvider"
+    ],
+    "providers_in_use": [
+     "CPUExecutionProvider"
+    ],
+    "note": ""
+   },
+   "model": {
+    "loaded": true,
+    "ready_ms": 250.9,
+    "memory_added_bytes": 257343488,
+    "onnxruntime_loaded": true
+   },
+   "stages_ms": {
+    "capture_processing": {
+     "median": 0.344,
+     "p95": 0.49,
+     "max": 0.748,
+     "n": 30
+    },
+    "blank_check": {
+     "median": 0.256,
+     "p95": 0.269,
+     "max": 0.283,
+     "n": 30
+    },
+    "preprocessing": {
+     "median": 1.025,
+     "p95": 1.148,
+     "max": 1.241,
+     "n": 30
+    },
+    "model_input": "640 x 384",
+    "inference": {
+     "median": 185.072,
+     "p95": 194.694,
+     "max": 194.76,
+     "n": 30
+    },
+    "postprocessing": {
+     "median": 0.845,
+     "p95": 0.886,
+     "max": 0.887,
+     "n": 30
+    },
+    "recording": {
+     "median": 2.764,
+     "p95": 2.853,
+     "max": 2.912,
+     "n": 30
+    },
+    "preview": {
+     "median": 3.681,
+     "p95": 3.926,
+     "max": 5.387,
+     "n": 30
+    }
+   },
+   "look_ms": {
+    "median": 186.185,
+    "p95": 195.539,
+    "max": 219.706,
+    "n": 30
+   },
+   "paced": {
+    "requested_looks_per_second": 5,
+    "actual_looks_per_second": 4.99,
+    "lasted_seconds": 10.02,
+    "looks": 50,
+    "looks_expected": 50,
+    "dropped": 0,
+    "late": 5,
+    "look_with_recording_ms": {
+     "median": 190.601,
+     "p95": 202.053,
+     "max": 208.017,
+     "n": 50
+    },
+    "longest_look_ms": 208.0,
+    "cpu_percent_of_one_core": 184.1,
+    "cpu_percent_of_all_cores": 46.0
+   },
+   "memory": {
+    "at_start_bytes": 49680384,
+    "at_end_bytes": 443154432,
+    "peak_bytes": 442806272,
+    "test_pictures_bytes": 103219200,
+    "without_test_pictures_bytes": 339935232,
+    "added_by_test_pictures_bytes": 134938624
+   },
+   "over_time": {
+    "samples": [
+     {
+      "t": 1.19,
+      "memory_bytes": 443047936,
+      "cpu_percent_of_one_core": 185.3,
+      "threads": 11
+     },
+     {
+      "t": 2.19,
+      "memory_bytes": 443047936,
+      "cpu_percent_of_one_core": 181.9,
+      "threads": 11
+     },
+     {
+      "t": 3.2,
+      "memory_bytes": 443052032,
+      "cpu_percent_of_one_core": 183.5,
+      "threads": 11
+     },
+     {
+      "t": 4.39,
+      "memory_bytes": 443060224,
+      "cpu_percent_of_one_core": 183.2,
+      "threads": 11
+     },
+     {
+      "t": 5.4,
+      "memory_bytes": 443064320,
+      "cpu_percent_of_one_core": 183.7,
+      "threads": 11
+     },
+     {
+      "t": 6.41,
+      "memory_bytes": 443076608,
+      "cpu_percent_of_one_core": 181.4,
+      "threads": 11
+     },
+     {
+      "t": 7.41,
+      "memory_bytes": 443076608,
+      "cpu_percent_of_one_core": 184.4,
+      "threads": 11
+     },
+     {
+      "t": 8.42,
+      "memory_bytes": 443080704,
+      "cpu_percent_of_one_core": 189.5,
+      "threads": 11
+     },
+     {
+      "t": 9.61,
+      "memory_bytes": 443088896,
+      "cpu_percent_of_one_core": 186.0,
+      "threads": 11
+     }
+    ],
+    "memory_growth_bytes_per_minute": null,
+    "threads_first": 11,
+    "threads_last": 11
+   },
+   "notes": [
+    "Nothing was captured, pressed or clicked. The time the operating system needs to capture the screen is not included, and neither is a game using the processor at the same time."
+   ],
+   "stopped_early": false,
+   "round": 3
+  },
+  {
+   "schema": 1,
+   "made": "2026-12-13 07:05:51",
+   "conditions": {
+    "width": 3840,
+    "height": 2160,
+    "mode": "both",
+    "scan_area": "full",
+    "looks_per_second": 5,
+    "threads": 2,
+    "seconds": 10.0,
+    "repeats": 30,
+    "pictures": "example.png enlarged to 3840 x 2160, with fine grain and a slow ripple added; 3 pictures of the water before the cast, 4 with a bobber on it",
+    "capture_processing_measured_with": "the app's own conversion (fishbot.vision.screen_to_bgr)",
+    "system": "Linux-6.18.44-fc-v1607-x86_64-with-glibc2.39",
+    "machine": "x86_64",
+    "cpu_cores": 4,
+    "load_average_at_start": 1.66,
+    "python": "3.13.18",
+    "numpy": "2.5.5",
+    "opencv": "5.1.0",
+    "onnxruntime": "1.32.0",
+    "app": "2.1.0"
+   },
+   "graphics": {
+    "checked": true,
+    "available_providers": [
+     "AzureExecutionProvider",
+     "CPUExecutionProvider"
+    ],
+    "providers_in_use": [
+     "CPUExecutionProvider"
+    ],
+    "note": ""
+   },
+   "model": {
+    "loaded": true,
+    "ready_ms": 236.0,
+    "memory_added_bytes": 238903296,
+    "onnxruntime_loaded": true
+   },
+   "stages_ms": {
+    "capture_processing": {
+     "median": 0.794,
+     "p95": 1.25,
+     "max": 2.823,
+     "n": 30
+    },
+    "blank_check": {
+     "median": 0.592,
+     "p95": 0.67,
+     "max": 0.705,
+     "n": 30
+    },
+    "preprocessing": {
+     "median": 1.006,
+     "p95": 1.071,
+     "max": 1.122,
+     "n": 30
+    },
+    "model_input": "640 x 384",
+    "inference": {
+     "median": 188.697,
+     "p95": 200.936,
+     "max": 210.327,
+     "n": 30
+    },
+    "postprocessing": {
+     "median": 0.865,
+     "p95": 0.971,
+     "max": 1.388,
+     "n": 30
+    },
+    "movement_before_cast": {
+     "median": 28.411,
+     "p95": 30.372,
+     "max": 30.372,
+     "n": 3
+    },
+    "movement_finding": {
+     "median": 23.627,
+     "p95": 36.921,
+     "max": 36.921,
+     "n": 3
+    },
+    "movement_watching": {
+     "median": 25.492,
+     "p95": 33.296,
+     "max": 34.066,
+     "n": 34
+    },
+    "movement_phases_seen": {
+     "early": 4,
+     "looking": 3,
+     "watching": 34
+    },
+    "recording": {
+     "median": 4.368,
+     "p95": 5.231,
+     "max": 5.496,
+     "n": 30
+    },
+    "preview": {
+     "median": 6.06,
+     "p95": 6.382,
+     "max": 6.442,
+     "n": 30
+    }
+   },
+   "look_ms": {
+    "median": 221.215,
+    "p95": 239.838,
+    "max": 240.45,
+    "n": 30
+   },
+   "paced": {
+    "requested_looks_per_second": 5,
+    "actual_looks_per_second": 4.53,
+    "lasted_seconds": 10.16,
+    "looks": 46,
+    "looks_expected": 50,
+    "dropped": 4,
+    "late": 46,
+    "look_with_recording_ms": {
+     "median": 217.525,
+     "p95": 228.444,
+     "max": 231.5,
+     "n": 46
+    },
+    "longest_look_ms": 231.5,
+    "cpu_percent_of_one_core": 183.6,
+    "cpu_percent_of_all_cores": 45.9
+   },
+   "memory": {
+    "at_start_bytes": 49655808,
+    "at_end_bytes": 674406400,
+    "peak_bytes": 674263040,
+    "test_pictures_bytes": 232243200,
+    "without_test_pictures_bytes": 442163200,
+    "added_by_test_pictures_bytes": 282681344
+   },
+   "over_time": {
+    "samples": [
+     {
+      "t": 1.2,
+      "memory_bytes": 674275328,
+      "cpu_percent_of_one_core": 178.4,
+      "threads": 11
+     },
+     {
+      "t": 2.29,
+      "memory_bytes": 674275328,
+      "cpu_percent_of_one_core": 184.7,
+      "threads": 11
+     },
+     {
+      "t": 3.38,
+      "memory_bytes": 674291712,
+      "cpu_percent_of_one_core": 184.6,
+      "threads": 11
+     },
+     {
+      "t": 4.46,
+      "memory_bytes": 674295808,
+      "cpu_percent_of_one_core": 184.4,
+      "threads": 11
+     },
+     {
+      "t": 5.53,
+      "memory_bytes": 674304000,
+      "cpu_percent_of_one_core": 184.6,
+      "threads": 11
+     },
+     {
+      "t": 6.61,
+      "memory_bytes": 674308096,
+      "cpu_percent_of_one_core": 184.6,
+      "threads": 11
+     },
+     {
+      "t": 7.7,
+      "memory_bytes": 674324480,
+      "cpu_percent_of_one_core": 184.4,
+      "threads": 11
+     },
+     {
+      "t": 8.8,
+      "memory_bytes": 674328576,
+      "cpu_percent_of_one_core": 183.5,
+      "threads": 11
+     },
+     {
+      "t": 9.93,
+      "memory_bytes": 674336768,
+      "cpu_percent_of_one_core": 184.3,
+      "threads": 11
+     }
+    ],
+    "memory_growth_bytes_per_minute": null,
+    "threads_first": 11,
+    "threads_last": 11
+   },
+   "notes": [
+    "Nothing was captured, pressed or clicked. The time the operating system needs to capture the screen is not included, and neither is a game using the processor at the same time."
+   ],
+   "stopped_early": false,
+   "round": 1
+  },
+  {
+   "schema": 1,
+   "made": "2026-12-13 07:06:50",
+   "conditions": {
+    "width": 3840,
+    "height": 2160,
+    "mode": "both",
+    "scan_area": "full",
+    "looks_per_second": 5,
+    "threads": 2,
+    "seconds": 10.0,
+    "repeats": 30,
+    "pictures": "example.png enlarged to 3840 x 2160, with fine grain and a slow ripple added; 3 pictures of the water before the cast, 4 with a bobber on it",
+    "capture_processing_measured_with": "the app's own conversion (fishbot.vision.screen_to_bgr)",
+    "system": "Linux-6.18.44-fc-v1607-x86_64-with-glibc2.39",
+    "machine": "x86_64",
+    "cpu_cores": 4,
+    "load_average_at_start": 1.64,
+    "python": "3.13.18",
+    "numpy": "2.5.5",
+    "opencv": "5.1.0",
+    "onnxruntime": "1.32.0",
+    "app": "2.1.0"
+   },
+   "graphics": {
+    "checked": true,
+    "available_providers": [
+     "AzureExecutionProvider",
+     "CPUExecutionProvider"
+    ],
+    "providers_in_use": [
+     "CPUExecutionProvider"
+    ],
+    "note": ""
+   },
+   "model": {
+    "loaded": true,
+    "ready_ms": 242.2,
+    "memory_added_bytes": 240230400,
+    "onnxruntime_loaded": true
+   },
+   "stages_ms": {
+    "capture_processing": {
+     "median": 0.766,
+     "p95": 1.136,
+     "max": 1.149,
+     "n": 30
+    },
+    "blank_check": {
+     "median": 0.579,
+     "p95": 0.786,
+     "max": 0.901,
+     "n": 30
+    },
+    "preprocessing": {
+     "median": 1.006,
+     "p95": 1.185,
+     "max": 1.234,
+     "n": 30
+    },
+    "model_input": "640 x 384",
+    "inference": {
+     "median": 188.96,
+     "p95": 222.012,
+     "max": 224.921,
+     "n": 30
+    },
+    "postprocessing": {
+     "median": 0.873,
+     "p95": 0.907,
+     "max": 0.917,
+     "n": 30
+    },
+    "movement_before_cast": {
+     "median": 25.497,
+     "p95": 29.262,
+     "max": 29.262,
+     "n": 3
+    },
+    "movement_finding": {
+     "median": 24.01,
+     "p95": 37.986,
+     "max": 37.986,
+     "n": 3
+    },
+    "movement_watching": {
+     "median": 24.102,
+     "p95": 27.416,
+     "max": 29.388,
+     "n": 34
+    },
+    "movement_phases_seen": {
+     "early": 4,
+     "looking": 3,
+     "watching": 34
+    },
+    "recording": {
+     "median": 4.215,
+     "p95": 6.096,
+     "max": 7.317,
+     "n": 30
+    },
+    "preview": {
+     "median": 6.127,
+     "p95": 6.468,
+     "max": 7.322,
+     "n": 30
+    }
+   },
+   "look_ms": {
+    "median": 216.478,
+    "p95": 237.524,
+    "max": 243.175,
+    "n": 30
+   },
+   "paced": {
+    "requested_looks_per_second": 5,
+    "actual_looks_per_second": 4.39,
+    "lasted_seconds": 10.02,
+    "looks": 44,
+    "looks_expected": 50,
+    "dropped": 6,
+    "late": 44,
+    "look_with_recording_ms": {
+     "median": 223.066,
+     "p95": 237.063,
+     "max": 281.646,
+     "n": 44
+    },
+    "longest_look_ms": 281.6,
+    "cpu_percent_of_one_core": 181.2,
+    "cpu_percent_of_all_cores": 45.3
+   },
+   "memory": {
+    "at_start_bytes": 49909760,
+    "at_end_bytes": 676040704,
+    "peak_bytes": 675975168,
+    "test_pictures_bytes": 232243200,
+    "without_test_pictures_bytes": 443797504,
+    "added_by_test_pictures_bytes": 282742784
+   },
+   "over_time": {
+    "samples": [
+     {
+      "t": 1.22,
+      "memory_bytes": 675913728,
+      "cpu_percent_of_one_core": 177.4,
+      "threads": 11
+     },
+     {
+      "t": 2.41,
+      "memory_bytes": 675917824,
+      "cpu_percent_of_one_core": 178.9,
+      "threads": 11
+     },
+     {
+      "t": 3.53,
+      "memory_bytes": 675930112,
+      "cpu_percent_of_one_core": 182.5,
+      "threads": 11
+     },
+     {
+      "t": 4.64,
+      "memory_bytes": 675938304,
+      "cpu_percent_of_one_core": 183.8,
+      "threads": 11
+     },
+     {
+      "t": 5.78,
+      "memory_bytes": 675942400,
+      "cpu_percent_of_one_core": 181.2,
+      "threads": 11
+     },
+     {
+      "t": 6.9,
+      "memory_bytes": 675946496,
+      "cpu_percent_of_one_core": 181.8,
+      "threads": 11
+     },
+     {
+      "t": 8.0,
+      "memory_bytes": 675962880,
+      "cpu_percent_of_one_core": 182.5,
+      "threads": 11
+     },
+     {
+      "t": 9.09,
+      "memory_bytes": 675971072,
+      "cpu_percent_of_one_core": 184.5,
+      "threads": 11
+     }
+    ],
+    "memory_growth_bytes_per_minute": null,
+    "threads_first": 11,
+    "threads_last": 11
+   },
+   "notes": [
+    "Nothing was captured, pressed or clicked. The time the operating system needs to capture the screen is not included, and neither is a game using the processor at the same time."
+   ],
+   "stopped_early": false,
+   "round": 2
+  },
+  {
+   "schema": 1,
+   "made": "2026-12-13 07:07:48",
+   "conditions": {
+    "width": 3840,
+    "height": 2160,
+    "mode": "both",
+    "scan_area": "full",
+    "looks_per_second": 5,
+    "threads": 2,
+    "seconds": 10.0,
+    "repeats": 30,
+    "pictures": "example.png enlarged to 3840 x 2160, with fine grain and a slow ripple added; 3 pictures of the water before the cast, 4 with a bobber on it",
+    "capture_processing_measured_with": "the app's own conversion (fishbot.vision.screen_to_bgr)",
+    "system": "Linux-6.18.44-fc-v1607-x86_64-with-glibc2.39",
+    "machine": "x86_64",
+    "cpu_cores": 4,
+    "load_average_at_start": 1.58,
+    "python": "3.13.18",
+    "numpy": "2.5.5",
+    "opencv": "5.1.0",
+    "onnxruntime": "1.32.0",
+    "app": "2.1.0"
+   },
+   "graphics": {
+    "checked": true,
+    "available_providers": [
+     "AzureExecutionProvider",
+     "CPUExecutionProvider"
+    ],
+    "providers_in_use": [
+     "CPUExecutionProvider"
+    ],
+    "note": ""
+   },
+   "model": {
+    "loaded": true,
+    "ready_ms": 236.9,
+    "memory_added_bytes": 241553408,
+    "onnxruntime_loaded": true
+   },
+   "stages_ms": {
+    "capture_processing": {
+     "median": 0.754,
+     "p95": 0.991,
+     "max": 1.058,
+     "n": 30
+    },
+    "blank_check": {
+     "median": 0.598,
+     "p95": 0.652,
+     "max": 0.669,
+     "n": 30
+    },
+    "preprocessing": {
+     "median": 1.0,
+     "p95": 1.066,
+     "max": 1.083,
+     "n": 30
+    },
+    "model_input": "640 x 384",
+    "inference": {
+     "median": 183.139,
+     "p95": 215.355,
+     "max": 254.886,
+     "n": 30
+    },
+    "postprocessing": {
+     "median": 0.877,
+     "p95": 0.958,
+     "max": 1.074,
+     "n": 30
+    },
+    "movement_before_cast": {
+     "median": 24.608,
+     "p95": 25.526,
+     "max": 25.526,
+     "n": 3
+    },
+    "movement_finding": {
+     "median": 22.053,
+     "p95": 35.905,
+     "max": 35.905,
+     "n": 3
+    },
+    "movement_watching": {
+     "median": 21.926,
+     "p95": 23.115,
+     "max": 24.242,
+     "n": 34
+    },
+    "movement_phases_seen": {
+     "early": 4,
+     "looking": 3,
+     "watching": 34
+    },
+    "recording": {
+     "median": 4.259,
+     "p95": 4.57,
+     "max": 4.65,
+     "n": 30
+    },
+    "preview": {
+     "median": 5.72,
+     "p95": 6.418,
+     "max": 6.592,
+     "n": 30
+    }
+   },
+   "look_ms": {
+    "median": 216.267,
+    "p95": 241.981,
+    "max": 242.942,
+    "n": 30
+   },
+   "paced": {
+    "requested_looks_per_second": 5,
+    "actual_looks_per_second": 4.54,
+    "lasted_seconds": 10.14,
+    "looks": 46,
+    "looks_expected": 50,
+    "dropped": 4,
+    "late": 46,
+    "look_with_recording_ms": {
+     "median": 216.983,
+     "p95": 230.046,
+     "max": 245.252,
+     "n": 46
+    },
+    "longest_look_ms": 245.3,
+    "cpu_percent_of_one_core": 183.8,
+    "cpu_percent_of_all_cores": 45.9
+   },
+   "memory": {
+    "at_start_bytes": 49815552,
+    "at_end_bytes": 664096768,
+    "peak_bytes": 663945216,
+    "test_pictures_bytes": 232243200,
+    "without_test_pictures_bytes": 431853568,
+    "added_by_test_pictures_bytes": 282652672
+   },
+   "over_time": {
+    "samples": [
+     {
+      "t": 1.17,
+      "memory_bytes": 663969792,
+      "cpu_percent_of_one_core": 179.5,
+      "threads": 11
+     },
+     {
+      "t": 2.28,
+      "memory_bytes": 663973888,
+      "cpu_percent_of_one_core": 183.0,
+      "threads": 11
+     },
+     {
+      "t": 3.35,
+      "memory_bytes": 663990272,
+      "cpu_percent_of_one_core": 185.3,
+      "threads": 11
+     },
+     {
+      "t": 4.44,
+      "memory_bytes": 663994368,
+      "cpu_percent_of_one_core": 185.2,
+      "threads": 11
+     },
+     {
+      "t": 5.54,
+      "memory_bytes": 664002560,
+      "cpu_percent_of_one_core": 185.7,
+      "threads": 11
+     },
+     {
+      "t": 6.62,
+      "memory_bytes": 664006656,
+      "cpu_percent_of_one_core": 185.0,
+      "threads": 11
+     },
+     {
+      "t": 7.7,
+      "memory_bytes": 664018944,
+      "cpu_percent_of_one_core": 185.0,
+      "threads": 11
+     },
+     {
+      "t": 8.83,
+      "memory_bytes": 664027136,
+      "cpu_percent_of_one_core": 182.1,
+      "threads": 11
+     },
+     {
+      "t": 9.92,
+      "memory_bytes": 664031232,
+      "cpu_percent_of_one_core": 183.3,
+      "threads": 11
+     }
+    ],
+    "memory_growth_bytes_per_minute": null,
+    "threads_first": 11,
+    "threads_last": 11
+   },
+   "notes": [
+    "Nothing was captured, pressed or clicked. The time the operating system needs to capture the screen is not included, and neither is a game using the processor at the same time."
+   ],
+   "stopped_early": false,
+   "round": 3
+  },
+  {
+   "schema": 1,
+   "made": "2026-12-13 07:08:33",
+   "conditions": {
+    "width": 3840,
+    "height": 2160,
+    "mode": "movement",
+    "scan_area": "full",
+    "looks_per_second": 5,
+    "threads": 2,
+    "seconds": 10.0,
+    "repeats": 30,
+    "pictures": "example.png enlarged to 3840 x 2160, with fine grain and a slow ripple added; 3 pictures of the water before the cast, 4 with a bobber on it",
+    "capture_processing_measured_with": "the app's own conversion (fishbot.vision.screen_to_bgr)",
+    "system": "Linux-6.18.44-fc-v1607-x86_64-with-glibc2.39",
+    "machine": "x86_64",
+    "cpu_cores": 4,
+    "load_average_at_start": 1.63,
+    "python": "3.13.18",
+    "numpy": "2.5.5",
+    "opencv": "5.1.0",
+    "onnxruntime": "not loaded",
+    "app": "2.1.0"
+   },
+   "graphics": {
+    "checked": false,
+    "available_providers": [],
+    "providers_in_use": [],
+    "note": "Not looked at: ONNX Runtime is not loaded in a run that spots bites by movement only."
+   },
+   "model": {
+    "loaded": false,
+    "ready_ms": null,
+    "memory_added_bytes": null,
+    "onnxruntime_loaded": false
+   },
+   "stages_ms": {
+    "capture_processing": {
+     "median": 0.721,
+     "p95": 0.998,
+     "max": 1.0,
+     "n": 30
+    },
+    "blank_check": {
+     "median": 0.576,
+     "p95": 0.605,
+     "max": 0.623,
+     "n": 30
+    },
+    "movement_before_cast": {
+     "median": 23.225,
+     "p95": 26.272,
+     "max": 26.272,
+     "n": 3
+    },
+    "movement_finding": {
+     "median": 23.216,
+     "p95": 31.273,
+     "max": 31.273,
+     "n": 3
+    },
+    "movement_watching": {
+     "median": 23.016,
+     "p95": 25.557,
+     "max": 25.805,
+     "n": 34
+    },
+    "movement_phases_seen": {
+     "early": 4,
+     "looking": 3,
+     "watching": 34
+    },
+    "recording": {
+     "median": 4.34,
+     "p95": 7.43,
+     "max": 9.303,
+     "n": 30
+    },
+    "preview": {
+     "median": 5.854,
+     "p95": 6.286,
+     "max": 6.329,
+     "n": 30
+    }
+   },
+   "look_ms": {
+    "median": 24.424,
+    "p95": 26.344,
+    "max": 26.567,
+    "n": 30
+   },
+   "paced": {
+    "requested_looks_per_second": 5,
+    "actual_looks_per_second": 4.96,
+    "lasted_seconds": 10.09,
+    "looks": 50,
+    "looks_expected": 50,
+    "dropped": 0,
+    "late": 0,
+    "look_with_recording_ms": {
+     "median": 32.549,
+     "p95": 40.031,
+     "max": 43.392,
+     "n": 50
+    },
+    "longest_look_ms": 43.4,
+    "cpu_percent_of_one_core": 24.3,
+    "cpu_percent_of_all_cores": 6.1
+   },
+   "memory": {
+    "at_start_bytes": 49807360,
+    "at_end_bytes": 428830720,
+    "peak_bytes": 428654592,
+    "test_pictures_bytes": 232243200,
+    "without_test_pictures_bytes": 196587520,
+    "added_by_test_pictures_bytes": 282611712
+   },
+   "over_time": {
+    "samples": [
+     {
+      "t": 1.11,
+      "memory_bytes": 427986944,
+      "cpu_percent_of_one_core": 34.2,
+      "threads": 10
+     },
+     {
+      "t": 2.11,
+      "memory_bytes": 428711936,
+      "cpu_percent_of_one_core": 22.8,
+      "threads": 10
+     },
+     {
+      "t": 3.11,
+      "memory_bytes": 428720128,
+      "cpu_percent_of_one_core": 24.0,
+      "threads": 10
+     },
+     {
+      "t": 4.31,
+      "memory_bytes": 428728320,
+      "cpu_percent_of_one_core": 23.0,
+      "threads": 10
+     },
+     {
+      "t": 5.32,
+      "memory_bytes": 428732416,
+      "cpu_percent_of_one_core": 24.0,
+      "threads": 10
+     },
+     {
+      "t": 6.32,
+      "memory_bytes": 428732416,
+      "cpu_percent_of_one_core": 23.5,
+      "threads": 10
+     },
+     {
+      "t": 7.32,
+      "memory_bytes": 428748800,
+      "cpu_percent_of_one_core": 24.3,
+      "threads": 10
+     },
+     {
+      "t": 8.52,
+      "memory_bytes": 428756992,
+      "cpu_percent_of_one_core": 23.3,
+      "threads": 10
+     },
+     {
+      "t": 9.52,
+      "memory_bytes": 428761088,
+      "cpu_percent_of_one_core": 23.2,
+      "threads": 10
+     }
+    ],
+    "memory_growth_bytes_per_minute": null,
+    "threads_first": 10,
+    "threads_last": 10
+   },
+   "notes": [
+    "Nothing was captured, pressed or clicked. The time the operating system needs to capture the screen is not included, and neither is a game using the processor at the same time."
+   ],
+   "stopped_early": false,
+   "round": 1
+  },
+  {
+   "schema": 1,
+   "made": "2026-12-13 07:09:05",
+   "conditions": {
+    "width": 3840,
+    "height": 2160,
+    "mode": "movement",
+    "scan_area": "full",
+    "looks_per_second": 5,
+    "threads": 2,
+    "seconds": 10.0,
+    "repeats": 30,
+    "pictures": "example.png enlarged to 3840 x 2160, with fine grain and a slow ripple added; 3 pictures of the water before the cast, 4 with a bobber on it",
+    "capture_processing_measured_with": "the app's own conversion (fishbot.vision.screen_to_bgr)",
+    "system": "Linux-6.18.44-fc-v1607-x86_64-with-glibc2.39",
+    "machine": "x86_64",
+    "cpu_cores": 4,
+    "load_average_at_start": 1.17,
+    "python": "3.13.18",
+    "numpy": "2.5.5",
+    "opencv": "5.1.0",
+    "onnxruntime": "not loaded",
+    "app": "2.1.0"
+   },
+   "graphics": {
+    "checked": false,
+    "available_providers": [],
+    "providers_in_use": [],
+    "note": "Not looked at: ONNX Runtime is not loaded in a run that spots bites by movement only."
+   },
+   "model": {
+    "loaded": false,
+    "ready_ms": null,
+    "memory_added_bytes": null,
+    "onnxruntime_loaded": false
+   },
+   "stages_ms": {
+    "capture_processing": {
+     "median": 0.798,
+     "p95": 1.003,
+     "max": 1.012,
+     "n": 30
+    },
+    "blank_check": {
+     "median": 0.582,
+     "p95": 0.684,
+     "max": 0.746,
+     "n": 30
+    },
+    "movement_before_cast": {
+     "median": 26.505,
+     "p95": 30.559,
+     "max": 30.559,
+     "n": 3
+    },
+    "movement_finding": {
+     "median": 23.712,
+     "p95": 31.247,
+     "max": 31.247,
+     "n": 3
+    },
+    "movement_watching": {
+     "median": 24.977,
+     "p95": 30.021,
+     "max": 30.836,
+     "n": 34
+    },
+    "movement_phases_seen": {
+     "early": 4,
+     "looking": 3,
+     "watching": 34
+    },
+    "recording": {
+     "median": 4.289,
+     "p95": 5.761,
+     "max": 8.256,
+     "n": 30
+    },
+    "preview": {
+     "median": 6.117,
+     "p95": 6.387,
+     "max": 7.204,
+     "n": 30
+    }
+   },
+   "look_ms": {
+    "median": 26.588,
+    "p95": 31.714,
+    "max": 34.872,
+    "n": 30
+   },
+   "paced": {
+    "requested_looks_per_second": 5,
+    "actual_looks_per_second": 4.96,
+    "lasted_seconds": 10.09,
+    "looks": 50,
+    "looks_expected": 50,
+    "dropped": 0,
+    "late": 0,
+    "look_with_recording_ms": {
+     "median": 32.65,
+     "p95": 37.791,
+     "max": 50.997,
+     "n": 50
+    },
+    "longest_look_ms": 51.0,
+    "cpu_percent_of_one_core": 24.3,
+    "cpu_percent_of_all_cores": 6.1
+   },
+   "memory": {
+    "at_start_bytes": 49766400,
+    "at_end_bytes": 428662784,
+    "peak_bytes": 428285952,
+    "test_pictures_bytes": 232243200,
+    "without_test_pictures_bytes": 196419584,
+    "added_by_test_pictures_bytes": 282542080
+   },
+   "over_time": {
+    "samples": [
+     {
+      "t": 1.11,
+      "memory_bytes": 427814912,
+      "cpu_percent_of_one_core": 33.1,
+      "threads": 10
+     },
+     {
+      "t": 2.11,
+      "memory_bytes": 428544000,
+      "cpu_percent_of_one_core": 22.6,
+      "threads": 10
+     },
+     {
+      "t": 3.12,
+      "memory_bytes": 428552192,
+      "cpu_percent_of_one_core": 22.8,
+      "threads": 10
+     },
+     {
+      "t": 4.12,
+      "memory_bytes": 428556288,
+      "cpu_percent_of_one_core": 23.8,
+      "threads": 10
+     },
+     {
+      "t": 5.12,
+      "memory_bytes": 428564480,
+      "cpu_percent_of_one_core": 26.6,
+      "threads": 10
+     },
+     {
+      "t": 6.12,
+      "memory_bytes": 428568576,
+      "cpu_percent_of_one_core": 23.0,
+      "threads": 10
+     },
+     {
+      "t": 7.32,
+      "memory_bytes": 428580864,
+      "cpu_percent_of_one_core": 23.1,
+      "threads": 10
+     },
+     {
+      "t": 8.32,
+      "memory_bytes": 428589056,
+      "cpu_percent_of_one_core": 23.6,
+      "threads": 10
+     },
+     {
+      "t": 9.52,
+      "memory_bytes": 428593152,
+      "cpu_percent_of_one_core": 23.6,
+      "threads": 10
+     }
+    ],
+    "memory_growth_bytes_per_minute": null,
+    "threads_first": 10,
+    "threads_last": 10
+   },
+   "notes": [
+    "Nothing was captured, pressed or clicked. The time the operating system needs to capture the screen is not included, and neither is a game using the processor at the same time."
+   ],
+   "stopped_early": false,
+   "round": 2
+  },
+  {
+   "schema": 1,
+   "made": "2026-12-13 07:09:38",
+   "conditions": {
+    "width": 3840,
+    "height": 2160,
+    "mode": "movement",
+    "scan_area": "full",
+    "looks_per_second": 5,
+    "threads": 2,
+    "seconds": 10.0,
+    "repeats": 30,
+    "pictures": "example.png enlarged to 3840 x 2160, with fine grain and a slow ripple added; 3 pictures of the water before the cast, 4 with a bobber on it",
+    "capture_processing_measured_with": "the app's own conversion (fishbot.vision.screen_to_bgr)",
+    "system": "Linux-6.18.44-fc-v1607-x86_64-with-glibc2.39",
+    "machine": "x86_64",
+    "cpu_cores": 4,
+    "load_average_at_start": 0.99,
+    "python": "3.13.18",
+    "numpy": "2.5.5",
+    "opencv": "5.1.0",
+    "onnxruntime": "not loaded",
+    "app": "2.1.0"
+   },
+   "graphics": {
+    "checked": false,
+    "available_providers": [],
+    "providers_in_use": [],
+    "note": "Not looked at: ONNX Runtime is not loaded in a run that spots bites by movement only."
+   },
+   "model": {
+    "loaded": false,
+    "ready_ms": null,
+    "memory_added_bytes": null,
+    "onnxruntime_loaded": false
+   },
+   "stages_ms": {
+    "capture_processing": {
+     "median": 0.743,
+     "p95": 0.973,
+     "max": 1.041,
+     "n": 30
+    },
+    "blank_check": {
+     "median": 0.579,
+     "p95": 0.806,
+     "max": 0.815,
+     "n": 30
+    },
+    "movement_before_cast": {
+     "median": 23.575,
+     "p95": 31.52,
+     "max": 31.52,
+     "n": 3
+    },
+    "movement_finding": {
+     "median": 22.313,
+     "p95": 31.646,
+     "max": 31.646,
+     "n": 3
+    },
+    "movement_watching": {
+     "median": 22.667,
+     "p95": 25.381,
+     "max": 26.72,
+     "n": 34
+    },
+    "movement_phases_seen": {
+     "early": 4,
+     "looking": 3,
+     "watching": 34
+    },
+    "recording": {
+     "median": 4.316,
+     "p95": 7.729,
+     "max": 8.281,
+     "n": 30
+    },
+    "preview": {
+     "median": 6.048,
+     "p95": 6.607,
+     "max": 7.141,
+     "n": 30
+    }
+   },
+   "look_ms": {
+    "median": 25.314,
+    "p95": 26.708,
+    "max": 28.487,
+    "n": 30
+   },
+   "paced": {
+    "requested_looks_per_second": 5,
+    "actual_looks_per_second": 4.96,
+    "lasted_seconds": 10.08,
+    "looks": 50,
+    "looks_expected": 50,
+    "dropped": 0,
+    "late": 0,
+    "look_with_recording_ms": {
+     "median": 32.707,
+     "p95": 37.907,
+     "max": 38.894,
+     "n": 50
+    },
+    "longest_look_ms": 38.9,
+    "cpu_percent_of_one_core": 24.0,
+    "cpu_percent_of_all_cores": 6.0
+   },
+   "memory": {
+    "at_start_bytes": 49819648,
+    "at_end_bytes": 428810240,
+    "peak_bytes": 428613632,
+    "test_pictures_bytes": 232243200,
+    "without_test_pictures_bytes": 196567040,
+    "added_by_test_pictures_bytes": 282574848
+   },
+   "over_time": {
+    "samples": [
+     {
+      "t": 1.11,
+      "memory_bytes": 427962368,
+      "cpu_percent_of_one_core": 32.3,
+      "threads": 10
+     },
+     {
+      "t": 2.11,
+      "memory_bytes": 428691456,
+      "cpu_percent_of_one_core": 24.3,
+      "threads": 10
+     },
+     {
+      "t": 3.31,
+      "memory_bytes": 428699648,
+      "cpu_percent_of_one_core": 23.3,
+      "threads": 10
+     },
+     {
+      "t": 4.31,
+      "memory_bytes": 428707840,
+      "cpu_percent_of_one_core": 23.5,
+      "threads": 10
+     },
+     {
+      "t": 5.31,
+      "memory_bytes": 428711936,
+      "cpu_percent_of_one_core": 24.5,
+      "threads": 10
+     },
+     {
+      "t": 6.51,
+      "memory_bytes": 428720128,
+      "cpu_percent_of_one_core": 22.5,
+      "threads": 10
+     },
+     {
+      "t": 7.72,
+      "memory_bytes": 428732416,
+      "cpu_percent_of_one_core": 23.1,
+      "threads": 10
+     },
+     {
+      "t": 8.92,
+      "memory_bytes": 428740608,
+      "cpu_percent_of_one_core": 23.6,
+      "threads": 10
+     },
+     {
+      "t": 9.92,
+      "memory_bytes": 428744704,
+      "cpu_percent_of_one_core": 22.6,
+      "threads": 10
+     }
+    ],
+    "memory_growth_bytes_per_minute": null,
+    "threads_first": 10,
+    "threads_last": 10
+   },
+   "notes": [
+    "Nothing was captured, pressed or clicked. The time the operating system needs to capture the screen is not included, and neither is a game using the processor at the same time."
+   ],
+   "stopped_early": false,
+   "round": 3
+  },
+  {
+   "schema": 1,
+   "made": "2026-12-13 07:10:18",
+   "conditions": {
+    "width": 3840,
+    "height": 2160,
+    "mode": "look",
+    "scan_area": "full",
+    "looks_per_second": 5,
+    "threads": 2,
+    "seconds": 10.0,
+    "repeats": 30,
+    "pictures": "example.png enlarged to 3840 x 2160, with fine grain and a slow ripple added; 3 pictures of the water before the cast, 4 with a bobber on it",
+    "capture_processing_measured_with": "the app's own conversion (fishbot.vision.screen_to_bgr)",
+    "system": "Linux-6.18.44-fc-v1607-x86_64-with-glibc2.39",
+    "machine": "x86_64",
+    "cpu_cores": 4,
+    "load_average_at_start": 1.03,
+    "python": "3.13.18",
+    "numpy": "2.5.5",
+    "opencv": "5.1.0",
+    "onnxruntime": "1.32.0",
+    "app": "2.1.0"
+   },
+   "graphics": {
+    "checked": true,
+    "available_providers": [
+     "AzureExecutionProvider",
+     "CPUExecutionProvider"
+    ],
+    "providers_in_use": [
+     "CPUExecutionProvider"
+    ],
+    "note": ""
+   },
+   "model": {
+    "loaded": true,
+    "ready_ms": 238.8,
+    "memory_added_bytes": 241561600,
+    "onnxruntime_loaded": true
+   },
+   "stages_ms": {
+    "capture_processing": {
+     "median": 0.741,
+     "p95": 1.047,
+     "max": 1.061,
+     "n": 30
+    },
+    "blank_check": {
+     "median": 0.56,
+     "p95": 0.607,
+     "max": 0.608,
+     "n": 30
+    },
+    "preprocessing": {
+     "median": 0.988,
+     "p95": 1.067,
+     "max": 1.072,
+     "n": 30
+    },
+    "model_input": "640 x 384",
+    "inference": {
+     "median": 186.939,
+     "p95": 194.797,
+     "max": 199.697,
+     "n": 30
+    },
+    "postprocessing": {
+     "median": 0.874,
+     "p95": 0.908,
+     "max": 0.919,
+     "n": 30
+    },
+    "recording": {
+     "median": 4.26,
+     "p95": 4.531,
+     "max": 4.648,
+     "n": 30
+    },
+    "preview": {
+     "median": 5.715,
+     "p95": 6.263,
+     "max": 6.568,
+     "n": 30
+    }
+   },
+   "look_ms": {
+    "median": 194.421,
+    "p95": 213.025,
+    "max": 214.79,
+    "n": 30
+   },
+   "paced": {
+    "requested_looks_per_second": 5,
+    "actual_looks_per_second": 4.97,
+    "lasted_seconds": 10.06,
+    "looks": 50,
+    "looks_expected": 50,
+    "dropped": 0,
+    "late": 6,
+    "look_with_recording_ms": {
+     "median": 190.903,
+     "p95": 209.748,
+     "max": 215.096,
+     "n": 50
+    },
+    "longest_look_ms": 215.1,
+    "cpu_percent_of_one_core": 185.6,
+    "cpu_percent_of_all_cores": 46.4
+   },
+   "memory": {
+    "at_start_bytes": 49713152,
+    "at_end_bytes": 636641280,
+    "peak_bytes": 636379136,
+    "test_pictures_bytes": 232243200,
+    "without_test_pictures_bytes": 404398080,
+    "added_by_test_pictures_bytes": 282607616
+   },
+   "over_time": {
+    "samples": [
+     {
+      "t": 1.02,
+      "memory_bytes": 636530688,
+      "cpu_percent_of_one_core": 188.1,
+      "threads": 11
+     },
+     {
+      "t": 2.03,
+      "memory_bytes": 636534784,
+      "cpu_percent_of_one_core": 185.1,
+      "threads": 11
+     },
+     {
+      "t": 3.22,
+      "memory_bytes": 636538880,
+      "cpu_percent_of_one_core": 185.1,
+      "threads": 11
+     },
+     {
+      "t": 4.24,
+      "memory_bytes": 636542976,
+      "cpu_percent_of_one_core": 185.6,
+      "threads": 11
+     },
+     {
+      "t": 5.43,
+      "memory_bytes": 636551168,
+      "cpu_percent_of_one_core": 184.9,
+      "threads": 11
+     },
+     {
+      "t": 6.43,
+      "memory_bytes": 636559360,
+      "cpu_percent_of_one_core": 182.9,
+      "threads": 11
+     },
+     {
+      "t": 7.45,
+      "memory_bytes": 636559360,
+      "cpu_percent_of_one_core": 182.5,
+      "threads": 11
+     },
+     {
+      "t": 8.65,
+      "memory_bytes": 636567552,
+      "cpu_percent_of_one_core": 187.2,
+      "threads": 11
+     },
+     {
+      "t": 9.66,
+      "memory_bytes": 636575744,
+      "cpu_percent_of_one_core": 185.9,
+      "threads": 11
+     }
+    ],
+    "memory_growth_bytes_per_minute": null,
+    "threads_first": 11,
+    "threads_last": 11
+   },
+   "notes": [
+    "Nothing was captured, pressed or clicked. The time the operating system needs to capture the screen is not included, and neither is a game using the processor at the same time."
+   ],
+   "stopped_early": false,
+   "round": 1
+  },
+  {
+   "schema": 1,
+   "made": "2026-12-13 07:11:11",
+   "conditions": {
+    "width": 3840,
+    "height": 2160,
+    "mode": "look",
+    "scan_area": "full",
+    "looks_per_second": 5,
+    "threads": 2,
+    "seconds": 10.0,
+    "repeats": 30,
+    "pictures": "example.png enlarged to 3840 x 2160, with fine grain and a slow ripple added; 3 pictures of the water before the cast, 4 with a bobber on it",
+    "capture_processing_measured_with": "the app's own conversion (fishbot.vision.screen_to_bgr)",
+    "system": "Linux-6.18.44-fc-v1607-x86_64-with-glibc2.39",
+    "machine": "x86_64",
+    "cpu_cores": 4,
+    "load_average_at_start": 1.81,
+    "python": "3.13.18",
+    "numpy": "2.5.5",
+    "opencv": "5.1.0",
+    "onnxruntime": "1.32.0",
+    "app": "2.1.0"
+   },
+   "graphics": {
+    "checked": true,
+    "available_providers": [
+     "AzureExecutionProvider",
+     "CPUExecutionProvider"
+    ],
+    "providers_in_use": [
+     "CPUExecutionProvider"
+    ],
+    "note": ""
+   },
+   "model": {
+    "loaded": true,
+    "ready_ms": 231.4,
+    "memory_added_bytes": 240234496,
+    "onnxruntime_loaded": true
+   },
+   "stages_ms": {
+    "capture_processing": {
+     "median": 0.74,
+     "p95": 0.981,
+     "max": 0.99,
+     "n": 30
+    },
+    "blank_check": {
+     "median": 0.593,
+     "p95": 0.653,
+     "max": 0.702,
+     "n": 30
+    },
+    "preprocessing": {
+     "median": 1.0,
+     "p95": 1.103,
+     "max": 1.426,
+     "n": 30
+    },
+    "model_input": "640 x 384",
+    "inference": {
+     "median": 185.094,
+     "p95": 223.958,
+     "max": 229.746,
+     "n": 30
+    },
+    "postprocessing": {
+     "median": 0.862,
+     "p95": 0.897,
+     "max": 0.902,
+     "n": 30
+    },
+    "recording": {
+     "median": 4.412,
+     "p95": 5.021,
+     "max": 6.302,
+     "n": 30
+    },
+    "preview": {
+     "median": 5.789,
+     "p95": 6.273,
+     "max": 6.317,
+     "n": 30
+    }
+   },
+   "look_ms": {
+    "median": 189.741,
+    "p95": 208.735,
+    "max": 220.893,
+    "n": 30
+   },
+   "paced": {
+    "requested_looks_per_second": 5,
+    "actual_looks_per_second": 4.94,
+    "lasted_seconds": 10.12,
+    "looks": 50,
+    "looks_expected": 50,
+    "dropped": 0,
+    "late": 21,
+    "look_with_recording_ms": {
+     "median": 199.204,
+     "p95": 212.385,
+     "max": 213.519,
+     "n": 50
+    },
+    "longest_look_ms": 213.5,
+    "cpu_percent_of_one_core": 191.6,
+    "cpu_percent_of_all_cores": 47.9
+   },
+   "memory": {
+    "at_start_bytes": 49651712,
+    "at_end_bytes": 648450048,
+    "peak_bytes": 648208384,
+    "test_pictures_bytes": 232243200,
+    "without_test_pictures_bytes": 416206848,
+    "added_by_test_pictures_bytes": 282722304
+   },
+   "over_time": {
+    "samples": [
+     {
+      "t": 1.01,
+      "memory_bytes": 648335360,
+      "cpu_percent_of_one_core": 194.0,
+      "threads": 11
+     },
+     {
+      "t": 2.03,
+      "memory_bytes": 648339456,
+      "cpu_percent_of_one_core": 190.8,
+      "threads": 11
+     },
+     {
+      "t": 3.04,
+      "memory_bytes": 648343552,
+      "cpu_percent_of_one_core": 192.6,
+      "threads": 11
+     },
+     {
+      "t": 4.04,
+      "memory_bytes": 648351744,
+      "cpu_percent_of_one_core": 190.5,
+      "threads": 11
+     },
+     {
+      "t": 5.05,
+      "memory_bytes": 648351744,
+      "cpu_percent_of_one_core": 192.4,
+      "threads": 11
+     },
+     {
+      "t": 6.07,
+      "memory_bytes": 648359936,
+      "cpu_percent_of_one_core": 192.0,
+      "threads": 11
+     },
+     {
+      "t": 7.07,
+      "memory_bytes": 648368128,
+      "cpu_percent_of_one_core": 191.1,
+      "threads": 11
+     },
+     {
+      "t": 8.08,
+      "memory_bytes": 648368128,
+      "cpu_percent_of_one_core": 191.9,
+      "threads": 11
+     },
+     {
+      "t": 9.1,
+      "memory_bytes": 648372224,
+      "cpu_percent_of_one_core": 190.6,
+      "threads": 11
+     },
+     {
+      "t": 10.12,
+      "memory_bytes": 648380416,
+      "cpu_percent_of_one_core": 190.2,
+      "threads": 11
+     }
+    ],
+    "memory_growth_bytes_per_minute": null,
+    "threads_first": 11,
+    "threads_last": 11
+   },
+   "notes": [
+    "Nothing was captured, pressed or clicked. The time the operating system needs to capture the screen is not included, and neither is a game using the processor at the same time."
+   ],
+   "stopped_early": false,
+   "round": 2
+  },
+  {
+   "schema": 1,
+   "made": "2026-12-13 07:12:03",
+   "conditions": {
+    "width": 3840,
+    "height": 2160,
+    "mode": "look",
+    "scan_area": "full",
+    "looks_per_second": 5,
+    "threads": 2,
+    "seconds": 10.0,
+    "repeats": 30,
+    "pictures": "example.png enlarged to 3840 x 2160, with fine grain and a slow ripple added; 3 pictures of the water before the cast, 4 with a bobber on it",
+    "capture_processing_measured_with": "the app's own conversion (fishbot.vision.screen_to_bgr)",
+    "system": "Linux-6.18.44-fc-v1607-x86_64-with-glibc2.39",
+    "machine": "x86_64",
+    "cpu_cores": 4,
+    "load_average_at_start": 1.84,
+    "python": "3.13.18",
+    "numpy": "2.5.5",
+    "opencv": "5.1.0",
+    "onnxruntime": "1.32.0",
+    "app": "2.1.0"
+   },
+   "graphics": {
+    "checked": true,
+    "available_providers": [
+     "AzureExecutionProvider",
+     "CPUExecutionProvider"
+    ],
+    "providers_in_use": [
+     "CPUExecutionProvider"
+    ],
+    "note": ""
+   },
+   "model": {
+    "loaded": true,
+    "ready_ms": 240.8,
+    "memory_added_bytes": 241569792,
+    "onnxruntime_loaded": true
+   },
+   "stages_ms": {
+    "capture_processing": {
+     "median": 0.783,
+     "p95": 0.969,
+     "max": 1.018,
+     "n": 30
+    },
+    "blank_check": {
+     "median": 0.564,
+     "p95": 0.611,
+     "max": 0.622,
+     "n": 30
+    },
+    "preprocessing": {
+     "median": 0.997,
+     "p95": 1.267,
+     "max": 1.447,
+     "n": 30
+    },
+    "model_input": "640 x 384",
+    "inference": {
+     "median": 188.081,
+     "p95": 197.938,
+     "max": 198.081,
+     "n": 30
+    },
+    "postprocessing": {
+     "median": 0.862,
+     "p95": 0.892,
+     "max": 0.894,
+     "n": 30
+    },
+    "recording": {
+     "median": 4.348,
+     "p95": 5.288,
+     "max": 6.491,
+     "n": 30
+    },
+    "preview": {
+     "median": 5.972,
+     "p95": 6.373,
+     "max": 6.468,
+     "n": 30
+    }
+   },
+   "look_ms": {
+    "median": 192.107,
+    "p95": 201.838,
+    "max": 207.637,
+    "n": 30
+   },
+   "paced": {
+    "requested_looks_per_second": 5,
+    "actual_looks_per_second": 4.9,
+    "lasted_seconds": 10.2,
+    "looks": 50,
+    "looks_expected": 50,
+    "dropped": 0,
+    "late": 29,
+    "look_with_recording_ms": {
+     "median": 201.557,
+     "p95": 214.295,
+     "max": 221.408,
+     "n": 50
+    },
+    "longest_look_ms": 221.4,
+    "cpu_percent_of_one_core": 191.1,
+    "cpu_percent_of_all_cores": 47.8
+   },
+   "memory": {
+    "at_start_bytes": 49811456,
+    "at_end_bytes": 674795520,
+    "peak_bytes": 674525184,
+    "test_pictures_bytes": 232243200,
+    "without_test_pictures_bytes": 442552320,
+    "added_by_test_pictures_bytes": 282677248
+   },
+   "over_time": {
+    "samples": [
+     {
+      "t": 1.02,
+      "memory_bytes": 674684928,
+      "cpu_percent_of_one_core": 192.4,
+      "threads": 11
+     },
+     {
+      "t": 2.05,
+      "memory_bytes": 674689024,
+      "cpu_percent_of_one_core": 192.3,
+      "threads": 11
+     },
+     {
+      "t": 3.06,
+      "memory_bytes": 674693120,
+      "cpu_percent_of_one_core": 190.3,
+      "threads": 11
+     },
+     {
+      "t": 4.07,
+      "memory_bytes": 674697216,
+      "cpu_percent_of_one_core": 191.7,
+      "threads": 11
+     },
+     {
+      "t": 5.09,
+      "memory_bytes": 674701312,
+      "cpu_percent_of_one_core": 192.7,
+      "threads": 11
+     },
+     {
+      "t": 6.12,
+      "memory_bytes": 674713600,
+      "cpu_percent_of_one_core": 189.2,
+      "threads": 11
+     },
+     {
+      "t": 7.16,
+      "memory_bytes": 674717696,
+      "cpu_percent_of_one_core": 189.2,
+      "threads": 11
+     },
+     {
+      "t": 8.18,
+      "memory_bytes": 674721792,
+      "cpu_percent_of_one_core": 190.5,
+      "threads": 11
+     },
+     {
+      "t": 9.39,
+      "memory_bytes": 674729984,
+      "cpu_percent_of_one_core": 190.4,
+      "threads": 11
+     }
+    ],
+    "memory_growth_bytes_per_minute": null,
+    "threads_first": 11,
+    "threads_last": 11
+   },
+   "notes": [
+    "Nothing was captured, pressed or clicked. The time the operating system needs to capture the screen is not included, and neither is a game using the processor at the same time."
+   ],
+   "stopped_early": false,
+   "round": 3
+  },
+  {
+   "schema": 1,
+   "made": "2026-12-13 07:13:23",
+   "conditions": {
+    "width": 7680,
+    "height": 2160,
+    "mode": "both",
+    "scan_area": "full",
+    "looks_per_second": 5,
+    "threads": 2,
+    "seconds": 10.0,
+    "repeats": 30,
+    "pictures": "example.png enlarged to 7680 x 2160, with fine grain and a slow ripple added; 3 pictures of the water before the cast, 4 with a bobber on it",
+    "capture_processing_measured_with": "the app's own conversion (fishbot.vision.screen_to_bgr)",
+    "system": "Linux-6.18.44-fc-v1607-x86_64-with-glibc2.39",
+    "machine": "x86_64",
+    "cpu_cores": 4,
+    "load_average_at_start": 1.77,
+    "python": "3.13.18",
+    "numpy": "2.5.5",
+    "opencv": "5.1.0",
+    "onnxruntime": "1.32.0",
+    "app": "2.1.0"
+   },
+   "graphics": {
+    "checked": true,
+    "available_providers": [
+     "AzureExecutionProvider",
+     "CPUExecutionProvider"
+    ],
+    "providers_in_use": [
+     "CPUExecutionProvider"
+    ],
+    "note": ""
+   },
+   "model": {
+    "loaded": true,
+    "ready_ms": 285.7,
+    "memory_added_bytes": 259264512,
+    "onnxruntime_loaded": true
+   },
+   "stages_ms": {
+    "capture_processing": {
+     "median": 4.912,
+     "p95": 5.84,
+     "max": 6.126,
+     "n": 30
+    },
+    "blank_check": {
+     "median": 1.149,
+     "p95": 1.214,
+     "max": 1.238,
+     "n": 30
+    },
+    "preprocessing": {
+     "median": 1.928,
+     "p95": 2.178,
+     "max": 2.209,
+     "n": 30
+    },
+    "model_input": "1280 x 384",
+    "inference": {
+     "median": 362.315,
+     "p95": 390.165,
+     "max": 397.103,
+     "n": 30
+    },
+    "postprocessing": {
+     "median": 1.809,
+     "p95": 1.927,
+     "max": 2.014,
+     "n": 30
+    },
+    "movement_before_cast": {
+     "median": 26.116,
+     "p95": 30.219,
+     "max": 30.219,
+     "n": 3
+    },
+    "movement_finding": {
+     "median": 17.198,
+     "p95": 31.494,
+     "max": 31.494,
+     "n": 3
+    },
+    "movement_watching": {
+     "median": 17.544,
+     "p95": 19.542,
+     "max": 21.942,
+     "n": 34
+    },
+    "movement_phases_seen": {
+     "early": 4,
+     "looking": 3,
+     "watching": 34
+    },
+    "recording": {
+     "median": 13.943,
+     "p95": 14.4,
+     "max": 15.21,
+     "n": 30
+    },
+    "preview": {
+     "median": 6.437,
+     "p95": 8.523,
+     "max": 8.558,
+     "n": 30
+    }
+   },
+   "look_ms": {
+    "median": 394.124,
+    "p95": 406.32,
+    "max": 429.739,
+    "n": 30
+   },
+   "paced": {
+    "requested_looks_per_second": 5,
+    "actual_looks_per_second": 2.39,
+    "lasted_seconds": 10.04,
+    "looks": 24,
+    "looks_expected": 50,
+    "dropped": 26,
+    "late": 24,
+    "look_with_recording_ms": {
+     "median": 412.14,
+     "p95": 433.273,
+     "max": 438.756,
+     "n": 24
+    },
+    "longest_look_ms": 438.8,
+    "cpu_percent_of_one_core": 195.1,
+    "cpu_percent_of_all_cores": 48.8
+   },
+   "memory": {
+    "at_start_bytes": 49684480,
+    "at_end_bytes": 1034293248,
+    "peak_bytes": 1083768832,
+    "test_pictures_bytes": 464486400,
+    "without_test_pictures_bytes": 569806848,
+    "added_by_test_pictures_bytes": 499081216
+   },
+   "over_time": {
+    "samples": [
+     {
+      "t": 1.33,
+      "memory_bytes": 1034194944,
+      "cpu_percent_of_one_core": 197.9,
+      "threads": 11
+     },
+     {
+      "t": 2.61,
+      "memory_bytes": 1034194944,
+      "cpu_percent_of_one_core": 196.9,
+      "threads": 11
+     },
+     {
+      "t": 3.87,
+      "memory_bytes": 1034203136,
+      "cpu_percent_of_one_core": 193.3,
+      "threads": 11
+     },
+     {
+      "t": 5.09,
+      "memory_bytes": 1034207232,
+      "cpu_percent_of_one_core": 195.3,
+      "threads": 11
+     },
+     {
+      "t": 6.32,
+      "memory_bytes": 1034215424,
+      "cpu_percent_of_one_core": 195.4,
+      "threads": 11
+     },
+     {
+      "t": 7.54,
+      "memory_bytes": 1034223616,
+      "cpu_percent_of_one_core": 195.1,
+      "threads": 11
+     },
+     {
+      "t": 8.79,
+      "memory_bytes": 1034223616,
+      "cpu_percent_of_one_core": 192.8,
+      "threads": 11
+     },
+     {
+      "t": 10.04,
+      "memory_bytes": 1034227712,
+      "cpu_percent_of_one_core": 194.0,
+      "threads": 11
+     }
+    ],
+    "memory_growth_bytes_per_minute": null,
+    "threads_first": 11,
+    "threads_last": 11
+   },
+   "notes": [
+    "Nothing was captured, pressed or clicked. The time the operating system needs to capture the screen is not included, and neither is a game using the processor at the same time."
+   ],
+   "stopped_early": false,
+   "round": 1
+  },
+  {
+   "schema": 1,
+   "made": "2026-12-13 07:14:56",
+   "conditions": {
+    "width": 7680,
+    "height": 2160,
+    "mode": "both",
+    "scan_area": "full",
+    "looks_per_second": 5,
+    "threads": 2,
+    "seconds": 10.0,
+    "repeats": 30,
+    "pictures": "example.png enlarged to 7680 x 2160, with fine grain and a slow ripple added; 3 pictures of the water before the cast, 4 with a bobber on it",
+    "capture_processing_measured_with": "the app's own conversion (fishbot.vision.screen_to_bgr)",
+    "system": "Linux-6.18.44-fc-v1607-x86_64-with-glibc2.39",
+    "machine": "x86_64",
+    "cpu_cores": 4,
+    "load_average_at_start": 1.8,
+    "python": "3.13.18",
+    "numpy": "2.5.5",
+    "opencv": "5.1.0",
+    "onnxruntime": "1.32.0",
+    "app": "2.1.0"
+   },
+   "graphics": {
+    "checked": true,
+    "available_providers": [
+     "AzureExecutionProvider",
+     "CPUExecutionProvider"
+    ],
+    "providers_in_use": [
+     "CPUExecutionProvider"
+    ],
+    "note": ""
+   },
+   "model": {
+    "loaded": true,
+    "ready_ms": 296.9,
+    "memory_added_bytes": 257929216,
+    "onnxruntime_loaded": true
+   },
+   "stages_ms": {
+    "capture_processing": {
+     "median": 4.915,
+     "p95": 6.039,
+     "max": 6.232,
+     "n": 30
+    },
+    "blank_check": {
+     "median": 1.144,
+     "p95": 1.201,
+     "max": 1.291,
+     "n": 30
+    },
+    "preprocessing": {
+     "median": 1.966,
+     "p95": 2.114,
+     "max": 2.251,
+     "n": 30
+    },
+    "model_input": "1280 x 384",
+    "inference": {
+     "median": 364.368,
+     "p95": 406.115,
+     "max": 412.566,
+     "n": 30
+    },
+    "postprocessing": {
+     "median": 1.7,
+     "p95": 1.747,
+     "max": 1.758,
+     "n": 30
+    },
+    "movement_before_cast": {
+     "median": 25.217,
+     "p95": 27.363,
+     "max": 27.363,
+     "n": 3
+    },
+    "movement_finding": {
+     "median": 15.662,
+     "p95": 30.791,
+     "max": 30.791,
+     "n": 3
+    },
+    "movement_watching": {
+     "median": 17.062,
+     "p95": 18.915,
+     "max": 18.972,
+     "n": 34
+    },
+    "movement_phases_seen": {
+     "early": 4,
+     "looking": 3,
+     "watching": 34
+    },
+    "recording": {
+     "median": 14.067,
+     "p95": 14.359,
+     "max": 14.36,
+     "n": 30
+    },
+    "preview": {
+     "median": 6.517,
+     "p95": 9.061,
+     "max": 9.187,
+     "n": 30
+    }
+   },
+   "look_ms": {
+    "median": 399.891,
+    "p95": 417.363,
+    "max": 440.542,
+    "n": 30
+   },
+   "paced": {
+    "requested_looks_per_second": 5,
+    "actual_looks_per_second": 2.36,
+    "lasted_seconds": 10.16,
+    "looks": 24,
+    "looks_expected": 50,
+    "dropped": 26,
+    "late": 24,
+    "look_with_recording_ms": {
+     "median": 418.578,
+     "p95": 441.789,
+     "max": 453.278,
+     "n": 24
+    },
+    "longest_look_ms": 453.3,
+    "cpu_percent_of_one_core": 194.0,
+    "cpu_percent_of_all_cores": 48.5
+   },
+   "memory": {
+    "at_start_bytes": 49741824,
+    "at_end_bytes": 1032949760,
+    "peak_bytes": 1082437632,
+    "test_pictures_bytes": 464486400,
+    "without_test_pictures_bytes": 568463360,
+    "added_by_test_pictures_bytes": 499003392
+   },
+   "over_time": {
+    "samples": [
+     {
+      "t": 1.31,
+      "memory_bytes": 1032855552,
+      "cpu_percent_of_one_core": 201.5,
+      "threads": 11
+     },
+     {
+      "t": 2.63,
+      "memory_bytes": 1032855552,
+      "cpu_percent_of_one_core": 190.7,
+      "threads": 11
+     },
+     {
+      "t": 3.88,
+      "memory_bytes": 1032859648,
+      "cpu_percent_of_one_core": 192.8,
+      "threads": 11
+     },
+     {
+      "t": 5.12,
+      "memory_bytes": 1032863744,
+      "cpu_percent_of_one_core": 194.2,
+      "threads": 11
+     },
+     {
+      "t": 6.37,
+      "memory_bytes": 1032871936,
+      "cpu_percent_of_one_core": 193.8,
+      "threads": 11
+     },
+     {
+      "t": 7.64,
+      "memory_bytes": 1032876032,
+      "cpu_percent_of_one_core": 192.5,
+      "threads": 11
+     },
+     {
+      "t": 8.92,
+      "memory_bytes": 1032880128,
+      "cpu_percent_of_one_core": 193.2,
+      "threads": 11
+     },
+     {
+      "t": 10.16,
+      "memory_bytes": 1032884224,
+      "cpu_percent_of_one_core": 193.5,
+      "threads": 11
+     }
+    ],
+    "memory_growth_bytes_per_minute": null,
+    "threads_first": 11,
+    "threads_last": 11
+   },
+   "notes": [
+    "Nothing was captured, pressed or clicked. The time the operating system needs to capture the screen is not included, and neither is a game using the processor at the same time."
+   ],
+   "stopped_early": false,
+   "round": 2
+  },
+  {
+   "schema": 1,
+   "made": "2026-12-13 07:16:30",
+   "conditions": {
+    "width": 7680,
+    "height": 2160,
+    "mode": "both",
+    "scan_area": "full",
+    "looks_per_second": 5,
+    "threads": 2,
+    "seconds": 10.0,
+    "repeats": 30,
+    "pictures": "example.png enlarged to 7680 x 2160, with fine grain and a slow ripple added; 3 pictures of the water before the cast, 4 with a bobber on it",
+    "capture_processing_measured_with": "the app's own conversion (fishbot.vision.screen_to_bgr)",
+    "system": "Linux-6.18.44-fc-v1607-x86_64-with-glibc2.39",
+    "machine": "x86_64",
+    "cpu_cores": 4,
+    "load_average_at_start": 1.81,
+    "python": "3.13.18",
+    "numpy": "2.5.5",
+    "opencv": "5.1.0",
+    "onnxruntime": "1.32.0",
+    "app": "2.1.0"
+   },
+   "graphics": {
+    "checked": true,
+    "available_providers": [
+     "AzureExecutionProvider",
+     "CPUExecutionProvider"
+    ],
+    "providers_in_use": [
+     "CPUExecutionProvider"
+    ],
+    "note": ""
+   },
+   "model": {
+    "loaded": true,
+    "ready_ms": 300.6,
+    "memory_added_bytes": 256598016,
+    "onnxruntime_loaded": true
+   },
+   "stages_ms": {
+    "capture_processing": {
+     "median": 4.953,
+     "p95": 6.328,
+     "max": 6.85,
+     "n": 30
+    },
+    "blank_check": {
+     "median": 1.148,
+     "p95": 1.262,
+     "max": 1.288,
+     "n": 30
+    },
+    "preprocessing": {
+     "median": 1.956,
+     "p95": 2.044,
+     "max": 2.093,
+     "n": 30
+    },
+    "model_input": "1280 x 384",
+    "inference": {
+     "median": 373.424,
+     "p95": 415.023,
+     "max": 422.148,
+     "n": 30
+    },
+    "postprocessing": {
+     "median": 1.755,
+     "p95": 1.84,
+     "max": 1.875,
+     "n": 30
+    },
+    "movement_before_cast": {
+     "median": 25.825,
+     "p95": 29.459,
+     "max": 29.459,
+     "n": 3
+    },
+    "movement_finding": {
+     "median": 17.538,
+     "p95": 32.187,
+     "max": 32.187,
+     "n": 3
+    },
+    "movement_watching": {
+     "median": 18.068,
+     "p95": 21.827,
+     "max": 22.103,
+     "n": 34
+    },
+    "movement_phases_seen": {
+     "early": 4,
+     "looking": 3,
+     "watching": 34
+    },
+    "recording": {
+     "median": 14.728,
+     "p95": 24.875,
+     "max": 25.387,
+     "n": 30
+    },
+    "preview": {
+     "median": 6.893,
+     "p95": 8.388,
+     "max": 10.089,
+     "n": 30
+    }
+   },
+   "look_ms": {
+    "median": 397.776,
+    "p95": 420.06,
+    "max": 421.091,
+    "n": 30
+   },
+   "paced": {
+    "requested_looks_per_second": 5,
+    "actual_looks_per_second": 2.37,
+    "lasted_seconds": 10.11,
+    "looks": 24,
+    "looks_expected": 50,
+    "dropped": 26,
+    "late": 24,
+    "look_with_recording_ms": {
+     "median": 415.481,
+     "p95": 433.161,
+     "max": 440.743,
+     "n": 24
+    },
+    "longest_look_ms": 440.7,
+    "cpu_percent_of_one_core": 195.4,
+    "cpu_percent_of_all_cores": 48.8
+   },
+   "memory": {
+    "at_start_bytes": 49827840,
+    "at_end_bytes": 1025859584,
+    "peak_bytes": 1075294208,
+    "test_pictures_bytes": 464486400,
+    "without_test_pictures_bytes": 561373184,
+    "added_by_test_pictures_bytes": 499064832
+   },
+   "over_time": {
+    "samples": [
+     {
+      "t": 1.33,
+      "memory_bytes": 1025765376,
+      "cpu_percent_of_one_core": 200.2,
+      "threads": 11
+     },
+     {
+      "t": 2.62,
+      "memory_bytes": 1025769472,
+      "cpu_percent_of_one_core": 193.2,
+      "threads": 11
+     },
+     {
+      "t": 3.87,
+      "memory_bytes": 1025773568,
+      "cpu_percent_of_one_core": 194.7,
+      "threads": 11
+     },
+     {
+      "t": 5.13,
+      "memory_bytes": 1025777664,
+      "cpu_percent_of_one_core": 194.8,
+      "threads": 11
+     },
+     {
+      "t": 6.38,
+      "memory_bytes": 1025785856,
+      "cpu_percent_of_one_core": 195.3,
+      "threads": 11
+     },
+     {
+      "t": 7.63,
+      "memory_bytes": 1025794048,
+      "cpu_percent_of_one_core": 194.7,
+      "threads": 11
+     },
+     {
+      "t": 8.86,
+      "memory_bytes": 1025794048,
+      "cpu_percent_of_one_core": 194.7,
+      "threads": 11
+     },
+     {
+      "t": 10.11,
+      "memory_bytes": 1025794048,
+      "cpu_percent_of_one_core": 195.2,
+      "threads": 11
+     }
+    ],
+    "memory_growth_bytes_per_minute": null,
+    "threads_first": 11,
+    "threads_last": 11
+   },
+   "notes": [
+    "Nothing was captured, pressed or clicked. The time the operating system needs to capture the screen is not included, and neither is a game using the processor at the same time."
+   ],
+   "stopped_early": false,
+   "round": 3
+  },
+  {
+   "schema": 1,
+   "made": "2026-12-13 07:17:38",
+   "conditions": {
+    "width": 7680,
+    "height": 2160,
+    "mode": "movement",
+    "scan_area": "full",
+    "looks_per_second": 5,
+    "threads": 2,
+    "seconds": 10.0,
+    "repeats": 30,
+    "pictures": "example.png enlarged to 7680 x 2160, with fine grain and a slow ripple added; 3 pictures of the water before the cast, 4 with a bobber on it",
+    "capture_processing_measured_with": "the app's own conversion (fishbot.vision.screen_to_bgr)",
+    "system": "Linux-6.18.44-fc-v1607-x86_64-with-glibc2.39",
+    "machine": "x86_64",
+    "cpu_cores": 4,
+    "load_average_at_start": 1.56,
+    "python": "3.13.18",
+    "numpy": "2.5.5",
+    "opencv": "5.1.0",
+    "onnxruntime": "not loaded",
+    "app": "2.1.0"
+   },
+   "graphics": {
+    "checked": false,
+    "available_providers": [],
+    "providers_in_use": [],
+    "note": "Not looked at: ONNX Runtime is not loaded in a run that spots bites by movement only."
+   },
+   "model": {
+    "loaded": false,
+    "ready_ms": null,
+    "memory_added_bytes": null,
+    "onnxruntime_loaded": false
+   },
+   "stages_ms": {
+    "capture_processing": {
+     "median": 3.776,
+     "p95": 4.559,
+     "max": 4.579,
+     "n": 30
+    },
+    "blank_check": {
+     "median": 1.132,
+     "p95": 1.182,
+     "max": 1.24,
+     "n": 30
+    },
+    "movement_before_cast": {
+     "median": 24.249,
+     "p95": 27.152,
+     "max": 27.152,
+     "n": 3
+    },
+    "movement_finding": {
+     "median": 16.394,
+     "p95": 28.464,
+     "max": 28.464,
+     "n": 3
+    },
+    "movement_watching": {
+     "median": 17.021,
+     "p95": 19.685,
+     "max": 19.913,
+     "n": 34
+    },
+    "movement_phases_seen": {
+     "early": 4,
+     "looking": 3,
+     "watching": 34
+    },
+    "recording": {
+     "median": 14.033,
+     "p95": 15.201,
+     "max": 19.418,
+     "n": 30
+    },
+    "preview": {
+     "median": 6.57,
+     "p95": 7.783,
+     "max": 7.843,
+     "n": 30
+    }
+   },
+   "look_ms": {
+    "median": 24.228,
+    "p95": 31.718,
+    "max": 32.427,
+    "n": 30
+   },
+   "paced": {
+    "requested_looks_per_second": 5,
+    "actual_looks_per_second": 4.96,
+    "lasted_seconds": 10.08,
+    "looks": 50,
+    "looks_expected": 50,
+    "dropped": 0,
+    "late": 0,
+    "look_with_recording_ms": {
+     "median": 42.232,
+     "p95": 56.877,
+     "max": 60.1,
+     "n": 50
+    },
+    "longest_look_ms": 60.1,
+    "cpu_percent_of_one_core": 49.9,
+    "cpu_percent_of_all_cores": 12.5
+   },
+   "memory": {
+    "at_start_bytes": 49803264,
+    "at_end_bytes": 752640000,
+    "peak_bytes": 802201600,
+    "test_pictures_bytes": 464486400,
+    "without_test_pictures_bytes": 288153600,
+    "added_by_test_pictures_bytes": 499163136
+   },
+   "over_time": {
+    "samples": [
+     {
+      "t": 1.11,
+      "memory_bytes": 752513024,
+      "cpu_percent_of_one_core": 70.0,
+      "threads": 10
+     },
+     {
+      "t": 2.31,
+      "memory_bytes": 752521216,
+      "cpu_percent_of_one_core": 46.2,
+      "threads": 10
+     },
+     {
+      "t": 3.31,
+      "memory_bytes": 752529408,
+      "cpu_percent_of_one_core": 49.6,
+      "threads": 10
+     },
+     {
+      "t": 4.51,
+      "memory_bytes": 752537600,
+      "cpu_percent_of_one_core": 46.5,
+      "threads": 10
+     },
+     {
+      "t": 5.52,
+      "memory_bytes": 752541696,
+      "cpu_percent_of_one_core": 48.7,
+      "threads": 10
+     },
+     {
+      "t": 6.71,
+      "memory_bytes": 752549888,
+      "cpu_percent_of_one_core": 46.9,
+      "threads": 10
+     },
+     {
+      "t": 7.73,
+      "memory_bytes": 752562176,
+      "cpu_percent_of_one_core": 52.0,
+      "threads": 10
+     },
+     {
+      "t": 8.92,
+      "memory_bytes": 752570368,
+      "cpu_percent_of_one_core": 46.0,
+      "threads": 10
+     },
+     {
+      "t": 9.93,
+      "memory_bytes": 752574464,
+      "cpu_percent_of_one_core": 50.9,
+      "threads": 10
+     }
+    ],
+    "memory_growth_bytes_per_minute": null,
+    "threads_first": 10,
+    "threads_last": 10
+   },
+   "notes": [
+    "Nothing was captured, pressed or clicked. The time the operating system needs to capture the screen is not included, and neither is a game using the processor at the same time."
+   ],
+   "stopped_early": false,
+   "round": 1
+  },
+  {
+   "schema": 1,
+   "made": "2026-12-13 07:18:20",
+   "conditions": {
+    "width": 7680,
+    "height": 2160,
+    "mode": "movement",
+    "scan_area": "full",
+    "looks_per_second": 5,
+    "threads": 2,
+    "seconds": 10.0,
+    "repeats": 30,
+    "pictures": "example.png enlarged to 7680 x 2160, with fine grain and a slow ripple added; 3 pictures of the water before the cast, 4 with a bobber on it",
+    "capture_processing_measured_with": "the app's own conversion (fishbot.vision.screen_to_bgr)",
+    "system": "Linux-6.18.44-fc-v1607-x86_64-with-glibc2.39",
+    "machine": "x86_64",
+    "cpu_cores": 4,
+    "load_average_at_start": 1.54,
+    "python": "3.13.18",
+    "numpy": "2.5.5",
+    "opencv": "5.1.0",
+    "onnxruntime": "not loaded",
+    "app": "2.1.0"
+   },
+   "graphics": {
+    "checked": false,
+    "available_providers": [],
+    "providers_in_use": [],
+    "note": "Not looked at: ONNX Runtime is not loaded in a run that spots bites by movement only."
+   },
+   "model": {
+    "loaded": false,
+    "ready_ms": null,
+    "memory_added_bytes": null,
+    "onnxruntime_loaded": false
+   },
+   "stages_ms": {
+    "capture_processing": {
+     "median": 3.625,
+     "p95": 4.019,
+     "max": 4.303,
+     "n": 30
+    },
+    "blank_check": {
+     "median": 1.202,
+     "p95": 1.37,
+     "max": 1.409,
+     "n": 30
+    },
+    "movement_before_cast": {
+     "median": 22.104,
+     "p95": 23.235,
+     "max": 23.235,
+     "n": 3
+    },
+    "movement_finding": {
+     "median": 16.211,
+     "p95": 26.103,
+     "max": 26.103,
+     "n": 3
+    },
+    "movement_watching": {
+     "median": 17.137,
+     "p95": 21.65,
+     "max": 28.856,
+     "n": 34
+    },
+    "movement_phases_seen": {
+     "early": 4,
+     "looking": 3,
+     "watching": 34
+    },
+    "recording": {
+     "median": 14.296,
+     "p95": 15.247,
+     "max": 19.748,
+     "n": 30
+    },
+    "preview": {
+     "median": 7.303,
+     "p95": 11.689,
+     "max": 12.044,
+     "n": 30
+    }
+   },
+   "look_ms": {
+    "median": 23.854,
+    "p95": 26.651,
+    "max": 29.004,
+    "n": 30
+   },
+   "paced": {
+    "requested_looks_per_second": 5,
+    "actual_looks_per_second": 4.95,
+    "lasted_seconds": 10.11,
+    "looks": 50,
+    "looks_expected": 50,
+    "dropped": 0,
+    "late": 0,
+    "look_with_recording_ms": {
+     "median": 41.646,
+     "p95": 54.701,
+     "max": 58.447,
+     "n": 50
+    },
+    "longest_look_ms": 58.4,
+    "cpu_percent_of_one_core": 49.8,
+    "cpu_percent_of_all_cores": 12.5
+   },
+   "memory": {
+    "at_start_bytes": 49762304,
+    "at_end_bytes": 752631808,
+    "peak_bytes": 802246656,
+    "test_pictures_bytes": 464486400,
+    "without_test_pictures_bytes": 288145408,
+    "added_by_test_pictures_bytes": 499191808
+   },
+   "over_time": {
+    "samples": [
+     {
+      "t": 1.14,
+      "memory_bytes": 752504832,
+      "cpu_percent_of_one_core": 76.2,
+      "threads": 10
+     },
+     {
+      "t": 2.16,
+      "memory_bytes": 752513024,
+      "cpu_percent_of_one_core": 48.8,
+      "threads": 10
+     },
+     {
+      "t": 3.34,
+      "memory_bytes": 752521216,
+      "cpu_percent_of_one_core": 48.9,
+      "threads": 10
+     },
+     {
+      "t": 4.36,
+      "memory_bytes": 752529408,
+      "cpu_percent_of_one_core": 48.5,
+      "threads": 10
+     },
+     {
+      "t": 5.54,
+      "memory_bytes": 752533504,
+      "cpu_percent_of_one_core": 47.7,
+      "threads": 10
+     },
+     {
+      "t": 6.55,
+      "memory_bytes": 752541696,
+      "cpu_percent_of_one_core": 45.5,
+      "threads": 10
+     },
+     {
+      "t": 7.74,
+      "memory_bytes": 752553984,
+      "cpu_percent_of_one_core": 46.0,
+      "threads": 10
+     },
+     {
+      "t": 8.75,
+      "memory_bytes": 752562176,
+      "cpu_percent_of_one_core": 46.0,
+      "threads": 10
+     },
+     {
+      "t": 9.95,
+      "memory_bytes": 752566272,
+      "cpu_percent_of_one_core": 47.0,
+      "threads": 10
+     }
+    ],
+    "memory_growth_bytes_per_minute": null,
+    "threads_first": 10,
+    "threads_last": 10
+   },
+   "notes": [
+    "Nothing was captured, pressed or clicked. The time the operating system needs to capture the screen is not included, and neither is a game using the processor at the same time."
+   ],
+   "stopped_early": false,
+   "round": 2
+  },
+  {
+   "schema": 1,
+   "made": "2026-12-13 07:19:02",
+   "conditions": {
+    "width": 7680,
+    "height": 2160,
+    "mode": "movement",
+    "scan_area": "full",
+    "looks_per_second": 5,
+    "threads": 2,
+    "seconds": 10.0,
+    "repeats": 30,
+    "pictures": "example.png enlarged to 7680 x 2160, with fine grain and a slow ripple added; 3 pictures of the water before the cast, 4 with a bobber on it",
+    "capture_processing_measured_with": "the app's own conversion (fishbot.vision.screen_to_bgr)",
+    "system": "Linux-6.18.44-fc-v1607-x86_64-with-glibc2.39",
+    "machine": "x86_64",
+    "cpu_cores": 4,
+    "load_average_at_start": 1.17,
+    "python": "3.13.18",
+    "numpy": "2.5.5",
+    "opencv": "5.1.0",
+    "onnxruntime": "not loaded",
+    "app": "2.1.0"
+   },
+   "graphics": {
+    "checked": false,
+    "available_providers": [],
+    "providers_in_use": [],
+    "note": "Not looked at: ONNX Runtime is not loaded in a run that spots bites by movement only."
+   },
+   "model": {
+    "loaded": false,
+    "ready_ms": null,
+    "memory_added_bytes": null,
+    "onnxruntime_loaded": false
+   },
+   "stages_ms": {
+    "capture_processing": {
+     "median": 4.077,
+     "p95": 4.963,
+     "max": 5.545,
+     "n": 30
+    },
+    "blank_check": {
+     "median": 1.131,
+     "p95": 1.181,
+     "max": 1.184,
+     "n": 30
+    },
+    "movement_before_cast": {
+     "median": 25.705,
+     "p95": 29.602,
+     "max": 29.602,
+     "n": 3
+    },
+    "movement_finding": {
+     "median": 16.637,
+     "p95": 28.921,
+     "max": 28.921,
+     "n": 3
+    },
+    "movement_watching": {
+     "median": 17.446,
+     "p95": 20.433,
+     "max": 23.389,
+     "n": 34
+    },
+    "movement_phases_seen": {
+     "early": 4,
+     "looking": 3,
+     "watching": 34
+    },
+    "recording": {
+     "median": 14.288,
+     "p95": 15.048,
+     "max": 20.351,
+     "n": 30
+    },
+    "preview": {
+     "median": 6.566,
+     "p95": 7.073,
+     "max": 8.093,
+     "n": 30
+    }
+   },
+   "look_ms": {
+    "median": 25.252,
+    "p95": 30.067,
+    "max": 30.863,
+    "n": 30
+   },
+   "paced": {
+    "requested_looks_per_second": 5,
+    "actual_looks_per_second": 4.96,
+    "lasted_seconds": 10.08,
+    "looks": 50,
+    "looks_expected": 50,
+    "dropped": 0,
+    "late": 0,
+    "look_with_recording_ms": {
+     "median": 42.136,
+     "p95": 50.412,
+     "max": 56.029,
+     "n": 50
+    },
+    "longest_look_ms": 56.0,
+    "cpu_percent_of_one_core": 49.2,
+    "cpu_percent_of_all_cores": 12.3
+   },
+   "memory": {
+    "at_start_bytes": 49733632,
+    "at_end_bytes": 752480256,
+    "peak_bytes": 802013184,
+    "test_pictures_bytes": 464486400,
+    "without_test_pictures_bytes": 287993856,
+    "added_by_test_pictures_bytes": 499073024
+   },
+   "over_time": {
+    "samples": [
+     {
+      "t": 1.12,
+      "memory_bytes": 752353280,
+      "cpu_percent_of_one_core": 74.7,
+      "threads": 10
+     },
+     {
+      "t": 2.32,
+      "memory_bytes": 752361472,
+      "cpu_percent_of_one_core": 47.6,
+      "threads": 10
+     },
+     {
+      "t": 3.32,
+      "memory_bytes": 752369664,
+      "cpu_percent_of_one_core": 47.5,
+      "threads": 10
+     },
+     {
+      "t": 4.32,
+      "memory_bytes": 752377856,
+      "cpu_percent_of_one_core": 44.8,
+      "threads": 10
+     },
+     {
+      "t": 5.52,
+      "memory_bytes": 752381952,
+      "cpu_percent_of_one_core": 49.4,
+      "threads": 10
+     },
+     {
+      "t": 6.72,
+      "memory_bytes": 752390144,
+      "cpu_percent_of_one_core": 45.1,
+      "threads": 10
+     },
+     {
+      "t": 7.72,
+      "memory_bytes": 752402432,
+      "cpu_percent_of_one_core": 47.0,
+      "threads": 10
+     },
+     {
+      "t": 8.92,
+      "memory_bytes": 752410624,
+      "cpu_percent_of_one_core": 45.4,
+      "threads": 10
+     },
+     {
+      "t": 9.92,
+      "memory_bytes": 752414720,
+      "cpu_percent_of_one_core": 47.9,
+      "threads": 10
+     }
+    ],
+    "memory_growth_bytes_per_minute": null,
+    "threads_first": 10,
+    "threads_last": 10
+   },
+   "notes": [
+    "Nothing was captured, pressed or clicked. The time the operating system needs to capture the screen is not included, and neither is a game using the processor at the same time."
+   ],
+   "stopped_early": false,
+   "round": 3
+  },
+  {
+   "schema": 1,
+   "made": "2026-12-13 07:20:02",
+   "conditions": {
+    "width": 7680,
+    "height": 2160,
+    "mode": "look",
+    "scan_area": "full",
+    "looks_per_second": 5,
+    "threads": 2,
+    "seconds": 10.0,
+    "repeats": 30,
+    "pictures": "example.png enlarged to 7680 x 2160, with fine grain and a slow ripple added; 3 pictures of the water before the cast, 4 with a bobber on it",
+    "capture_processing_measured_with": "the app's own conversion (fishbot.vision.screen_to_bgr)",
+    "system": "Linux-6.18.44-fc-v1607-x86_64-with-glibc2.39",
+    "machine": "x86_64",
+    "cpu_cores": 4,
+    "load_average_at_start": 1.64,
+    "python": "3.13.18",
+    "numpy": "2.5.5",
+    "opencv": "5.1.0",
+    "onnxruntime": "1.32.0",
+    "app": "2.1.0"
+   },
+   "graphics": {
+    "checked": true,
+    "available_providers": [
+     "AzureExecutionProvider",
+     "CPUExecutionProvider"
+    ],
+    "providers_in_use": [
+     "CPUExecutionProvider"
+    ],
+    "note": ""
+   },
+   "model": {
+    "loaded": true,
+    "ready_ms": 285.0,
+    "memory_added_bytes": 259256320,
+    "onnxruntime_loaded": true
+   },
+   "stages_ms": {
+    "capture_processing": {
+     "median": 4.872,
+     "p95": 5.946,
+     "max": 6.327,
+     "n": 30
+    },
+    "blank_check": {
+     "median": 1.127,
+     "p95": 1.17,
+     "max": 1.189,
+     "n": 30
+    },
+    "preprocessing": {
+     "median": 1.999,
+     "p95": 2.082,
+     "max": 2.135,
+     "n": 30
+    },
+    "model_input": "1280 x 384",
+    "inference": {
+     "median": 363.176,
+     "p95": 400.328,
+     "max": 412.489,
+     "n": 30
+    },
+    "postprocessing": {
+     "median": 1.743,
+     "p95": 1.913,
+     "max": 2.041,
+     "n": 30
+    },
+    "recording": {
+     "median": 13.841,
+     "p95": 14.15,
+     "max": 14.193,
+     "n": 30
+    },
+    "preview": {
+     "median": 6.576,
+     "p95": 7.055,
+     "max": 7.062,
+     "n": 30
+    }
+   },
+   "look_ms": {
+    "median": 375.497,
+    "p95": 393.79,
+    "max": 394.488,
+    "n": 30
+   },
+   "paced": {
+    "requested_looks_per_second": 5,
+    "actual_looks_per_second": 2.53,
+    "lasted_seconds": 10.27,
+    "looks": 26,
+    "looks_expected": 51,
+    "dropped": 25,
+    "late": 26,
+    "look_with_recording_ms": {
+     "median": 389.368,
+     "p95": 415.823,
+     "max": 434.892,
+     "n": 26
+    },
+    "longest_look_ms": 434.9,
+    "cpu_percent_of_one_core": 190.0,
+    "cpu_percent_of_all_cores": 47.5
+   },
+   "memory": {
+    "at_start_bytes": 49664000,
+    "at_end_bytes": 982102016,
+    "peak_bytes": 1031581696,
+    "test_pictures_bytes": 464486400,
+    "without_test_pictures_bytes": 517615616,
+    "added_by_test_pictures_bytes": 499113984
+   },
+   "over_time": {
+    "samples": [
+     {
+      "t": 1.17,
+      "memory_bytes": 982016000,
+      "cpu_percent_of_one_core": 190.2,
+      "threads": 11
+     },
+     {
+      "t": 2.33,
+      "memory_bytes": 982024192,
+      "cpu_percent_of_one_core": 191.1,
+      "threads": 11
+     },
+     {
+      "t": 3.49,
+      "memory_bytes": 982024192,
+      "cpu_percent_of_one_core": 190.6,
+      "threads": 11
+     },
+     {
+      "t": 4.66,
+      "memory_bytes": 982024192,
+      "cpu_percent_of_one_core": 192.2,
+      "threads": 11
+     },
+     {
+      "t": 5.91,
+      "memory_bytes": 982028288,
+      "cpu_percent_of_one_core": 188.1,
+      "threads": 11
+     },
+     {
+      "t": 7.13,
+      "memory_bytes": 982036480,
+      "cpu_percent_of_one_core": 187.5,
+      "threads": 11
+     },
+     {
+      "t": 8.32,
+      "memory_bytes": 982036480,
+      "cpu_percent_of_one_core": 189.7,
+      "threads": 11
+     },
+     {
+      "t": 9.48,
+      "memory_bytes": 982036480,
+      "cpu_percent_of_one_core": 190.4,
+      "threads": 11
+     }
+    ],
+    "memory_growth_bytes_per_minute": null,
+    "threads_first": 11,
+    "threads_last": 11
+   },
+   "notes": [
+    "Nothing was captured, pressed or clicked. The time the operating system needs to capture the screen is not included, and neither is a game using the processor at the same time."
+   ],
+   "stopped_early": false,
+   "round": 1
+  },
+  {
+   "schema": 1,
+   "made": "2026-12-13 07:21:28",
+   "conditions": {
+    "width": 7680,
+    "height": 2160,
+    "mode": "look",
+    "scan_area": "full",
+    "looks_per_second": 5,
+    "threads": 2,
+    "seconds": 10.0,
+    "repeats": 30,
+    "pictures": "example.png enlarged to 7680 x 2160, with fine grain and a slow ripple added; 3 pictures of the water before the cast, 4 with a bobber on it",
+    "capture_processing_measured_with": "the app's own conversion (fishbot.vision.screen_to_bgr)",
+    "system": "Linux-6.18.44-fc-v1607-x86_64-with-glibc2.39",
+    "machine": "x86_64",
+    "cpu_cores": 4,
+    "load_average_at_start": 1.71,
+    "python": "3.13.18",
+    "numpy": "2.5.5",
+    "opencv": "5.1.0",
+    "onnxruntime": "1.32.0",
+    "app": "2.1.0"
+   },
+   "graphics": {
+    "checked": true,
+    "available_providers": [
+     "AzureExecutionProvider",
+     "CPUExecutionProvider"
+    ],
+    "providers_in_use": [
+     "CPUExecutionProvider"
+    ],
+    "note": ""
+   },
+   "model": {
+    "loaded": true,
+    "ready_ms": 282.9,
+    "memory_added_bytes": 255270912,
+    "onnxruntime_loaded": true
+   },
+   "stages_ms": {
+    "capture_processing": {
+     "median": 4.884,
+     "p95": 6.246,
+     "max": 6.277,
+     "n": 30
+    },
+    "blank_check": {
+     "median": 1.212,
+     "p95": 1.27,
+     "max": 1.274,
+     "n": 30
+    },
+    "preprocessing": {
+     "median": 1.951,
+     "p95": 2.091,
+     "max": 2.119,
+     "n": 30
+    },
+    "model_input": "1280 x 384",
+    "inference": {
+     "median": 367.389,
+     "p95": 401.411,
+     "max": 417.039,
+     "n": 30
+    },
+    "postprocessing": {
+     "median": 1.741,
+     "p95": 2.043,
+     "max": 2.098,
+     "n": 30
+    },
+    "recording": {
+     "median": 13.855,
+     "p95": 14.077,
+     "max": 14.299,
+     "n": 30
+    },
+    "preview": {
+     "median": 6.467,
+     "p95": 8.43,
+     "max": 9.47,
+     "n": 30
+    }
+   },
+   "look_ms": {
+    "median": 387.235,
+    "p95": 414.447,
+    "max": 415.16,
+    "n": 30
+   },
+   "paced": {
+    "requested_looks_per_second": 5,
+    "actual_looks_per_second": 2.49,
+    "lasted_seconds": 10.05,
+    "looks": 25,
+    "looks_expected": 50,
+    "dropped": 25,
+    "late": 25,
+    "look_with_recording_ms": {
+     "median": 394.495,
+     "p95": 433.741,
+     "max": 442.376,
+     "n": 25
+    },
+    "longest_look_ms": 442.4,
+    "cpu_percent_of_one_core": 190.6,
+    "cpu_percent_of_all_cores": 47.6
+   },
+   "memory": {
+    "at_start_bytes": 49668096,
+    "at_end_bytes": 978227200,
+    "peak_bytes": 1027465216,
+    "test_pictures_bytes": 464486400,
+    "without_test_pictures_bytes": 513740800,
+    "added_by_test_pictures_bytes": 499204096
+   },
+   "over_time": {
+    "samples": [
+     {
+      "t": 1.21,
+      "memory_bytes": 978137088,
+      "cpu_percent_of_one_core": 190.9,
+      "threads": 11
+     },
+     {
+      "t": 2.41,
+      "memory_bytes": 978145280,
+      "cpu_percent_of_one_core": 190.2,
+      "threads": 11
+     },
+     {
+      "t": 3.61,
+      "memory_bytes": 978149376,
+      "cpu_percent_of_one_core": 191.0,
+      "threads": 11
+     },
+     {
+      "t": 4.79,
+      "memory_bytes": 978153472,
+      "cpu_percent_of_one_core": 190.1,
+      "threads": 11
+     },
+     {
+      "t": 5.96,
+      "memory_bytes": 978153472,
+      "cpu_percent_of_one_core": 190.7,
+      "threads": 11
+     },
+     {
+      "t": 7.2,
+      "memory_bytes": 978157568,
+      "cpu_percent_of_one_core": 189.6,
+      "threads": 11
+     },
+     {
+      "t": 8.4,
+      "memory_bytes": 978157568,
+      "cpu_percent_of_one_core": 189.1,
+      "threads": 11
+     },
+     {
+      "t": 9.61,
+      "memory_bytes": 978161664,
+      "cpu_percent_of_one_core": 191.1,
+      "threads": 11
+     }
+    ],
+    "memory_growth_bytes_per_minute": null,
+    "threads_first": 11,
+    "threads_last": 11
+   },
+   "notes": [
+    "Nothing was captured, pressed or clicked. The time the operating system needs to capture the screen is not included, and neither is a game using the processor at the same time."
+   ],
+   "stopped_early": false,
+   "round": 2
+  },
+  {
+   "schema": 1,
+   "made": "2026-12-13 07:22:51",
+   "conditions": {
+    "width": 7680,
+    "height": 2160,
+    "mode": "look",
+    "scan_area": "full",
+    "looks_per_second": 5,
+    "threads": 2,
+    "seconds": 10.0,
+    "repeats": 30,
+    "pictures": "example.png enlarged to 7680 x 2160, with fine grain and a slow ripple added; 3 pictures of the water before the cast, 4 with a bobber on it",
+    "capture_processing_measured_with": "the app's own conversion (fishbot.vision.screen_to_bgr)",
+    "system": "Linux-6.18.44-fc-v1607-x86_64-with-glibc2.39",
+    "machine": "x86_64",
+    "cpu_cores": 4,
+    "load_average_at_start": 1.9,
+    "python": "3.13.18",
+    "numpy": "2.5.5",
+    "opencv": "5.1.0",
+    "onnxruntime": "1.32.0",
+    "app": "2.1.0"
+   },
+   "graphics": {
+    "checked": true,
+    "available_providers": [
+     "AzureExecutionProvider",
+     "CPUExecutionProvider"
+    ],
+    "providers_in_use": [
+     "CPUExecutionProvider"
+    ],
+    "note": ""
+   },
+   "model": {
+    "loaded": true,
+    "ready_ms": 308.8,
+    "memory_added_bytes": 252624896,
+    "onnxruntime_loaded": true
+   },
+   "stages_ms": {
+    "capture_processing": {
+     "median": 5.217,
+     "p95": 6.017,
+     "max": 6.03,
+     "n": 30
+    },
+    "blank_check": {
+     "median": 1.148,
+     "p95": 1.22,
+     "max": 1.232,
+     "n": 30
+    },
+    "preprocessing": {
+     "median": 1.948,
+     "p95": 2.021,
+     "max": 2.057,
+     "n": 30
+    },
+    "model_input": "1280 x 384",
+    "inference": {
+     "median": 392.933,
+     "p95": 423.94,
+     "max": 456.864,
+     "n": 30
+    },
+    "postprocessing": {
+     "median": 1.746,
+     "p95": 1.905,
+     "max": 2.497,
+     "n": 30
+    },
+    "recording": {
+     "median": 14.005,
+     "p95": 14.778,
+     "max": 15.508,
+     "n": 30
+    },
+    "preview": {
+     "median": 6.349,
+     "p95": 6.561,
+     "max": 6.662,
+     "n": 30
+    }
+   },
+   "look_ms": {
+    "median": 406.54,
+    "p95": 440.092,
+    "max": 473.812,
+    "n": 30
+   },
+   "paced": {
+    "requested_looks_per_second": 5,
+    "actual_looks_per_second": 2.35,
+    "lasted_seconds": 10.23,
+    "looks": 24,
+    "looks_expected": 51,
+    "dropped": 27,
+    "late": 24,
+    "look_with_recording_ms": {
+     "median": 415.329,
+     "p95": 479.269,
+     "max": 483.749,
+     "n": 24
+    },
+    "longest_look_ms": 483.7,
+    "cpu_percent_of_one_core": 189.0,
+    "cpu_percent_of_all_cores": 47.2
+   },
+   "memory": {
+    "at_start_bytes": 49696768,
+    "at_end_bytes": 969658368,
+    "peak_bytes": 1048555520,
+    "test_pictures_bytes": 464486400,
+    "without_test_pictures_bytes": 505171968,
+    "added_by_test_pictures_bytes": 499167232
+   },
+   "over_time": {
+    "samples": [
+     {
+      "t": 1.24,
+      "memory_bytes": 969572352,
+      "cpu_percent_of_one_core": 191.7,
+      "threads": 11
+     },
+     {
+      "t": 2.49,
+      "memory_bytes": 969580544,
+      "cpu_percent_of_one_core": 190.5,
+      "threads": 11
+     },
+     {
+      "t": 3.74,
+      "memory_bytes": 969580544,
+      "cpu_percent_of_one_core": 189.4,
+      "threads": 11
+     },
+     {
+      "t": 5.1,
+      "memory_bytes": 969580544,
+      "cpu_percent_of_one_core": 182.8,
+      "threads": 11
+     },
+     {
+      "t": 6.44,
+      "memory_bytes": 969584640,
+      "cpu_percent_of_one_core": 184.8,
+      "threads": 11
+     },
+     {
+      "t": 7.75,
+      "memory_bytes": 969588736,
+      "cpu_percent_of_one_core": 191.3,
+      "threads": 11
+     },
+     {
+      "t": 8.99,
+      "memory_bytes": 969592832,
+      "cpu_percent_of_one_core": 190.9,
+      "threads": 11
+     },
+     {
+      "t": 10.23,
+      "memory_bytes": 969592832,
+      "cpu_percent_of_one_core": 191.0,
+      "threads": 11
+     }
+    ],
+    "memory_growth_bytes_per_minute": null,
+    "threads_first": 11,
+    "threads_last": 11
+   },
+   "notes": [
+    "Nothing was captured, pressed or clicked. The time the operating system needs to capture the screen is not included, and neither is a game using the processor at the same time."
+   ],
+   "stopped_early": false,
+   "round": 3
+  }
+ ],
+ "cycles": [
+  {
+   "schema": 1,
+   "made": "2026-12-13 07:23:50",
+   "conditions": {
+    "mode": "both",
+    "cycles": 5,
+    "system": "Linux-6.18.44-fc-v1607-x86_64-with-glibc2.39",
+    "machine": "x86_64",
+    "cpu_cores": 4,
+    "load_average_at_start": 1.54,
+    "python": "3.13.18",
+    "numpy": "2.5.5",
+    "opencv": "5.1.0",
+    "onnxruntime": "1.32.0",
+    "app": "2.1.0"
+   },
+   "memory_before_bytes": 56160256,
+   "model_loaded": true,
+   "model_kept_after_stop": true,
+   "onnxruntime_loaded": true,
+   "cycles": [
+    {
+     "cycle": 1,
+     "reached_first_cast": true,
+     "start_to_first_cast_ms": 1498,
+     "stop_ms": 95,
+     "still_running": false,
+     "memory_bytes": 315273216,
+     "threads": 11
+    },
+    {
+     "cycle": 2,
+     "reached_first_cast": true,
+     "start_to_first_cast_ms": 1178,
+     "stop_ms": 98,
+     "still_running": false,
+     "memory_bytes": 324096000,
+     "threads": 11
+    },
+    {
+     "cycle": 3,
+     "reached_first_cast": true,
+     "start_to_first_cast_ms": 1170,
+     "stop_ms": 97,
+     "still_running": false,
+     "memory_bytes": 324104192,
+     "threads": 11
+    },
+    {
+     "cycle": 4,
+     "reached_first_cast": true,
+     "start_to_first_cast_ms": 1168,
+     "stop_ms": 99,
+     "still_running": false,
+     "memory_bytes": 324767744,
+     "threads": 11
+    },
+    {
+     "cycle": 5,
+     "reached_first_cast": true,
+     "start_to_first_cast_ms": 1168,
+     "stop_ms": 2,
+     "still_running": false,
+     "memory_bytes": 324771840,
+     "threads": 11
+    }
+   ],
+   "memory_change_after_first_cycle_bytes": 675840,
+   "threads_change_after_first_cycle": 0,
+   "round": 1
+  },
+  {
+   "schema": 1,
+   "made": "2026-12-13 07:24:08",
+   "conditions": {
+    "mode": "both",
+    "cycles": 5,
+    "system": "Linux-6.18.44-fc-v1607-x86_64-with-glibc2.39",
+    "machine": "x86_64",
+    "cpu_cores": 4,
+    "load_average_at_start": 1.2,
+    "python": "3.13.18",
+    "numpy": "2.5.5",
+    "opencv": "5.1.0",
+    "onnxruntime": "1.32.0",
+    "app": "2.1.0"
+   },
+   "memory_before_bytes": 56180736,
+   "model_loaded": true,
+   "model_kept_after_stop": true,
+   "onnxruntime_loaded": true,
+   "cycles": [
+    {
+     "cycle": 1,
+     "reached_first_cast": true,
+     "start_to_first_cast_ms": 1425,
+     "stop_ms": 3,
+     "still_running": false,
+     "memory_bytes": 318754816,
+     "threads": 11
+    },
+    {
+     "cycle": 2,
+     "reached_first_cast": true,
+     "start_to_first_cast_ms": 1179,
+     "stop_ms": 98,
+     "still_running": false,
+     "memory_bytes": 327585792,
+     "threads": 11
+    },
+    {
+     "cycle": 3,
+     "reached_first_cast": true,
+     "start_to_first_cast_ms": 1167,
+     "stop_ms": 99,
+     "still_running": false,
+     "memory_bytes": 327585792,
+     "threads": 11
+    },
+    {
+     "cycle": 4,
+     "reached_first_cast": true,
+     "start_to_first_cast_ms": 1176,
+     "stop_ms": 94,
+     "still_running": false,
+     "memory_bytes": 328249344,
+     "threads": 11
+    },
+    {
+     "cycle": 5,
+     "reached_first_cast": true,
+     "start_to_first_cast_ms": 1178,
+     "stop_ms": 94,
+     "still_running": false,
+     "memory_bytes": 328253440,
+     "threads": 11
+    }
+   ],
+   "memory_change_after_first_cycle_bytes": 667648,
+   "threads_change_after_first_cycle": 0,
+   "round": 2
+  },
+  {
+   "schema": 1,
+   "made": "2026-12-13 07:24:26",
+   "conditions": {
+    "mode": "both",
+    "cycles": 5,
+    "system": "Linux-6.18.44-fc-v1607-x86_64-with-glibc2.39",
+    "machine": "x86_64",
+    "cpu_cores": 4,
+    "load_average_at_start": 0.86,
+    "python": "3.13.18",
+    "numpy": "2.5.5",
+    "opencv": "5.1.0",
+    "onnxruntime": "1.32.0",
+    "app": "2.1.0"
+   },
+   "memory_before_bytes": 56119296,
+   "model_loaded": true,
+   "model_kept_after_stop": true,
+   "onnxruntime_loaded": true,
+   "cycles": [
+    {
+     "cycle": 1,
+     "reached_first_cast": true,
+     "start_to_first_cast_ms": 1454,
+     "stop_ms": 97,
+     "still_running": false,
+     "memory_bytes": 320032768,
+     "threads": 11
+    },
+    {
+     "cycle": 2,
+     "reached_first_cast": true,
+     "start_to_first_cast_ms": 1170,
+     "stop_ms": 4,
+     "still_running": false,
+     "memory_bytes": 328851456,
+     "threads": 11
+    },
+    {
+     "cycle": 3,
+     "reached_first_cast": true,
+     "start_to_first_cast_ms": 1168,
+     "stop_ms": 1,
+     "still_running": false,
+     "memory_bytes": 328859648,
+     "threads": 11
+    },
+    {
+     "cycle": 4,
+     "reached_first_cast": true,
+     "start_to_first_cast_ms": 1167,
+     "stop_ms": 100,
+     "still_running": false,
+     "memory_bytes": 329523200,
+     "threads": 11
+    },
+    {
+     "cycle": 5,
+     "reached_first_cast": true,
+     "start_to_first_cast_ms": 1169,
+     "stop_ms": 2,
+     "still_running": false,
+     "memory_bytes": 329527296,
+     "threads": 11
+    }
+   ],
+   "memory_change_after_first_cycle_bytes": 675840,
+   "threads_change_after_first_cycle": 0,
+   "round": 3
+  },
+  {
+   "schema": 1,
+   "made": "2026-12-13 07:24:44",
+   "conditions": {
+    "mode": "movement",
+    "cycles": 5,
+    "system": "Linux-6.18.44-fc-v1607-x86_64-with-glibc2.39",
+    "machine": "x86_64",
+    "cpu_cores": 4,
+    "load_average_at_start": 0.61,
+    "python": "3.13.18",
+    "numpy": "2.5.5",
+    "opencv": "5.1.0",
+    "onnxruntime": "not loaded",
+    "app": "2.1.0"
+   },
+   "memory_before_bytes": 56254464,
+   "model_loaded": false,
+   "model_kept_after_stop": false,
+   "onnxruntime_loaded": false,
+   "cycles": [
+    {
+     "cycle": 1,
+     "reached_first_cast": true,
+     "start_to_first_cast_ms": 1176,
+     "stop_ms": 97,
+     "still_running": false,
+     "memory_bytes": 59273216,
+     "threads": 10
+    },
+    {
+     "cycle": 2,
+     "reached_first_cast": true,
+     "start_to_first_cast_ms": 1171,
+     "stop_ms": 99,
+     "still_running": false,
+     "memory_bytes": 62427136,
+     "threads": 10
+    },
+    {
+     "cycle": 3,
+     "reached_first_cast": true,
+     "start_to_first_cast_ms": 1168,
+     "stop_ms": 1,
+     "still_running": false,
+     "memory_bytes": 65245184,
+     "threads": 10
+    },
+    {
+     "cycle": 4,
+     "reached_first_cast": true,
+     "start_to_first_cast_ms": 1169,
+     "stop_ms": 3,
+     "still_running": false,
+     "memory_bytes": 64983040,
+     "threads": 10
+    },
+    {
+     "cycle": 5,
+     "reached_first_cast": true,
+     "start_to_first_cast_ms": 1167,
+     "stop_ms": 5,
+     "still_running": false,
+     "memory_bytes": 64983040,
+     "threads": 10
+    }
+   ],
+   "memory_change_after_first_cycle_bytes": 2555904,
+   "threads_change_after_first_cycle": 0,
+   "round": 1
+  },
+  {
+   "schema": 1,
+   "made": "2026-12-13 07:25:02",
+   "conditions": {
+    "mode": "movement",
+    "cycles": 5,
+    "system": "Linux-6.18.44-fc-v1607-x86_64-with-glibc2.39",
+    "machine": "x86_64",
+    "cpu_cores": 4,
+    "load_average_at_start": 0.55,
+    "python": "3.13.18",
+    "numpy": "2.5.5",
+    "opencv": "5.1.0",
+    "onnxruntime": "not loaded",
+    "app": "2.1.0"
+   },
+   "memory_before_bytes": 56242176,
+   "model_loaded": false,
+   "model_kept_after_stop": false,
+   "onnxruntime_loaded": false,
+   "cycles": [
+    {
+     "cycle": 1,
+     "reached_first_cast": true,
+     "start_to_first_cast_ms": 1176,
+     "stop_ms": 96,
+     "still_running": false,
+     "memory_bytes": 59273216,
+     "threads": 10
+    },
+    {
+     "cycle": 2,
+     "reached_first_cast": true,
+     "start_to_first_cast_ms": 1178,
+     "stop_ms": 95,
+     "still_running": false,
+     "memory_bytes": 62427136,
+     "threads": 10
+    },
+    {
+     "cycle": 3,
+     "reached_first_cast": true,
+     "start_to_first_cast_ms": 1166,
+     "stop_ms": 3,
+     "still_running": false,
+     "memory_bytes": 65241088,
+     "threads": 10
+    },
+    {
+     "cycle": 4,
+     "reached_first_cast": true,
+     "start_to_first_cast_ms": 1167,
+     "stop_ms": 3,
+     "still_running": false,
+     "memory_bytes": 64983040,
+     "threads": 10
+    },
+    {
+     "cycle": 5,
+     "reached_first_cast": true,
+     "start_to_first_cast_ms": 1167,
+     "stop_ms": 4,
+     "still_running": false,
+     "memory_bytes": 64983040,
+     "threads": 10
+    }
+   ],
+   "memory_change_after_first_cycle_bytes": 2555904,
+   "threads_change_after_first_cycle": 0,
+   "round": 2
+  },
+  {
+   "schema": 1,
+   "made": "2026-12-13 07:25:20",
+   "conditions": {
+    "mode": "movement",
+    "cycles": 5,
+    "system": "Linux-6.18.44-fc-v1607-x86_64-with-glibc2.39",
+    "machine": "x86_64",
+    "cpu_cores": 4,
+    "load_average_at_start": 0.39,
+    "python": "3.13.18",
+    "numpy": "2.5.5",
+    "opencv": "5.1.0",
+    "onnxruntime": "not loaded",
+    "app": "2.1.0"
+   },
+   "memory_before_bytes": 56270848,
+   "model_loaded": false,
+   "model_kept_after_stop": false,
+   "onnxruntime_loaded": false,
+   "cycles": [
+    {
+     "cycle": 1,
+     "reached_first_cast": true,
+     "start_to_first_cast_ms": 1177,
+     "stop_ms": 98,
+     "still_running": false,
+     "memory_bytes": 59285504,
+     "threads": 10
+    },
+    {
+     "cycle": 2,
+     "reached_first_cast": true,
+     "start_to_first_cast_ms": 1178,
+     "stop_ms": 96,
+     "still_running": false,
+     "memory_bytes": 62459904,
+     "threads": 10
+    },
+    {
+     "cycle": 3,
+     "reached_first_cast": true,
+     "start_to_first_cast_ms": 1171,
+     "stop_ms": 100,
+     "still_running": false,
+     "memory_bytes": 65273856,
+     "threads": 10
+    },
+    {
+     "cycle": 4,
+     "reached_first_cast": true,
+     "start_to_first_cast_ms": 1170,
+     "stop_ms": 101,
+     "still_running": false,
+     "memory_bytes": 65015808,
+     "threads": 10
+    },
+    {
+     "cycle": 5,
+     "reached_first_cast": true,
+     "start_to_first_cast_ms": 1170,
+     "stop_ms": 101,
+     "still_running": false,
+     "memory_bytes": 65015808,
+     "threads": 10
+    }
+   ],
+   "memory_change_after_first_cycle_bytes": 2555904,
+   "threads_change_after_first_cycle": 0,
+   "round": 3
+  }
+ ]
+}

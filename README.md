@@ -115,5 +115,6 @@ it keeps clicking the same spot. The page says why. Then:
 - [Measuring its speed](docs/performance.md): what one look costs on your computer
 - [Details](docs/details.md): how it works, what has been tested, and what has not
 - [What changed](CHANGELOG.md)
+- [The review of version 2.0](docs/review-2.1.0.md): every defect found, what was corrected, and what is still open
 
 This is a fork of [Hester60/WoW_fish_YOLO](https://github.com/Hester60/WoW_fish_YOLO).

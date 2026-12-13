@@ -97,6 +97,26 @@ class PageServer(ThreadingHTTPServer):
         super().handle_error(request, client_address)
 
 
+def port_is_free(port):
+    """Whether the page could take this port right now, asked the way the page asks for it.
+
+    It asks and lets go again at once, without listening. "Nothing answers there" is not the same
+    as free: a port can be held with nothing listening on it, and the page then moves past it.
+    """
+    probe = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+    try:
+        if sys.platform == 'win32':
+            probe.setsockopt(socket.SOL_SOCKET, socket.SO_EXCLUSIVEADDRUSE, 1)
+        else:
+            probe.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+        probe.bind(('127.0.0.1', port))
+    except OSError:
+        return False
+    finally:
+        probe.close()
+    return True
+
+
 class AppServer:
     def __init__(self, service, port=DEFAULT_PORT):
         self.service = service

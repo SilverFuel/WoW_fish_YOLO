@@ -22,10 +22,10 @@ See [Details](docs/details.md#what-has-and-has-not-been-tested).
 
 ### Fixed: time limits
 
-- **The time limit was only looked at between casts.** With a one-minute limit, a click was still sent at
-  63 seconds, and a session that was paused or waiting for the game ran on for ever. The limit is now one
-  fixed moment, counted from when you press Start, and it is checked in every state and before every key
-  press and click. **Paused time counts.**
+- **The time limit was only looked at between casts.** With a one-minute limit, a click was still sent a
+  second or two after the minute was up, and a session that was paused or waiting for the game ran on for
+  ever. The limit is now one fixed moment, counted from when you press Start, and it is checked in every
+  state and before every key press and click. **Paused time counts.**
 
 ### Fixed: the test cast
 
@@ -56,11 +56,15 @@ See [Details](docs/details.md#what-has-and-has-not-been-tested).
   a chance of being right.
 - **Practice did not say that it goes by look only.** It does now, on the page and in the documents.
 
-### Fixed: spotting a bite by movement
+### Fixed: spotting a bite
 
-Both were found by measuring on made-up scenes with the new `tools/evaluate.py`. Neither has been tried in
+All three were found by measuring on made-up scenes with the new `tools/evaluate.py`. None has been tried in
 the real game.
 
+- **With both ways together, another angler's bite was clicked as if it were yours**, in every cast where
+  theirs came first (12 of 12). Once your own bobber has been found, a bite anywhere else is now left alone,
+  and the activity list says so. All 12 are left alone now, and the other scenes give the same results as
+  before. By its look alone it still cannot tell whose bite it is.
 - **On a screen wider than 16:9 the bobber was lost.** In a 32:9 picture no bite was spotted in 15 casts, and
   in a 21:9 picture 13 of 15. All 15 are spotted now, at both shapes.
 - **At night no bite was spotted** (0 of 15). All 15 are spotted now. At dusk, in fog and with a washed-out
@@ -72,11 +76,20 @@ the real game.
 
 ### Faster and lighter
 
-- **The vision model is only loaded when it is needed**, and let go when a session ends. Spotting bites by
-  movement alone no longer loads it at all.
-- **Turning a captured screen into a picture is about 40 times faster**, with the identical result. At
-  3840 x 2160 that was about 41 ms of every look.
+- **The vision model is only loaded when a session first needs it**, and is then kept for the next session
+  that does. Spotting bites by movement alone no longer loads it, or ONNX Runtime, at all: the whole app
+  then held 62 MB after five sessions where 2.0.0 held 294 MB.
+- **Turning a captured screen into a picture is about 60 times faster** up to 3840 x 2160, and about 20
+  times at 7680 x 2160, with the identical result. At 3840 x 2160 that was 42 ms of every look and is now
+  under 1 ms.
+- **One look by movement takes 7.8 ms instead of 17.3 ms** at 1920 x 1080, and 25.3 ms instead of 68.3 ms
+  at 3840 x 2160. With the vision model a look is 6% to 24% quicker; the model's own work is most of such a
+  look and did not change.
 - The small pictures kept for a report and drawn for the page are made faster.
+- **Not better:** after a session with the vision model the app holds about 20 MB more than 2.0.0 did on
+  Linux (314 MB against 294 MB), and the first Start with the model takes about 0.05 s longer, because ONNX
+  Runtime is now loaded when it is first needed and no longer at start-up.
+- These numbers are from a small shared Linux machine and say what changed, not how fast your computer is.
 - **New:** Measure speed, under Performance, and `tools/benchmark.py`: what one look costs on your computer,
   measured on made-up pictures without the game. See [How fast it is](docs/performance.md), with the
   before-and-after table in [performance-results.md](docs/performance-results.md).
@@ -108,6 +121,8 @@ the real game.
   If it fails, the old set-up is kept and used.
 - The starters refuse, before downloading, a Python that is too old or 32-bit, and a Mac older than macOS 15.
 - **Only one copy runs at a time.** A second start opens the page of the first.
+- **A second start could miss the copy that was already running** when the port next to the usual one was
+  held by something that was not listening on it. It now looks past such a port, as the page itself does.
 - Closing the text window, logging off or shutting down stops fishing first.
 - `bot.py --check` checks a set-up without starting anything.
 - **The settings file has a version.** A file from 2.0 is brought up to date and the original is kept beside
@@ -119,6 +134,8 @@ the real game.
   your own screenshots, labelled pictures and repeatable made-up scenes. See
   [Measuring how well it spots bites](docs/evaluation.md).
 - `tools/review_checks.py` tries to reproduce the ten defects above against any copy of the project.
+- The whole record of the review, with every result, what is still limited and what could not be
+  verified, is in [docs/review-2.1.0.md](docs/review-2.1.0.md).
 
 ### Removed
 

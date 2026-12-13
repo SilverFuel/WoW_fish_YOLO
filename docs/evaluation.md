@@ -507,12 +507,16 @@ What it does not cover:
 
 - **Spotting by look alone** has no watched bobber to go by, and still takes a bite anywhere in the picture.
 - **The second or two before the bobber has been found.** A splash anywhere still counts then.
-- **A wrong bobber.** If the watcher takes another angler's bobber for ours, which can happen when theirs
-  lands in the same moment, our own bite is now the one that is held back. Before the change the model would
-  still have clicked it. This was seen once, by accident, while a test for this change was being written,
-  and is not in the list of scenes.
+- **A wrong bobber.** The watcher taking another angler's bobber for ours was seen once, by accident, while
+  a test for this change was being written: their bobber appeared just as ours was cast. That case is not in
+  the list of scenes. What follows from it is reasoning from the code, not a measurement: our own bite would
+  then be the one that is held back, where before the change the model would still have clicked it.
 
 The results files are `docs/results/scenarios-both-before.json` and `scenarios-both-after.json`.
+
+By its look alone (`--methods look`) the scenarios were not run: there are no numbers for that here. One
+test in `tests/test_vision.py` shows what to expect where another angler bites first: by look alone, their
+bite is clicked.
 
 ### A made-up video
 

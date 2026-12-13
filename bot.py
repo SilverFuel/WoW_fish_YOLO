@@ -10,7 +10,6 @@ Starting it a second time just opens the page of the copy that is already runnin
 import argparse
 import json
 import signal
-import socket
 import sys
 import urllib.request
 import webbrowser
@@ -59,16 +58,16 @@ def already_running(port, demo):
     """The address of a copy that is already running in the same mode, or None.
 
     A copy that found its usual port taken sits on one of the next few, so those are asked as well,
-    up to the first port that nothing is listening on.
+    up to the first port that is free: a running copy would have taken that one. Free is asked the
+    way the page asks for a port, because a port can be taken with nothing listening on it, and the
+    page moves past such a port too.
     """
-    from fishbot.server import APP_NAME, PORT_ATTEMPTS
+    from fishbot.server import APP_NAME, PORT_ATTEMPTS, port_is_free
 
     directly = urllib.request.build_opener(urllib.request.ProxyHandler({}))  # this computer, never a proxy
     for candidate in range(port, port + PORT_ATTEMPTS):
-        try:
-            socket.create_connection(('127.0.0.1', candidate), timeout=1.5).close()
-        except OSError:
-            return None  # nothing listens here, so a running copy would have taken this port
+        if port_is_free(candidate):
+            return None
 
         address = f'http://127.0.0.1:{candidate}/'
         try:

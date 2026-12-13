@@ -44,15 +44,24 @@ a 4-core Linux machine against the original version:
 
 | | Original | This fork |
 |---|---|---|
-| Memory | about 1025 MB | about 300 MB with the vision model, about 115 MB spotting by movement alone |
+| Memory | about 1025 MB | about 300 MB |
 | Processor while waiting for a bite | about 3.0 cores | about 1.3 cores (whole game), 0.9 (the middle), 0.5 (a small middle) |
 | Loading the model | 8 s | 0.3 s |
 | Install size | 1.8 GB (per the original README) | about 320 MB |
 | Model file | 99 MB | 50 MB |
 
-That machine has a slow server processor; a desktop does each look faster.
+That machine has a slow server processor; a desktop does each look faster. The comparison was made when
+the fork was new, and the original was not measured again since.
 
-The vision model is only loaded when bites are spotted by their look, and it is let go when a session ends.
+Version 2.1.0 was measured against 2.0.0 on a machine of the same kind. At 1920 x 1080 it holds about
+315 MB with the vision model, as before, and about 100 MB spotting by movement alone, where 2.0.0 held
+about 117 MB. A 3840 x 2160 game window adds about 90 to 110 MB to either. One look by movement takes
+7.8 ms instead of 17.3 ms. The whole table is in [performance-results.md](performance-results.md).
+
+The vision model is only loaded when a session first spots bites by their look, and is then kept for the
+next session that does. Spotting by movement alone never loads it, and lets go of it if an earlier session
+had. (Letting go of it after every session was tried and measured: it made every later Start slower and
+left the app holding more memory after a dozen sessions, not less.)
 It runs on the processor: the app asks ONNX Runtime for `CPUExecutionProvider` and nothing else. A graphics
 card is not used. **Measure speed**, under **Settings**, **Performance**, says what one look costs on your
 computer and which ways of running the model your copy of ONNX Runtime offers.
@@ -90,8 +99,8 @@ closed, and the report's facts about your screens and windows. Remove this parag
 
 What was run for 2.1.0, on Linux with Python 3.13:
 
-- **The test suite**: every test in `tests/`, against the pretend game and stand-ins. The exact count is in
-  the review notes that come with this version.
+- **The test suite**: every test in `tests/`, against the pretend game and stand-ins. The count, and the
+  output of every check named here, are in [the review of this version](review-2.1.0.md) and in `docs/results/`.
 - **The page** in a real browser against the pretend game (`tools/check_page.py`): about 140 checks.
 - **The starter** from a command line with the pretend game (`tools/check_launcher.py`), including set-ups
   that fail, are cut off, or are started twice.
@@ -197,6 +206,8 @@ leaves it alone and skips that check.
 | `models/splash.onnx` | The vision model |
 | `requirements.in`, `requirements.txt`, `requirements-setup.txt` | What it needs, each at one exact version |
 | `tools/` | The checks described above, the self-test, and scripts that rebuild the model from the original `best.pt` |
+| `docs/review-2.1.0.md` | What the review of 2.0.0 found, what was changed, and what is still open |
+| `docs/results/` | The output of the checks, and the results files behind the before-and-after tables |
 
 ## What changed from the original
 
@@ -219,10 +230,11 @@ In the order they would help most:
 1. **Real recordings.** A few minutes of recorded fishing in each version of the game, with the bites marked,
    would turn "tested against a made-up scene" into measured accuracy. The evaluation tool is ready for them.
 2. **A run on Windows and a Mac for every release**, which only needs this version to be published.
-3. **A graphics card for the model**, as an option. On a fast desktop the processor is quick enough for five
+3. **Catching a bite in the first two seconds after the cast** by movement, which is missed today.
+4. **A graphics card for the model**, as an option. On a fast desktop the processor is quick enough for five
    looks a second; a graphics card would make more looks a second affordable at very wide windows.
-4. **A smaller model** trained on the same data would be a few MB and several times faster.
-5. **More training pictures** from other regions and game versions, so that spotting by look works in Classic.
-6. **A single download per system**, so Python does not have to be installed first.
-7. **Shrinking each picture once** and sharing it between the model, the movement watcher, the report and the
+5. **A smaller model** trained on the same data would be a few MB and several times faster.
+6. **More training pictures** from other regions and game versions, so that spotting by look works in Classic.
+7. **A single download per system**, so Python does not have to be installed first.
+8. **Shrinking each picture once** and sharing it between the model, the movement watcher, the report and the
    page, which each shrink it for themselves today.

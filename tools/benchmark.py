@@ -19,6 +19,8 @@ Comparing two copies of the project (this is how before-and-after tables are mad
 
     python tools/benchmark.py --before ../old-copy --markdown docs/performance-results.md      all three in one go
 
+Add --note "quiet machine, game closed" to write down the conditions with the table.
+
 Every measurement runs in a process of its own, so that one does not leave memory behind for the next.
 """
 import argparse
@@ -408,6 +410,7 @@ def main(argv=None):
     parser.add_argument('--compare', nargs=2, metavar=('BEFORE.json', 'AFTER.json'), help='print two saved results side by side')
     parser.add_argument('--before', metavar='OLD_COPY', help='measure that copy and this one in turn, and compare them')
     parser.add_argument('--markdown', help='also write the comparison to this file')
+    parser.add_argument('--note', help='a line of your own for the comparison, e.g. "quiet machine, game closed"')
     args = parser.parse_args(argv)
 
     if args.compare:
@@ -440,6 +443,8 @@ def main(argv=None):
             print(f'\nSaved {args.out}.')
         return 1 if any('failed' in run for run in document['runs'] + document['cycles']) else 0
 
+    if args.note:
+        table = [f'Note from whoever measured: {" ".join(args.note.split())}', ''] + table
     print('\n'.join(table))
     if args.markdown:
         heading = ['# Before and after: measured results', '',

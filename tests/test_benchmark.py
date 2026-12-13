@@ -415,3 +415,18 @@ def test_several_rounds_give_the_middle_value_and_how_far_apart_they_were(by_mov
     assert 'Middle value of 3 runs each.' in table and 'Spread (ms) |' in table
     assert '| 21.0 → 10.5 | -50% |' in table       # the middle run of each, not the best or the worst
     assert '| 6.0 → 3.0 |' in table                 # how far apart the very same code came out
+
+
+def test_a_note_about_the_conditions_is_written_with_the_table(by_movement, tmp_path, capsys):
+    tool = load_tool()
+    for name in ('before', 'after'):
+        (tmp_path / f'{name}.json').write_text(json.dumps({'label': name, 'runs': [by_movement], 'cycles': []}), encoding='utf-8')
+    page = tmp_path / 'table.md'
+
+    code = tool.main(['--compare', str(tmp_path / 'before.json'), str(tmp_path / 'after.json'),
+                      '--markdown', str(page), '--note', 'quiet machine,\n game closed'])
+
+    written = page.read_text(encoding='utf-8')
+    assert code == 0 and 'Note from whoever measured: quiet machine, game closed' in written   # one line, as given
+    assert written.startswith('# Before and after: measured results') and '| 640 x 360 | by movement |' in written
+    assert 'Note from whoever measured: quiet machine, game closed' in capsys.readouterr().out

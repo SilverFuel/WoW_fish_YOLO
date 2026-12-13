@@ -7,18 +7,25 @@ import time
 import pytest
 
 from fishbot import resources
+from tests.conftest import ROOT
 
 
 def test_memory_is_a_plausible_number_and_follows_what_is_held():
-    before = resources.memory_bytes()
-    if before is None:
+    # Asked in a program of its own: in this one, memory that earlier tests let go of at the same
+    # moment would blur the answer.
+    script = ('from fishbot import resources\n'
+              'before = resources.memory_bytes()\n'
+              'held = bytearray(80 * resources.MEBIBYTE)\n'
+              "held[::4096] = b'x' * len(held[::4096])\n"  # touch every page, so that it is really there
+              'print(before, resources.memory_bytes())\n')
+    answer = subprocess.run([sys.executable, '-c', script], cwd=ROOT, capture_output=True, text=True, timeout=60)
+    assert answer.returncode == 0, answer.stderr
+    before, holding = answer.stdout.split()
+    if before == 'None':
         pytest.skip('this system will not say how much memory is in use')
-    assert 5 * resources.MEBIBYTE < before < 64 * 1024 * resources.MEBIBYTE
 
-    held = bytearray(80 * resources.MEBIBYTE)
-    held[::4096] = b'x' * len(held[::4096])  # touch every page, so that it is really there
-    assert resources.memory_bytes() - before > 60 * resources.MEBIBYTE
-    del held
+    assert 5 * resources.MEBIBYTE < int(before) < 64 * 1024 * resources.MEBIBYTE
+    assert int(holding) - int(before) > 60 * resources.MEBIBYTE
 
 
 def test_the_peak_is_never_below_what_is_in_use_now():

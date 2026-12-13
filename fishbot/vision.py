@@ -10,6 +10,7 @@ import cv2
 import numpy as np
 
 from fishbot.motion import BobberWatcher
+from fishbot.pictures import screen_to_bgr, shrink
 from fishbot.settings import SCAN_AREAS
 
 STRIDE = 32  # the model's input sides are multiples of this (the same number as in fishbot.detector)
@@ -34,7 +35,7 @@ class ScreenGrabber:
             import mss
             # mss.MSS is the current name; older releases only have mss.mss.
             screen = self._local.screen = (getattr(mss, 'MSS', None) or mss.mss)()
-        return np.ascontiguousarray(np.asarray(screen.grab(region))[:, :, :3])  # BGRA -> BGR
+        return screen_to_bgr(screen.grab(region))
 
     def close(self):
         """Let go of this thread's capture handles. Every session and every check runs on its own
@@ -274,12 +275,9 @@ def implausible(position, box, region):
 def render_preview(sighting):
     """Draw what the bot saw as a JPEG: the scanned area and the best candidate box."""
     frame = sighting.frame
-    scale = min(1.0, PREVIEW_WIDTH / frame.shape[1])
-    if scale < 1.0:
-        image = cv2.resize(frame, (int(frame.shape[1] * scale), int(frame.shape[0] * scale)),
-                           interpolation=cv2.INTER_AREA)
-    else:
-        image = frame.copy()
+    image, scale = shrink(frame, PREVIEW_WIDTH)
+    if image is frame:
+        image = frame.copy()  # the boxes are drawn on a copy, never on the picture itself
 
     left, top = sighting.offset
     if sighting.scan_size is not None and sighting.scan_size != (frame.shape[1], frame.shape[0]):

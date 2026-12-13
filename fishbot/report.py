@@ -27,6 +27,8 @@ from pathlib import Path
 
 import cv2
 
+from fishbot.pictures import shrink
+
 RECORDED_CASTS = 2
 LOOKS_PER_CAST = 180        # the most recent ones are kept, which is where a bite or a miss is decided
 RECORDED_WIDTH = 512        # wider than the bobber watcher works at, and close to the detector's own input
@@ -67,12 +69,8 @@ class CastRecorder:
             if looks and 0 <= seconds - looks[-1]['seconds'] < RECORD_EVERY_SEC and seconds >= 0 and score < ALWAYS_RECORD_SCORE:
                 return
 
-        frame = sighting.frame
-        height, width = frame.shape[:2]
-        scale = min(1.0, RECORDED_WIDTH / width)
-        if scale < 1.0:
-            frame = cv2.resize(frame, (max(1, round(width * scale)), max(1, round(height * scale))),
-                               interpolation=cv2.INTER_AREA)
+        height, width = sighting.frame.shape[:2]
+        frame, scale = shrink(sighting.frame, RECORDED_WIDTH)
         encoded, jpeg = cv2.imencode('.jpg', frame, [cv2.IMWRITE_JPEG_QUALITY, JPEG_QUALITY])
         if not encoded:
             return

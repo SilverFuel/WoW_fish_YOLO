@@ -209,6 +209,9 @@ class AppServer:
             return service.check_setup()
         if path == '/api/diagnostics/erase':
             return service.erase_history()
+        if path == '/api/benchmark':
+            measured = service.measure_speed()
+            return {'ok': measured['ok'], 'lines': measured['lines']}
         if path == '/api/quit':
             service.stop('Stopped: the app is closing.')
             return {}  # the request handler closes the app once this reply has been sent

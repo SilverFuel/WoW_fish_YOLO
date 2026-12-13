@@ -995,7 +995,7 @@ document.addEventListener('click', (event) => {
 $('measure').addEventListener('click', async () => {
   const button = $('measure');
   button.disabled = true;
-  button.textContent = 'Measuring, about ten seconds';
+  button.textContent = 'Measuring, up to half a minute';
   $('measure-result').replaceChildren();
   try {
     const result = await api('/api/benchmark', {});

@@ -587,7 +587,7 @@ def service_cycles(cycles=5, mode='both', wait_seconds=60.0):
     from fishbot.settings import SettingsStore
 
     platform = _PretendGame()
-    rounds, model_loaded, load_at_start = [], None, _busy()
+    rounds, model_loaded, model_kept, load_at_start = [], None, None, _busy()
     with tempfile.TemporaryDirectory() as folder:
         store = SettingsStore(Path(folder) / 'settings.json', 'demo')
         store.update({'fishing_key': 'f', 'spot_bites_by': mode})
@@ -606,6 +606,9 @@ def service_cycles(cycles=5, mode='both', wait_seconds=60.0):
                 to_first_cast = time.monotonic() - begun
                 reached = sum(1 for event in platform.game.events if event[0] == 'press') > presses
                 time.sleep(0.5)  # a few looks at the water after the cast
+                if hasattr(service, '_detector'):
+                    # Whether the model is held while it fishes: movement alone does not need it.
+                    model_loaded = bool(model_loaded) or service._detector is not None
                 stop_begun = time.monotonic()
                 service.stop()
                 service.wait(wait_seconds)
@@ -614,8 +617,8 @@ def service_cycles(cycles=5, mode='both', wait_seconds=60.0):
                                'stop_ms': round((time.monotonic() - stop_begun) * 1000),
                                'still_running': bool(service.running),
                                'memory_bytes': resources.memory_bytes(), 'threads': resources.thread_count()})
-            # Whether the model was loaded at all: movement alone does not need it.
-            model_loaded = getattr(service, '_detector', None) is not None if hasattr(service, '_detector') else None
+            # Whether the model is still held once the session has stopped. Since 2.1 it is let go.
+            model_kept = service._detector is not None if hasattr(service, '_detector') else None
         finally:
             service.shutdown()
 
@@ -627,7 +630,7 @@ def service_cycles(cycles=5, mode='both', wait_seconds=60.0):
     return {'schema': SCHEMA, 'made': time.strftime('%Y-%m-%d %H:%M:%S'),
             'conditions': {'mode': mode, 'cycles': len(rounds), 'system': host.platform(), 'machine': host.machine(),
                            'cpu_cores': resources.cpu_cores(), 'load_average_at_start': load_at_start, **_versions()},
-            'memory_before_bytes': memory_before, 'model_loaded': model_loaded,
+            'memory_before_bytes': memory_before, 'model_loaded': model_loaded, 'model_kept_after_stop': model_kept,
             'onnxruntime_loaded': 'onnxruntime' in sys.modules, 'cycles': rounds,
             'memory_change_after_first_cycle_bytes': settled('memory_bytes'),
             'threads_change_after_first_cycle': settled('threads')}
@@ -641,7 +644,10 @@ def cycles_summary(result):
     lines.append(f'The first Start reached its first cast after {_ms(first["start_to_first_cast_ms"])}; '
                  f'memory was then {resources.megabytes(first["memory_bytes"])}, up from {resources.megabytes(result["memory_before_bytes"])}.')
     if result['model_loaded'] is not None:
-        lines.append('The vision model was loaded.' if result['model_loaded'] else 'The vision model was not loaded.')
+        kept = result.get('model_kept_after_stop')
+        lines.append('The vision model was not loaded.' if not result['model_loaded'] else
+                     'The vision model was loaded while it fished' + (', and let go when it stopped.' if kept is False else
+                                                                       ', and kept after it stopped.' if kept else '.'))
     change, threads = result['memory_change_after_first_cycle_bytes'], result['threads_change_after_first_cycle']
     if change is not None:
         lines.append(f'From the second session to the last, memory changed by {change / MEBIBYTE:+.1f} MB '

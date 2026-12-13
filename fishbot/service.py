@@ -29,6 +29,8 @@ from fishbot.vision import Vision, looks_blank, render_preview
 
 HOTKEY_POLL_SEC = 0.03
 FOCUS_WAIT_SEC = 3.0
+MEASURE_SECONDS = 5     # how long the page's speed measurement fishes at the asked rate
+MEASURE_REPEATS = 10    # and how often it times each step; tools/benchmark.py measures longer
 FOCUS_SETTLE_SEC = 0.6
 LOG_LINES = 300
 CLICKS_KEPT = 6
@@ -67,6 +69,7 @@ class BotService:
         self._starting = False
         self._pause_while_starting = False
         self._checking = False
+        self._measuring = False
         self._check_stopped = threading.Event()
         self._detector = None
         self._detector_threads = None
@@ -118,6 +121,8 @@ class BotService:
         with self._lock:
             if self.running:
                 return ['It is already running.']
+            if self._measuring:
+                return ['It is measuring the speed. Try again when that is done, or press Stop to end it.']
             if self._checking:
                 return ['It is checking your game. Try again in a moment.']
 
@@ -391,11 +396,61 @@ class BotService:
 
     # ----- setup check and preview -----
 
+    def measure_speed(self, seconds=MEASURE_SECONDS, repeats=MEASURE_REPEATS):
+        """How long one look takes on this computer, with your settings, at the size of your game window.
+
+        The pictures are made up: nothing is captured, pressed or clicked, and the game is left alone.
+        Refused while it fishes, because the two would slow each other down. Stop ends it early.
+        """
+        with self._lock:
+            if self.running:
+                return {'ok': False, 'lines': ['Stop it first. Measuring while it fishes would slow the fishing down, '
+                                               'and the numbers would be wrong.']}
+            if self._checking or self._measuring:
+                return {'ok': False, 'lines': ['It is busy with another check. Try again in a moment.']}
+            self._measuring = True
+            self._check_stopped.clear()
+            settings = self.store.settings
+        try:
+            if settings.spot_bites_by != 'movement' and not self._model_path.is_file():
+                return {'ok': False, 'lines': [f'The vision model is missing ({self._model_path.name}). Download the app again, '
+                                               'or choose "By movement" under Detection, which does not need it.']}
+            from fishbot import benchmark
+
+            (width, height), where = self._game_size()
+            result = benchmark.run(width, height, mode=settings.spot_bites_by, seconds=seconds, repeats=repeats,
+                                   looks_per_second=settings.checks_per_second, threads=settings.cpu_threads,
+                                   scan_area=settings.scan_area, model_path=self._model_path,
+                                   stop=self._check_stopped.is_set)
+            lines = [where] + benchmark.summary(result)
+            if result['stopped_early']:
+                lines.insert(0, 'The measurement was stopped early, so these numbers are rough.')
+            return {'ok': True, 'lines': lines, 'result': result}
+        except Exception as error:  # a measurement that fails must never take the app down with it
+            return {'ok': False, 'lines': [f'The speed could not be measured ({type(error).__name__}: {error}).']}
+        finally:
+            with self._lock:
+                self._measuring = False
+
+    def _game_size(self):
+        """The size of the game window to measure for, and a sentence saying where that size came from."""
+        try:
+            region = self.platform.find_game_window().capture_region()
+            width, height = int(region['width']), int(region['height'])
+            if width >= 160 and height >= 120:
+                return (width, height), f'Measured for your game window as it is now: {width} x {height}.'
+        except Exception:
+            pass
+        return (1920, 1080), ('The game window was not found, so this was measured for a window of 1920 x 1080. '
+                              'Start the game and measure again to get the numbers for your own.')
+
     def check_setup(self):
         """Bring the game to the front, take one look and describe what was found."""
         with self._lock:
             if self.running:
                 return {'ok': False, 'message': 'It is running, so the picture updates by itself.'}
+            if self._measuring:
+                return {'ok': False, 'message': 'It is measuring the speed. Try again when that is done.'}
             if self._checking:
                 return {'ok': False, 'message': 'It is already checking your game.'}
             self._checking = True

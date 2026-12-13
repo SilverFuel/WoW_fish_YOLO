@@ -347,6 +347,16 @@ const top = (page) => page.evaluate(() => window.scrollTo(0, 0));
   await page.click('#report-cancel');
   check(!(await page.locator('#report-dialog').evaluate((d) => d.open)), 'Cancel saves nothing');
 
+  // ---- measuring the speed, with made-up pictures ----
+  await open(page, 'performance');
+  await page.click('#measure');
+  check(await page.locator('#measure').isDisabled() && (await text(page, '#measure')).startsWith('Measuring'), 'Measure speed says it is measuring, and cannot be pressed twice');
+  const measured = await waitFor(page, () => document.querySelectorAll('#measure-result li').length >= 5, undefined, 90000);
+  const speed = await page.$$eval('#measure-result li', (items) => items.map((item) => item.innerText));
+  check(measured && /^Measured for your game window as it is now: \d+ x \d+\.$/.test(speed[0]) && speed.some((line) => line.startsWith('One look usually takes')) && speed[speed.length - 1].startsWith('Nothing was captured, pressed or clicked.'), 'Measure speed shows what one look costs on this computer, and says nothing was captured', speed.slice(0, 3).join(' | '));
+  check(await page.locator('#measure').isEnabled() && (await text(page, '#measure')) === 'Measure speed', 'and the button is ready again');
+  await page.click('#section-performance > summary');
+
   // ---- erasing the diagnostic history ----
   await page.click('#erase');
   check(await waitFor(page, () => document.querySelector('#erase-message').innerText === 'The diagnostic history was erased.'), 'Erase diagnostic history says it is done');
